@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO Type Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@500;900&family=Hanken+Grotesk:wght@500;900&family=Host+Grotesk:wght@500;800&family=Schibsted+Grotesk:wght@500;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <style>
+    :root {
+      --bg:        #d9d7d1;
+      --ink:       #111111;
+      --ink-muted: #4d4c4a;
+      --line:      rgba(17, 17, 17, 0.18);
+
+      --font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-rig:  "rig-solid-bold-halftone", sans-serif;
+
+      --text-xs: 11px;
+      --text-sm: 13px;
+      --poster:  clamp(64px, 12.5vw, 168px);
+
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  24px;
+      --space-lg:  40px;
+      --space-xl:  64px;
+      --space-2xl: 100px;
+
+      --container: 1100px;
+      --sidebar:   200px;
+      --gutter:    20px;
+      --stroke:    1px;
+
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg); color: var(--ink); }
+
+    body {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-underline-offset: 3px; }
+
+    .tl-page {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .tl-head {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl);
+      border-bottom: var(--stroke) solid var(--ink);
+    }
+
+    .tl-head__logo { width: 100%; max-width: 160px; display: block; }
+
+    .tl-head__title { font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
+
+    .tl-head__lede { max-width: 64ch; margin-top: var(--space-md); color: var(--ink-muted); }
+    .tl-head__lede p + p { margin-top: var(--space-sm); }
+    .tl-head__lede ol { margin: var(--space-sm) 0 0 2.5ch; display: grid; gap: 2px; }
+
+    .rp {
+      font-family: var(--font-rig);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .tl-study {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .tl-study__meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: var(--text-xs);
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .tl-study__name { font-size: var(--text-sm); color: var(--ink); }
+
+    .tl-study__verdict {
+      padding-top: var(--space-xs);
+      border-top: var(--stroke) solid var(--line);
+      color: var(--ink);
+    }
+
+    .tl-poster {
+      --paper: #cfcdc6;
+      --print: var(--ink);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      align-content: center;
+      gap: var(--space-lg);
+      min-height: clamp(420px, 62vw, 640px);
+      padding: clamp(24px, 6vw, 72px);
+      background: var(--paper);
+      color: var(--print);
+    }
+
+    .tl-poster::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      z-index: 1;
+      pointer-events: none;
+      background-image: var(--grain);
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    .tl-poster--neg { --paper: #2b2b2a; --print: #d9d7d1; }
+    .tl-poster--neg::after { mix-blend-mode: screen; opacity: 0.22; filter: invert(1); }
+
+    .tl-poster__title {
+      font-family: var(--face);
+      font-weight: var(--heavy, 900);
+      font-size: calc(var(--poster) * var(--scale, 1));
+      line-height: 0.86;
+      white-space: nowrap;
+      letter-spacing: var(--track, -0.06em);
+      outline: none;
+    }
+
+    .tl-poster__title:focus-visible { outline: 2px solid currentColor; outline-offset: 12px; }
+
+    .tl-poster__title .rp { font-size: 0.7em; margin-left: 0.04em; }
+
+    .tl-poster__title { font-variation-settings: "wdth" var(--wdth, 100), "opsz" var(--opsz, 96); }
+
+    .tl-poster__label {
+      font-family: var(--face);
+      font-weight: 500;
+      font-variation-settings: "wdth" var(--wdth, 100);
+      font-size: clamp(12px, 1.5vw, 17px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .tl-poster__label .rp { letter-spacing: 0; }
+
+    .cut { position: relative; display: inline-block; }
+
+    .cut__base { clip-path: polygon(-20% var(--cut-l, 22%), 120% var(--cut-r, 12%), 120% 160%, -20% 160%); }
+
+    .cut__top {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(-20% -80%, 120% -80%, 120% var(--cut-r, 12%), -20% var(--cut-l, 22%));
+      transform: translate(0.055em, -0.035em);
+      user-select: none;
+    }
+
+    .tl-foot {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl) var(--space-2xl);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .tl-foot ul { list-style: none; max-width: 68ch; display: grid; gap: var(--space-xs); }
+
+    @keyframes tl-grain {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-6%, 4%); }
+      50%  { transform: translate(5%, -7%); }
+      75%  { transform: translate(-3%, -4%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .tl-poster::after { animation: tl-grain 0.9s steps(4) infinite; }
+    }
+
+    @media (max-width: 600px) {
+      .tl-head, .tl-study, .tl-foot { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main class="tl-page">
+
+  <header class="tl-head">
+    <img class="tl-head__logo" src="../Assets/logo-wogo.svg" alt="WOGO">
+    <div>
+      <h1 class="tl-head__title">Type Lab, round 3<span class="rp">:</span> treatment over typeface<span class="rp">.</span></h1>
+      <div class="tl-head__lede">
+        <p>From the reference Germain picked, the signature does not live in the font. It lives in the treatment:</p>
+        <ol>
+          <li>a neutral heavy grotesque,</li>
+          <li>tracking tight enough for letters to touch, leading under 1,</li>
+          <li>one surgical cut on an ascender,</li>
+          <li>film grain on a flat ground,</li>
+          <li>a small wide-tracked caps label.</li>
+        </ol>
+        <p>Same recipe, six faces; the first two are free stand-ins for the commercial references (Malinton Black, Neue Augenblick). WOGO keeps its own intervention: the halftone punctuation. Grain and cut are CSS and inline SVG only. The grain flickers like film unless reduced motion is on. Rounds <a href="type-specimen-r1.html">1</a> and <a href="type-specimen-r2.html">2</a> are archived.</p>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="tl-study" style="--face:'Bricolage Grotesque'; --heavy:800; --wdth:100; --track:-0.035em;">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Bricolage Grotesque 800</h2>
+      <span>Mathieu Triay<br>Variable wght 200–800 · wdth 75–100 · opsz 12–96 · OFL</span>
+      <span class="tl-study__verdict">Free stand-in for Malinton Black, the face of the reference. Same ink traps and flared joins; the optical-size axis sharpens the traps at display size.</span>
+    </div>
+    <div class="tl-poster">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <section class="tl-study" style="--face:'Archivo'; --heavy:800; --wdth:125; --track:-0.04em; --scale:0.68;">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Archivo Expanded 800</h2>
+      <span>Omnibus-Type<br>Variable wght 100–900 · wdth 62–125 · OFL</span>
+      <span class="tl-study__verdict">Free stand-in for Neue Augenblick Ultra Bold: wide, flat, avant-garde grotesque. Lacks Augenblick's spurred k and footed l.</span>
+    </div>
+    <div class="tl-poster tl-poster--neg">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <section class="tl-study" style="--face:'Hanken Grotesk';">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Hanken Grotesk 900</h2>
+      <span>Hanken Design Co.<br>Variable wght 100–900 · OFL</span>
+      <span class="tl-study__verdict">Closest to the Helvetica Now Black of the reference: round, dense, very plain. Holds the tight tracking well.</span>
+    </div>
+    <div class="tl-poster">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <section class="tl-study" style="--face:'Schibsted Grotesk'; --track:-0.055em;">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Schibsted Grotesk 900</h2>
+      <span>Bakken &amp; Bæck for Schibsted<br>Variable wght 400–900 · OFL</span>
+      <span class="tl-study__verdict">Drawn for Nordic newsrooms. Slightly narrower and sharper, the most editorial of the four.</span>
+    </div>
+    <div class="tl-poster tl-poster--neg">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <section class="tl-study" style="--face:'Host Grotesk'; --heavy:800;">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Host Grotesk 800</h2>
+      <span>Element Type<br>Variable wght 300–800 · OFL</span>
+      <span class="tl-study__verdict">Wider and calmer, with a slightly technical rigour. Tops out at 800, so a little less mass.</span>
+    </div>
+    <div class="tl-poster">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <section class="tl-study" style="--face:'Geist';">
+    <div class="tl-study__meta">
+      <h2 class="tl-study__name">Geist 900</h2>
+      <span>Vercel · Basement Studio<br>Variable wght 100–900 · OFL</span>
+      <span class="tl-study__verdict">The most geometric and current. Flagged as overused by the detector; the treatment may be enough to make it WOGO's anyway.</span>
+    </div>
+    <div class="tl-poster tl-poster--neg">
+      <p class="tl-poster__title" contenteditable="true" spellcheck="false">Buil<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>ing<br>in pub<span class="cut"><span class="cut__base">l</span><span class="cut__top" aria-hidden="true">l</span></span>ic<span class="rp">.</span></p>
+      <p class="tl-poster__label">From somewhere high tech <span class="rp">&amp;</span> analog</p>
+    </div>
+  </section>
+
+  <footer class="tl-foot">
+    <span>Notes</span>
+    <ul>
+      <li>Untested here: Neue Haas Grotesk Display, the likely source of the reference look. It is in Adobe Fonts, so it could join the existing Typekit kit (uga7qor) at no extra request, but Adobe fonts cannot be self-hosted.</li>
+      <li>The cut is two stacked copies of the letter, clipped along one diagonal and offset. The real letter stays selectable and readable; the offset top is aria-hidden.</li>
+      <li>Grain is one inline SVG feTurbulence tile, no image request.</li>
+    </ul>
+  </footer>
+
+</main>
+</body>
+</html>

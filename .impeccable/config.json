@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "**/*.html"
+        ],
+        "createdAt": "2026-11-06T12:09:13.785Z",
+        "reason": "WOGO brand ground #d9d7d1, committed in brandbook v1/v2, not a default"
+      }
+    ]
+  }
+}

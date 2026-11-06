@@ -95,7 +95,7 @@ Vient également du copywriting — métier d'origine — donc même posture pee
 
 À éviter : explications des bases, ton condescendant, parachutage de solutions sans tradeoff.
 
-Conversations en français. Site publié en anglais.
+Conversations en anglais (depuis novembre 2026). Site publié en anglais.
 
 ---
 

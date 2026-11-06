@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO Type Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:opsz,wght@14..32,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Jost:wght@100..900&family=Newsreader:opsz,wght@6..72,200..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <style>
+    :root {
+      --bg:        #d9d7d1;
+      --ink:       #111111;
+      --ink-muted: rgba(17, 17, 17, 0.62);
+      --line:      rgba(17, 17, 17, 0.18);
+
+      --font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-rig:  "rig-solid-bold-halftone", sans-serif;
+
+      --text-xs:  11px;
+      --text-sm:  13px;
+      --text-md:  16px;
+      --display:  clamp(44px, 9vw, 96px);
+      --wordmark: clamp(56px, 13vw, 140px);
+
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  24px;
+      --space-lg:  40px;
+      --space-xl:  64px;
+      --space-2xl: 100px;
+
+      --container: 1100px;
+      --sidebar:   200px;
+      --gutter:    20px;
+      --stroke:    1px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg); color: var(--ink); }
+
+    body {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-underline-offset: 3px; }
+
+    .tl-page {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .tl-head {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl) var(--space-2xl);
+      border-bottom: var(--stroke) solid var(--ink);
+    }
+
+    .tl-head__logo { width: 100%; max-width: 160px; display: block; }
+
+    .tl-head__title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--display);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .tl-head__lede {
+      max-width: 62ch;
+      margin-top: var(--space-lg);
+      color: var(--ink-muted);
+    }
+
+    .tl-head__lede p + p { margin-top: var(--space-sm); }
+
+    .rp {
+      font-family: var(--font-rig);
+      font-weight: 700;
+      font-stretch: normal;
+      font-variation-settings: normal;
+      letter-spacing: 0.02em;
+    }
+
+    .tl-face {
+      --wght-a: 300;
+      --wght-b: 900;
+      --wdth-a: 100;
+      --wdth-b: 100;
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .tl-family {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-2xl) var(--space-sm);
+      border-bottom: var(--stroke) solid var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .tl-family span:last-child { font-weight: 400; color: var(--ink-muted); max-width: 62ch; }
+
+    .tl-face__baseline em { font-style: italic; }
+
+    .tl-face__meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: var(--text-xs);
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .tl-face__name {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .tl-face__verdict {
+      padding-top: var(--space-xs);
+      border-top: var(--stroke) solid var(--line);
+      color: var(--ink);
+    }
+
+    .tl-face__body { min-width: 0; }
+
+    .tl-face__sample {
+      font-family: var(--face);
+      font-weight: var(--wght-rest, 800);
+      font-variation-settings: "wdth" var(--wdth-rest, 100);
+      font-size: var(--display);
+      line-height: 0.95;
+      letter-spacing: var(--track, -0.02em);
+      text-wrap: balance;
+      outline: none;
+    }
+
+    .tl-face__sample:focus-visible {
+      box-shadow: 0 0 0 var(--stroke) var(--ink);
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+    }
+
+    .tl-face__baseline {
+      margin-top: var(--space-md);
+      font-family: var(--face);
+      font-weight: var(--wght-base, 500);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.25;
+    }
+
+    .tl-face__pair {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--stroke) solid var(--line);
+    }
+
+    .tl-face__pair img { width: clamp(120px, 22vw, 220px); display: block; }
+
+    .tl-face__wordmark {
+      font-family: var(--face);
+      font-weight: var(--wght-b);
+      font-variation-settings: "wdth" var(--wdth-b);
+      font-size: var(--wordmark);
+      line-height: 0.85;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .tl-face__glyphs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-lg);
+      font-family: var(--face);
+      font-weight: var(--wght-rest, 800);
+      font-variation-settings: "wdth" var(--wdth-rest, 100);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1;
+    }
+
+    .tl-face__glyphs-note {
+      margin-top: var(--space-xs);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .tl-face__range {
+      display: none;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--face);
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1;
+    }
+
+    .tl-face__range span:first-child { font-weight: var(--wght-a); font-variation-settings: "wdth" var(--wdth-a); }
+    .tl-face__range span:last-child  { font-weight: var(--wght-b); font-variation-settings: "wdth" var(--wdth-b); }
+
+    .tl-face--neg {
+      background: var(--ink);
+      color: var(--bg);
+      border-bottom-color: var(--ink);
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      --ink-muted: rgba(217, 215, 209, 0.66);
+      --line: rgba(217, 215, 209, 0.2);
+    }
+
+    .tl-face--neg .tl-face__name,
+    .tl-face--neg .tl-face__verdict { color: var(--bg); }
+    .tl-face--neg img { filter: invert(1); }
+
+    @keyframes tl-sweep {
+      from { font-weight: var(--wght-a); font-variation-settings: "wdth" var(--wdth-a); }
+      to   { font-weight: var(--wght-b); font-variation-settings: "wdth" var(--wdth-b); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .tl-face__wordmark {
+          animation: tl-sweep linear both;
+          animation-timeline: view();
+          animation-range: entry 20% cover 55%;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tl-face__range { display: flex; }
+    }
+
+    @supports not (animation-timeline: view()) {
+      .tl-face__range { display: flex; }
+    }
+
+    .tl-foot {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-xl) var(--space-2xl);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .tl-foot ul { list-style: none; max-width: 68ch; display: grid; gap: var(--space-xs); }
+
+    @media (max-width: 600px) {
+      .tl-head, .tl-face, .tl-foot, .tl-family { grid-template-columns: minmax(0, 1fr); }
+      .tl-face__pair { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+<main class="tl-page">
+
+  <header class="tl-head">
+    <img class="tl-head__logo" src="../Assets/logo-wogo.svg" alt="WOGO">
+    <div>
+      <h1 class="tl-head__title">Type Lab, round 2<span class="rp">.</span></h1>
+      <div class="tl-head__lede">
+        <p>Round 1 (<a href="type-specimen-r1.html">archived</a>) was rejected as too weird: every face had a strong personality. Round 2 goes calm. The letters stay quiet; the halftone punctuation carries the signature on its own.</p>
+        <p>Three families, seven faces, set at medium weights with tight tracking. The wordmark is in capitals, as in the logo. Scroll slowly to see each weight range; every sample is editable.</p>
+      </div>
+    </div>
+  </header>
+
+  <h2 class="tl-family"><span>Swiss neo-grotesque</span><span>Neutral letters, precision over personality. The halftone punctuation carries the signature alone.</span></h2>
+  <section class="tl-face" style="--face:'Geist'; --wght-rest:600; --wght-a:300; --wght-b:700; --track:-0.035em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Geist</h3>
+      <span>Vercel · Basement Studio<br>Variable wght 100–900<br>OFL</span>
+      <span class="tl-face__verdict">Swiss rigour drawn for screens and developer culture. Quiet, exact, very current, and widely used across tech product sites.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+  <section class="tl-face tl-face--neg" style="--face:'Inter'; --wght-rest:600; --wght-a:300; --wght-b:700; --track:-0.035em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Inter Display</h3>
+      <span>Rasmus Andersson<br>Variable wght 100–900 · opsz 14–32<br>OFL</span>
+      <span class="tl-face__verdict">The optical-size axis tightens it at display sizes. The most neutral option here: invisible by design, a risk for a signature.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+  <section class="tl-face" style="--face:'Instrument Sans'; --wght-rest:600; --wght-a:400; --wght-b:700; --wdth-rest:90; --wdth-a:75; --wdth-b:100; --track:-0.03em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Instrument Sans</h3>
+      <span>Instrument<br>Variable wght 400–700 · wdth 75–100<br>OFL</span>
+      <span class="tl-face__verdict">Swiss with a slightly condensed width axis, warmer than Geist. The width axis keeps a door open for motion.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+
+  <h2 class="tl-family"><span>Geometric sans</span><span>Circles and straight lines: the logo's round O and flat cuts, without the quirks.</span></h2>
+  <section class="tl-face" style="--face:'Jost'; --wght-rest:500; --wght-a:300; --wght-b:700; --track:-0.02em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Jost</h3>
+      <span>indestructible type*<br>Variable wght 100–900<br>OFL</span>
+      <span class="tl-face__verdict">A Futura revival. Pure circles, pointed apex on the W like the logo's. The Bauhaus side of “analog”.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+  <section class="tl-face tl-face--neg" style="--face:'Outfit'; --wght-rest:500; --wght-a:200; --wght-b:700; --track:-0.025em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Outfit</h3>
+      <span>On Brand Investments<br>Variable wght 100–900<br>OFL</span>
+      <span class="tl-face__verdict">Geometric with softened joins, closer to Avenir in spirit. Friendlier than Jost, less historical.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+
+  <h2 class="tl-family"><span>Editorial serif</span><span>A sharp serif for display against the mono body. The analog voice, tension through contrast.</span></h2>
+  <section class="tl-face tl-face--neg" style="--face:'Instrument Serif'; --wght-rest:400; --wght-a:400; --wght-b:400; --wght-base:400; --track:-0.01em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Instrument Serif</h3>
+      <span>Instrument<br>Static 400 + italic<br>OFL</span>
+      <span class="tl-face__verdict">Condensed, sharp, contemporary editorial. One weight only: the frugal choice, contrast comes from size, not weight. No axis to animate.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+    </div>
+  </section>
+  <section class="tl-face" style="--face:'Newsreader'; --wght-rest:500; --wght-a:300; --wght-b:700; --wght-base:400; --track:-0.02em;">
+    <div class="tl-face__meta">
+      <h3 class="tl-face__name">Newsreader</h3>
+      <span>Production Type<br>Variable wght 200–800 · opsz 6–72<br>OFL</span>
+      <span class="tl-face__verdict">Built for reading, with an optical-size axis that sharpens it at display sizes. A newspaper's authority, more classical.</span>
+    </div>
+    <div class="tl-face__body">
+      <p class="tl-face__sample" contenteditable="true" spellcheck="false">Building in public<span class="rp">.</span></p>
+      <p class="tl-face__baseline">From somewhere high tech <span class="rp">&amp;</span> <em>analog</em></p>
+      <p class="tl-face__glyphs" aria-label="Glyph test"><span>a</span><span>g</span><span>R</span><span>k</span><span>y</span><span>G</span><span>W</span><span>0</span><span>7</span></p>
+      <div class="tl-face__pair">
+        <img src="../Assets/logo-wogo.svg" alt="">
+        <p class="tl-face__wordmark" aria-hidden="true">WOGO</p>
+      </div>
+      <p class="tl-face__range" aria-hidden="true"><span>WOGO</span><span>WOGO</span></p>
+    </div>
+  </section>
+
+  <footer class="tl-foot">
+    <span>Notes</span>
+    <ul>
+      <li>Pairing test: the body of this page is the system monospace, as on the live site. Judge each face against it.</li>
+      <li>Prototype loads from Google Fonts. The chosen face ships self-hosted as one subset woff2.</li>
+      <li>Weight sweep is scroll-driven CSS only (animation-timeline: view()). Reduced motion shows the two extremes instead.</li>
+    </ul>
+  </footer>
+
+</main>
+</body>
+</html>

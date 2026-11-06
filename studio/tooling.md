@@ -20,8 +20,12 @@
 |---|---|---|---|---|
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 4.8.0 · `c3bb418` | Directeur design : critique, audit, polish, typeset, colorize, animate | Installé · hook non activé |
 | `emilkowal-animations` | [pproenca/dot-skills](https://github.com/pproenca/dot-skills) `.experimental/` | `cf93c57` | Règles de motion (easing, timing, propriétés, reduced-motion) | Installé |
+| `chrome-devtools` (MCP) | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | `1.12.0` | Les yeux : captures, émulation mobile, traces perf, console | Déclaré dans `.mcp.json` · actif à la prochaine session |
 
 ### Notes d'usage
+
+- **Contexte Impeccable** — `PRODUCT.md` (racine) porte la vérité produit lue par impeccable ; `.impeccable/config.json` porte les ignores du détecteur (avec raison). `DESIGN.md` sera écrit quand le brandbook sera validé.
+- **Limite connue** — Chrome headless impose un viewport minimum de 500px : les vraies vérifications mobiles passent par le MCP chrome-devtools (émulation d'appareil).
 
 - **impeccable** — le binaire du détecteur est téléchargé au premier appel (checksum vérifiée, dossier `scripts/bin/` gitignoré). Hook per-edit + deep pass au Stop : à activer avec `/impeccable hooks on` quand on attaque le portage du brandbook. Commencer par `/impeccable init` pour lui donner le contexte WOGO.
 - **emilkowal-animations** — non officiel (compilation des enseignements d'Emil Kowalski). Ignorer les règles `polish-framer-hook` et la catégorie `tw-` (Tailwind). Les règles `timing-300ms-max` valent pour l'UI, pas pour le motion éditorial du site — voir `strategy-marketing-exception`.
@@ -33,7 +37,6 @@
 | Candidat | Source | Pourquoi | Condition |
 |---|---|---|---|
 | HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Chaque expérience du lab sort aussi en clip vidéo | Dans un dossier `_video/` dédié, version figée (`hyperframes@0.8.81` comme Natura Mater) |
-| Playwright MCP ou Chrome DevTools MCP | Microsoft / Google | Les yeux de la boucle agentique : captures, reduced-motion, perf | Avant le premier chantier motion |
 | `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Second directeur artistique (dials variance / motion / densité) | Test A/B isolé contre impeccable, même brief — publié dans `lab` |
 | Motion audit | `lottiefiles/motion-design-skill` ou `kylezantos/design-motion-principles` | Mode audit des clichés de motion IA | Après 2 semaines avec emilkowal-animations |
 | Arcade | ? | Montage vidéo (à identifier) | Basse priorité |
