@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brandbook v2 — WOGO</title>
+
+  <!-- Cabinet Grotesk via Fontshare -->
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap" rel="stylesheet">
+  <!-- Rig Solid via Adobe Fonts -->
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+
+  <style>
+
+    /* ── Reset ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens ─────────────────────────────────────────────────── */
+    :root {
+      --bg:        #d9d7d1;
+      --ink:       #111111;
+      --ink-muted: rgba(0, 0, 0, 0.45);
+      --line:      rgba(0, 0, 0, 0.18);
+
+      --font-mono:  ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-display: "Cabinet Grotesk", sans-serif;
+
+      /* Échelle de texte — multiples de 4px */
+      --text-xs:  10px;
+      --text-sm:  12px;
+      --text-md:  16px;
+      --text-lg:  20px;
+      --text-xl:  24px;
+      --text-2xl: 36px;
+      --text-3xl: 56px;
+      --text-4xl: 80px;
+
+      --space-2xs:  4px;
+      --space-xs:   8px;
+      --space-sm:   16px;
+      --space-md:   24px;
+      --space-lg:   40px;
+      --space-xl:   64px;
+      --space-2xl: 100px;
+
+      --container: 1100px;
+      --sidebar:   200px;
+      --stroke:    1px;
+      --pad:       18px;
+      --gutter:    20px;
+      --sep-gap:   6px;   /* gap top/bottom des séparateurs verticaux */
+    }
+
+    /* ── Base ───────────────────────────────────────────────────── */
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.7;
+    }
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .bb-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ── Label ──────────────────────────────────────────────────── */
+    .bb-label {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ── Cover (header négatif) ─────────────────────────────────── */
+    .bb-cover {
+      background: var(--ink);
+      border-bottom: var(--stroke) solid var(--line-neg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* Barre top */
+    .bb-cover-top {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr auto;
+      align-items: center;
+      border-bottom: var(--stroke) solid var(--line-neg);
+    }
+    .bb-cover-top > div { padding: var(--pad); position: relative; }
+    .bb-cover-top > div:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: var(--sep-gap);
+      bottom: var(--sep-gap);
+      width: var(--stroke);
+      background: var(--line-neg);
+    }
+
+    /* Corps principal */
+    .bb-cover-body {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      gap: var(--space-lg);
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--stroke) solid var(--line-neg);
+    }
+    .bb-cover-aside {
+      font-size: var(--text-xs);
+      color: var(--muted-neg);
+      letter-spacing: 0.04em;
+      line-height: 2;
+      padding-top: 4px;
+    }
+    .bb-cover-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 96px;
+      line-height: 0.9;
+      letter-spacing: 0.05em;
+      color: var(--ink-neg);
+    }
+    .bb-cover-sub {
+      font-size: var(--text-xs);
+      color: var(--muted-neg);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: var(--space-lg);
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    /* CLASH DISPLAY — USE 1/3 : hero tagline */
+    .bb-hero {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      border-bottom: var(--stroke) solid var(--line);
+      padding: var(--space-2xl) 0;
+      margin-bottom: var(--space-2xl);
+    }
+    .bb-hero-aside {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      line-height: 2;
+      padding-top: 6px;
+    }
+    .bb-hero-tagline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 96px;
+      line-height: 0.9;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .bb-hero-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      line-height: 1.8;
+      margin-top: var(--space-lg);
+      max-width: 440px;
+    }
+
+    /* ── Section ────────────────────────────────────────────────── */
+    .bb-section { margin-bottom: var(--space-2xl); }
+    .bb-section-header {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      border-top: var(--stroke) solid var(--line);
+      margin-bottom: var(--space-lg);
+    }
+    .bb-section-num {
+      padding: var(--pad) var(--pad) var(--pad) 0;
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      position: relative;
+    }
+    .bb-section-num::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: var(--sep-gap);
+      bottom: var(--sep-gap);
+      width: var(--stroke);
+      background: var(--line);
+    }
+    .bb-section-title {
+      padding: var(--pad);
+      font-size: var(--text-sm);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bb-content {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+    }
+    .bb-aside {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      padding-right: var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* ── Identity ───────────────────────────────────────────────── */
+    .bb-logo-block {
+      border: var(--stroke) solid var(--line);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+    }
+    .bb-logo-block--hero img { height: 64px; width: auto; }
+    .bb-logo-block--sm img  { height: 28px; width: auto; }
+
+    .bb-identity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--stroke);
+      background: var(--line);
+      border: var(--stroke) solid var(--line);
+    }
+    .bb-identity-cell { background: var(--bg); padding: var(--space-md); }
+    .bb-identity-cell .bb-label { display: block; margin-bottom: var(--space-xs); }
+    .bb-identity-cell p { font-size: var(--text-sm); line-height: 1.8; }
+
+    /* ── Colour ─────────────────────────────────────────────────── */
+    .bb-palette {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .bb-swatch { display: flex; flex-direction: column; }
+    .bb-swatch-color {
+      height: 100px;
+      border: var(--stroke) solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-xs);
+    }
+    .bb-swatch-info { padding-top: var(--space-xs); }
+    .bb-swatch-name { display: block; font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+    .bb-swatch-hex  { display: block; font-size: var(--text-xs); color: var(--ink-muted); }
+    .bb-swatch-var  { display: block; font-size: var(--text-xs); color: var(--ink-muted); opacity: 0.6; }
+
+    /* ── Typography ─────────────────────────────────────────────── */
+    /* CLASH DISPLAY — USE 2/3 : type scale specimen */
+    .bb-type-system {
+      display: flex;
+      flex-direction: column;
+      gap: var(--stroke);
+      background: var(--line);
+      border: var(--stroke) solid var(--line);
+      margin-bottom: var(--space-lg);
+    }
+    .bb-type-block { background: var(--bg); }
+    .bb-type-block-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 8px var(--pad);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+    .bb-type-block-role { font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+    .bb-type-block-spec { font-size: var(--text-xs); color: var(--ink-muted); }
+    .bb-type-block-body { padding: var(--space-md) var(--pad); }
+
+    .bb-clash-display {
+      font-family: var(--font-display);
+      line-height: 0.92;
+      letter-spacing: 0.05em;
+    }
+
+    .bb-mono-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .bb-mono-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 120px;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--stroke) solid var(--line);
+      padding-bottom: var(--space-sm);
+    }
+    .bb-mono-size { font-size: var(--text-xs); color: var(--ink-muted); letter-spacing: 0.08em; }
+    .bb-mono-role { font-size: var(--text-xs); color: var(--ink-muted); text-align: right; }
+
+    /* Font mixing — letters & punctuation */
+    .bb-mix-table {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: var(--stroke);
+      background: var(--line);
+      border: var(--stroke) solid var(--line);
+      margin-top: var(--space-sm);
+    }
+    .bb-mix-cell {
+      background: var(--bg);
+      padding: var(--space-sm) var(--pad);
+      font-size: var(--text-xs);
+      line-height: 1.7;
+    }
+    .bb-mix-cell--label  { color: var(--ink-muted); letter-spacing: 0.06em; }
+    .bb-mix-cell--glyphs { font-family: var(--font-mono); word-break: break-all; }
+
+    .bb-code-block {
+      border: var(--stroke) solid var(--line);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      line-height: 1.7;
+      white-space: pre;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+    .bb-code-comment { color: var(--ink-muted); }
+
+    /* ── Spacing ────────────────────────────────────────────────── */
+    .bb-space-scale { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .bb-space-row { display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: var(--space-sm); }
+    .bb-space-bar { height: 6px; background: var(--ink); opacity: 0.3; }
+    .bb-space-label { font-size: var(--text-xs); color: var(--ink-muted); line-height: 1.5; }
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .bb-header-preview { border: var(--stroke) solid var(--line); overflow: hidden; }
+    .bb-header-preview-inner { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; border-bottom: var(--stroke) solid var(--line); }
+    .bb-header-preview-inner > div { padding: 12px 14px; font-size: var(--text-xs); border-right: var(--stroke) solid var(--line); }
+    .bb-header-preview-inner > div:last-child { border-right: none; }
+    .bb-header-preview-body { display: grid; grid-template-columns: 100px 1fr; }
+    .bb-header-preview-sidebar { padding: 14px; border-right: var(--stroke) solid var(--line); }
+    .bb-header-preview-sidebar a { display: block; font-size: var(--text-xs); color: var(--ink); text-decoration: none; padding: 3px 0; }
+    .bb-header-preview-main { padding: 14px; font-size: var(--text-xs); color: var(--ink-muted); }
+
+    /* ── Components ─────────────────────────────────────────────── */
+    .bb-components { display: flex; flex-direction: column; gap: var(--space-md); }
+    .bb-comp-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-sm); align-items: start; padding-bottom: var(--space-md); border-bottom: var(--stroke) solid var(--line); }
+    .bb-comp-label { font-size: var(--text-xs); color: var(--ink-muted); letter-spacing: 0.06em; padding-top: 2px; }
+    .bb-comp-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .bb-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: var(--text-sm); }
+    .bb-link:hover { opacity: 0.6; }
+    .bb-tag { display: inline-block; font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; border: var(--stroke) solid rgba(0,0,0,0.25); padding: 4px 10px; }
+    .bb-badge { display: inline-block; font-size: var(--text-xs); letter-spacing: 0.08em; background: var(--ink); color: var(--bg); padding: 3px 8px; }
+    .bb-separator { width: 100%; height: var(--stroke); background: var(--line); }
+
+    /* ── Voice & Tone ───────────────────────────────────────────── */
+    /* CLASH DISPLAY — USE 3/3 : pull quote */
+    .bb-quote {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--text-3xl);
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      border-left: 2px solid var(--ink);
+      padding-left: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .bb-tone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--stroke);
+      background: var(--line);
+      border: var(--stroke) solid var(--line);
+    }
+    .bb-tone-cell { background: var(--bg); padding: var(--space-md); }
+    .bb-tone-cell .bb-label { display: block; margin-bottom: var(--space-sm); }
+    .bb-tone-cell ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-xs); }
+    .bb-tone-cell li { font-size: var(--text-sm); padding-left: var(--space-sm); position: relative; }
+    .bb-tone-cell li::before { content: '—'; position: absolute; left: 0; color: var(--ink-muted); }
+
+    /* ── Principles ─────────────────────────────────────────────── */
+    .bb-principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--stroke);
+      background: var(--line);
+      border: var(--stroke) solid var(--line);
+    }
+    .bb-principle { background: var(--bg); padding: var(--space-md); }
+    .bb-principle-num { font-size: var(--text-xs); color: var(--ink-muted); letter-spacing: 0.12em; display: block; margin-bottom: var(--space-sm); }
+    .bb-principle-title { font-size: var(--text-md); display: block; margin-bottom: var(--space-xs); }
+    .bb-principle-body { font-size: var(--text-xs); color: var(--ink-muted); line-height: 1.8; }
+
+    /* ── Négatif — tokens ──────────────────────────────────────────── */
+    :root {
+      --line-neg:  rgba(217, 215, 209, 0.18);
+      --ink-neg:   #d9d7d1;
+      --muted-neg: rgba(217, 215, 209, 0.45);
+    }
+
+    /* Bannière logo pleine largeur */
+    .bb-neg-banner {
+      background: var(--ink);
+      border-top: var(--stroke) solid var(--line-neg);
+      border-bottom: var(--stroke) solid var(--line-neg);
+      padding: var(--space-xl) var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* Statement pleine largeur */
+    .bb-neg-statement {
+      background: var(--ink);
+      border-top: var(--stroke) solid var(--line-neg);
+      border-bottom: var(--stroke) solid var(--line-neg);
+      margin-bottom: var(--space-2xl);
+    }
+    .bb-neg-statement-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--gutter);
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      gap: var(--space-lg);
+    }
+    .bb-neg-statement-aside {
+      font-size: var(--text-xs);
+      color: var(--muted-neg);
+      letter-spacing: 0.04em;
+      line-height: 2;
+      padding-top: 6px;
+    }
+    .bb-neg-statement-tagline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--text-4xl);
+      line-height: 0.92;
+      letter-spacing: 0.05em;
+      color: var(--ink-neg);
+    }
+    .bb-neg-statement-sub {
+      font-size: var(--text-xs);
+      color: var(--muted-neg);
+      line-height: 1.8;
+      margin-top: var(--space-md);
+    }
+
+    /* Card négative inline */
+    .bb-neg-card {
+      background: var(--ink);
+      border: var(--stroke) solid var(--line-neg);
+      padding: var(--space-lg);
+      color: var(--ink-neg);
+      margin-top: var(--space-lg);
+    }
+    .bb-neg-card .bb-label { color: var(--muted-neg); }
+    .rp        { font-family: 'rig-solid-bold-halftone', sans-serif; font-weight: 700; }
+    .rp--sm    { font-size: 0.87em; vertical-align: 0.1em; margin-left: 0.04em; }
+    .bb-neg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--stroke) solid var(--line-neg);
+    }
+
+    /* Section entière en négatif */
+    .bb-neg-section {
+      background: var(--ink);
+      border-top: var(--stroke) solid var(--line-neg);
+      border-bottom: var(--stroke) solid var(--line-neg);
+      margin-bottom: var(--space-2xl);
+    }
+    .bb-neg-section .bb-section { margin-bottom: 0; padding-bottom: var(--space-2xl); }
+    .bb-neg-section .bb-section-header { border-top-color: var(--line-neg); }
+    .bb-neg-section .bb-section-num { color: var(--muted-neg); }
+    .bb-neg-section .bb-section-num::after { background: var(--line-neg); }
+    .bb-neg-section .bb-section-title { color: var(--ink-neg); }
+    .bb-neg-section .bb-aside { color: var(--muted-neg); }
+    .bb-neg-section .bb-principles { background: var(--line-neg); border-color: var(--line-neg); }
+    .bb-neg-section .bb-principle { background: var(--ink); }
+    .bb-neg-section .bb-principle-num { color: var(--muted-neg); }
+    .bb-neg-section .bb-principle-title { color: var(--ink-neg); }
+    .bb-neg-section .bb-principle-body { color: var(--muted-neg); }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    .bb-footer {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr auto;
+      align-items: center;
+      border-top: var(--stroke) solid var(--line);
+      border-bottom: var(--stroke) solid var(--line);
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .bb-footer > div { padding: var(--pad); position: relative; }
+    .bb-footer > div:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: var(--sep-gap);
+      bottom: var(--sep-gap);
+      width: var(--stroke);
+      background: var(--line);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ── Cover — header négatif ────────────────────────────────────── -->
+<div class="bb-cover">
+  <div class="bb-container">
+
+    <!-- Barre top -->
+    <div class="bb-cover-top">
+      <div>
+        <img src="Assets/logo-wogo.svg" alt="WOGO" style="height:40px;width:auto;max-width:100%;filter:invert(1);">
+      </div>
+      <div>
+        <span class="bb-label" style="color:var(--muted-neg);">Brandbook v2 — Identity system</span>
+      </div>
+      <div>
+        <span class="bb-label" style="color:var(--muted-neg);">2026</span>
+      </div>
+    </div>
+
+    <!-- Corps principal -->
+    <div class="bb-cover-body">
+      <div class="bb-cover-aside">
+        Cabinet Grotesk<br>
+        Rig Solid Halftone<br>
+        System monospace<br>
+        —<br>
+        Positif / Négatif<br>
+        Grid discipline<br>
+        —<br>
+        v2 — 2026
+      </div>
+      <div>
+        <p class="bb-cover-title">Wogo<br>Brandbook.</p>
+        <p class="bb-cover-sub">Creative lab — identity &amp; design system</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Hero — Cabinet Grotesk 1/3 ──────────────────────────────────── -->
+<div class="bb-container">
+  <div class="bb-hero">
+    <div class="bb-hero-aside">
+      Cabinet Grotesk<br>800 — Fontshare<br>—<br>Hero tagline<br>Display use 1/3
+    </div>
+    <div>
+      <p class="bb-hero-tagline">Building<br>in public.</p>
+      <p class="bb-hero-sub">
+        Cabinet Grotesk — display typeface for Wogo.<br>
+        Reserved for taglines, hero statements, and pull quotes.<br>
+        All other text — labels, body, metadata — remains system monospace.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Rig Solid — test ───────────────────────────────────────────── -->
+<div class="bb-neg-statement" style="margin-bottom:var(--space-2xl);">
+  <div class="bb-neg-statement-inner">
+    <div class="bb-neg-statement-aside">
+      Rig Solid<br>Adobe Fonts<br>—<br>Test glyphes<br>spéciaux
+    </div>
+    <div>
+      <span class="bb-label" style="color:var(--muted-neg);display:block;margin-bottom:var(--space-md);">Font mixing — Cabinet Grotesk + Rig Solid ponctuation</span>
+
+      <!-- Glyphes décoratifs Rig Solid seuls -->
+      <p style="font-family:'rig-solid-bold-halftone',sans-serif;font-weight:700;font-size:96px;line-height:0.88;letter-spacing:0.04em;color:var(--ink-neg);">&amp; « » ! ? / [ ] &lt; &gt; . , — ×</p>
+
+      <!-- Titres avec ponctuation Rig Solid -->
+      <div style="display:flex;flex-direction:column;gap:var(--space-md);margin-top:var(--space-lg);border-top:1px solid var(--line-neg);padding-top:var(--space-lg);">
+        <p class="bb-clash-display" style="font-size:56px;font-weight:900;color:var(--ink-neg);">Building in public.</p>
+        <p class="bb-clash-display" style="font-size:56px;font-weight:900;color:var(--ink-neg);">Learning code — one push.</p>
+        <p class="bb-clash-display" style="font-size:56px;font-weight:900;color:var(--ink-neg);">Version after version — what?</p>
+      </div>
+
+      <p style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted-neg);margin-top:var(--space-lg);line-height:1.8;">
+        Lettres → Cabinet Grotesk 900 &nbsp;/&nbsp; Ponctuation <span class="rp">. , ; : — … × ! ? / [ ] &lt; &gt; &amp; « »</span> → Rig Solid Halftone
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 01 — Identity — logo 2/4 ──────────────────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">01</div>
+      <div class="bb-section-title">Identity</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside" style="justify-content:space-between;">
+        <div>
+          <img src="Assets/logo-wogo-wo.svg" alt="WO" style="height:28px;width:auto;display:block;margin-bottom:4px;">
+          <img src="Assets/logo-wogo-go.svg" alt="GO" style="height:28px;width:auto;display:block;">
+        </div>
+        <span>Logo<br>Name<br>Positioning</span>
+      </div>
+      <div>
+
+        <blockquote class="bb-quote">
+          Creative. Curious.<br>Never Polished!
+        </blockquote>
+
+        <div class="bb-logo-block bb-logo-block--hero" style="margin-bottom:var(--space-md);">
+          <img src="Assets/logo-wogo.svg" alt="WOGO logo">
+        </div>
+
+        <div class="bb-identity-grid">
+          <div class="bb-identity-cell">
+            <span class="bb-label">What</span>
+            <p>A personal creative lab — exploring storytelling, design, and front-end creation. Not a portfolio, not a blog. A public record of learning.</p>
+          </div>
+          <div class="bb-identity-cell">
+            <span class="bb-label">Who</span>
+            <p>One person. Building in public, version after version. Learning code and design simultaneously, with a frugal, post-fossil mindset.</p>
+          </div>
+          <div class="bb-identity-cell">
+            <span class="bb-label">Tagline</span>
+            <p>Learning code one push at a time.</p>
+          </div>
+          <div class="bb-identity-cell">
+            <span class="bb-label">Position</span>
+            <p>Conscious digital creation. Anti-bloat. Anti-trend. Slow, intentional evolution with transparent process.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 02 — Colour — logo 3/4 ────────────────────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">02</div>
+      <div class="bb-section-title">Colour</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Palette<br>Tokens<br>Usage
+      </div>
+      <div>
+
+        <div class="bb-palette">
+          <div class="bb-swatch">
+            <div class="bb-swatch-color" style="background:#d9d7d1;">
+              <img src="Assets/logo-wogo.svg" alt="WOGO" style="height:16px;width:auto;opacity:0.35;">
+            </div>
+            <div class="bb-swatch-info">
+              <span class="bb-swatch-name">Background</span>
+              <span class="bb-swatch-hex">#D9D7D1</span>
+              <span class="bb-swatch-var">--bg</span>
+            </div>
+          </div>
+          <div class="bb-swatch">
+            <div class="bb-swatch-color" style="background:#111111;">
+              <img src="Assets/logo-wogo.svg" alt="WOGO" style="height:16px;width:auto;opacity:0.4;filter:invert(1);">
+            </div>
+            <div class="bb-swatch-info">
+              <span class="bb-swatch-name">Ink</span>
+              <span class="bb-swatch-hex">#111111</span>
+              <span class="bb-swatch-var">--ink</span>
+            </div>
+          </div>
+          <div class="bb-swatch">
+            <div class="bb-swatch-color" style="background:rgba(0,0,0,0.45);"></div>
+            <div class="bb-swatch-info">
+              <span class="bb-swatch-name">Ink Muted</span>
+              <span class="bb-swatch-hex">rgba(0,0,0,.45)</span>
+              <span class="bb-swatch-var">--ink-muted</span>
+            </div>
+          </div>
+          <div class="bb-swatch">
+            <div class="bb-swatch-color" style="background:rgba(0,0,0,0.18);"></div>
+            <div class="bb-swatch-info">
+              <span class="bb-swatch-name">Line</span>
+              <span class="bb-swatch-hex">rgba(0,0,0,.18)</span>
+              <span class="bb-swatch-var">--line</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;">
+          Two-colour system : warm gray background + near-black ink.<br>
+          No accent colour. Visual hierarchy through opacity and weight only.<br>
+          A colour will be introduced only if functionally necessary.
+        </p>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 03 — Typography — Cabinet Grotesk 2/3 ───────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">03</div>
+      <div class="bb-section-title">Typography</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Two faces<br>Scale<br>Roles<br>—<br>Display use 2/3
+      </div>
+      <div>
+
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);margin-bottom:var(--space-lg);line-height:1.8;">
+          Two typefaces — one rule :<br>
+          Cabinet Grotesk for display, headings, pull quotes.<br>
+          System monospace for everything else.
+        </p>
+
+        <!-- Cabinet Grotesk scale -->
+        <span class="bb-label" style="display:block;margin-bottom:var(--space-sm);">Cabinet Grotesk — variations</span>
+        <div class="bb-type-system" style="margin-bottom:var(--space-lg);">
+
+          <div class="bb-type-block">
+            <div class="bb-type-block-header">
+              <span class="bb-type-block-role">Display — hero / cover</span>
+              <span class="bb-type-block-spec">700 — 80px</span>
+            </div>
+            <div class="bb-type-block-body">
+              <p class="bb-clash-display" style="font-size:80px;font-weight:900;">
+                Building in public.
+              </p>
+            </div>
+          </div>
+
+          <div class="bb-type-block">
+            <div class="bb-type-block-header">
+              <span class="bb-type-block-role">Display — section statement</span>
+              <span class="bb-type-block-spec">700 — 56px</span>
+            </div>
+            <div class="bb-type-block-body">
+              <p class="bb-clash-display" style="font-size:56px;font-weight:900;">
+                Learning code one push at a time.
+              </p>
+            </div>
+          </div>
+
+          <div class="bb-type-block">
+            <div class="bb-type-block-header">
+              <span class="bb-type-block-role">Pull quote</span>
+              <span class="bb-type-block-spec">500 — 36px</span>
+            </div>
+            <div class="bb-type-block-body">
+              <p class="bb-clash-display" style="font-size:36px;font-weight:900;">
+                Not a portfolio, not a blog.<br>A public record of learning.
+              </p>
+            </div>
+          </div>
+
+          <div class="bb-type-block">
+            <div class="bb-type-block-header">
+              <span class="bb-type-block-role">Heading</span>
+              <span class="bb-type-block-spec">600 — 24px</span>
+            </div>
+            <div class="bb-type-block-body">
+              <p class="bb-clash-display" style="font-size:24px;font-weight:900;line-height:1.2;">
+                Creative lab — content × front-end × visual exploration
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mono scale -->
+        <span class="bb-label" style="display:block;margin-bottom:var(--space-sm);">System Monospace — all other text</span>
+        <div class="bb-mono-scale">
+          <div class="bb-mono-row">
+            <span class="bb-mono-size">18px</span>
+            <span style="font-size:18px;line-height:1;">Sub heading</span>
+            <span class="bb-mono-role">H2</span>
+          </div>
+          <div class="bb-mono-row">
+            <span class="bb-mono-size">14px</span>
+            <span style="font-size:14px;line-height:1;">Section label</span>
+            <span class="bb-mono-role">H3 / label</span>
+          </div>
+          <div class="bb-mono-row">
+            <span class="bb-mono-size">12px</span>
+            <span style="font-size:12px;line-height:1;">Body text, navigation, buttons</span>
+            <span class="bb-mono-role">Base — body</span>
+          </div>
+          <div class="bb-mono-row" style="border-bottom:none;">
+            <span class="bb-mono-size">10px</span>
+            <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;">METADATA — VERSION — DATE</span>
+            <span class="bb-mono-role">Caption / meta</span>
+          </div>
+        </div>
+
+        <!-- Font mixing system — letters & punctuation -->
+        <span class="bb-label" style="display:block;margin-top:var(--space-lg);margin-bottom:var(--space-sm);">Font mixing — letters and punctuation</span>
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;margin-bottom:var(--space-md);">
+          Two typefaces, one continuous voice : Cabinet Grotesk carries the letters,<br>
+          Rig Solid Halftone takes over on punctuation and symbols.<br>
+          The reader hears a single typographic voice that simply changes timbre<br>
+          when the line breathes.
+        </p>
+
+        <div class="bb-mix-table">
+          <div class="bb-mix-cell bb-mix-cell--label">Cabinet Grotesk</div>
+          <div class="bb-mix-cell bb-mix-cell--glyphs">A–Z &nbsp; a–z &nbsp; 0–9 &nbsp; latin extended (à é î ñ …)</div>
+          <div class="bb-mix-cell bb-mix-cell--label">Rig Solid Halftone</div>
+          <div class="bb-mix-cell bb-mix-cell--glyphs">! &nbsp; " &nbsp; &amp; &nbsp; ' &nbsp; ( ) &nbsp; * + , - . / &nbsp; : ; &nbsp; &lt; = &gt; &nbsp; ? &nbsp; @ &nbsp; [ ] &nbsp; « » &nbsp; – — &nbsp; … &nbsp; ×</div>
+        </div>
+
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;margin-top:var(--space-md);margin-bottom:var(--space-sm);">
+          Native CSS handles the swap. Each glyph is automatically routed to<br>
+          the right typeface through <span style="font-family:var(--font-mono);">unicode-range</span>, declared once on a single<br>
+          <span style="font-family:var(--font-mono);">font-family</span>. No JavaScript, no markup, no manual wrapping —<br>
+          the browser does the work.
+        </p>
+
+<pre class="bb-code-block"><span class="bb-code-comment">/* Letters → Cabinet Grotesk */</span>
+@font-face {
+  font-family: "Wogo Display";
+  src: url("cabinet-grotesk-800.woff2") format("woff2");
+  unicode-range: U+0030-0039, U+0041-005A,
+                 U+0061-007A, U+00C0-024F;
+}
+
+<span class="bb-code-comment">/* Punctuation &amp; symbols → Rig Solid Halftone */</span>
+@font-face {
+  font-family: "Wogo Display";
+  src: url("rig-solid-halftone.woff2") format("woff2");
+  unicode-range: U+0021-0040, U+005B-0060,
+                 U+007B-007E, U+00AB, U+00BB,
+                 U+00D7, U+2013-2014,
+                 U+2018-201D, U+2026;
+}</pre>
+
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;margin-top:var(--space-md);">
+          This brandbook prototype currently uses a small JS wrapper at the<br>
+          bottom of the page to route punctuation through the <span style="font-family:var(--font-mono);">.rp</span> class.<br>
+          The production implementation will move to <span style="font-family:var(--font-mono);">unicode-range</span> for a<br>
+          CSS-native, JS-free, frugal port — fewer requests, less code, same intent.
+        </p>
+
+        <!-- Card négative — dark mode preview -->
+        <div class="bb-neg-card">
+          <div class="bb-neg-card-header">
+            <span class="bb-label">Dark mode — positive / negative</span>
+            <img src="Assets/logo-wogo.svg" alt="WOGO" style="height:14px;width:auto;filter:invert(1);opacity:0.5;">
+          </div>
+          <p style="font-family:var(--font-display);font-weight:900;font-size:56px;line-height:0.92;letter-spacing:0.05em;color:var(--ink-neg);">
+            Building<br>in public.
+          </p>
+          <p style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted-neg);line-height:1.8;margin-top:var(--space-md);">
+            A personal laboratory where I explore storytelling,<br>
+            design and front-end creation while learning in public.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 04 — Spacing ───────────────────────────────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">04</div>
+      <div class="bb-section-title">Spacing</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Scale<br>Tokens<br>Usage
+      </div>
+      <div>
+        <div class="bb-space-scale">
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-2xs<br>4px</span>
+            <div class="bb-space-bar" style="width:4px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-xs<br>8px</span>
+            <div class="bb-space-bar" style="width:8px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-sm<br>16px</span>
+            <div class="bb-space-bar" style="width:16px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-md<br>24px</span>
+            <div class="bb-space-bar" style="width:24px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-lg<br>40px</span>
+            <div class="bb-space-bar" style="width:40px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-xl<br>64px</span>
+            <div class="bb-space-bar" style="width:64px;"></div>
+          </div>
+          <div class="bb-space-row">
+            <span class="bb-space-label">--space-2xl<br>100px</span>
+            <div class="bb-space-bar" style="width:100px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 05 — Layout ────────────────────────────────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">05</div>
+      <div class="bb-section-title">Layout</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Grid<br>Container<br>Sidebar
+      </div>
+      <div>
+
+        <p style="font-size:var(--text-xs);color:var(--ink-muted);line-height:1.8;margin-bottom:var(--space-md);">
+          Systematic grid with fixed sidebar (160px) + fluid main content.<br>
+          Container max-width: 1100px. Gutter: 20px. Stroke: 1px.
+        </p>
+
+        <div class="bb-header-preview">
+          <div class="bb-header-preview-inner">
+            <div>Logo</div>
+            <div>Tagline</div>
+            <div>v0.x</div>
+          </div>
+          <div class="bb-header-preview-body">
+            <div class="bb-header-preview-sidebar">
+              <a href="#">Home</a>
+              <a href="#">Manifesto</a>
+              <a href="#">Lab</a>
+              <a href="#">Notes</a>
+            </div>
+            <div class="bb-header-preview-main">
+              Main content area — fluid width
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 06 — Components ────────────────────────────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">06</div>
+      <div class="bb-section-title">Components</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Links<br>Tags<br>Badges<br>Dividers
+      </div>
+      <div>
+
+        <div class="bb-components">
+          <div class="bb-comp-row">
+            <span class="bb-comp-label">Link</span>
+            <div class="bb-comp-demo">
+              <a href="#" class="bb-link">Default link</a>
+              <a href="#" class="bb-link" style="opacity:0.6;">Hover state</a>
+            </div>
+          </div>
+          <div class="bb-comp-row">
+            <span class="bb-comp-label">Tag</span>
+            <div class="bb-comp-demo">
+              <span class="bb-tag">CSS</span>
+              <span class="bb-tag">Layout</span>
+              <span class="bb-tag">Visual test</span>
+            </div>
+          </div>
+          <div class="bb-comp-row">
+            <span class="bb-comp-label">Badge</span>
+            <div class="bb-comp-demo">
+              <span class="bb-badge">v0.6</span>
+              <span class="bb-badge">WIP</span>
+            </div>
+          </div>
+          <div class="bb-comp-row" style="border-bottom:none;">
+            <span class="bb-comp-label">Separator</span>
+            <div class="bb-comp-demo" style="flex-direction:column;align-items:stretch;width:100%;">
+              <div class="bb-separator"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ── 07 — Voice & Tone — Cabinet Grotesk 3/3 ─────────────────────── -->
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">07</div>
+      <div class="bb-section-title">Voice & Tone</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Writing<br>Language<br>Register<br>—<br>Display use 3/3
+      </div>
+      <div>
+
+        <blockquote class="bb-quote">
+          Direct. Curious.<br>Never polished.
+        </blockquote>
+
+        <div class="bb-tone-grid">
+          <div class="bb-tone-cell">
+            <span class="bb-label">Is</span>
+            <ul>
+              <li>Direct and honest</li>
+              <li>First person singular — I build, I explore</li>
+              <li>Technical but readable</li>
+              <li>Curious, not expert</li>
+              <li>Short sentences. No padding</li>
+              <li>English — default language</li>
+            </ul>
+          </div>
+          <div class="bb-tone-cell">
+            <span class="bb-label">Is not</span>
+            <ul>
+              <li>Self-promotional</li>
+              <li>Trend-chasing or hype-driven</li>
+              <li>Over-polished or corporate</li>
+              <li>Verbose or explanatory for its own sake</li>
+              <li>Emoji, exclamation marks, buzzwords</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 08 — Design Principles — négatif ──────────────────────────── -->
+<div class="bb-neg-section">
+<div class="bb-container">
+  <section class="bb-section">
+    <div class="bb-section-header">
+      <div class="bb-section-num">08</div>
+      <div class="bb-section-title">Design Principles</div>
+    </div>
+    <div class="bb-content">
+      <div class="bb-aside">
+        Philosophy<br>Decisions<br>Rules
+      </div>
+      <div>
+
+        <div class="bb-principles">
+          <div class="bb-principle">
+            <span class="bb-principle-num">01</span>
+            <span class="bb-principle-title">Frugal first</span>
+            <p class="bb-principle-body">No framework. No dependency unless truly necessary. Native HTML + CSS is the default answer. Add only what earns its place.</p>
+          </div>
+          <div class="bb-principle">
+            <span class="bb-principle-num">02</span>
+            <span class="bb-principle-title">Visible process</span>
+            <p class="bb-principle-body">Version numbers are visible. Work in progress is the point. The site shows its own evolution — no hiding the seams.</p>
+          </div>
+          <div class="bb-principle">
+            <span class="bb-principle-num">03</span>
+            <span class="bb-principle-title">Grid discipline</span>
+            <p class="bb-principle-body">Layout decisions come from the grid. Sidebar 160px. Stroke 1px. Lines create structure. Colour does not carry hierarchy.</p>
+          </div>
+          <div class="bb-principle">
+            <span class="bb-principle-num">04</span>
+            <span class="bb-principle-title">Slow iteration</span>
+            <p class="bb-principle-body">Weekly cadence. One idea per version. No big-bang redesigns. Build understanding through repetition and small changes.</p>
+          </div>
+          <div class="bb-principle">
+            <span class="bb-principle-num">05</span>
+            <span class="bb-principle-title">Text over decoration</span>
+            <p class="bb-principle-body">Content drives the design. No ornament without function. A well-placed line is enough. Typography is the visual element.</p>
+          </div>
+          <div class="bb-principle">
+            <span class="bb-principle-num">06</span>
+            <span class="bb-principle-title">Post-fossil mindset</span>
+            <p class="bb-principle-body">Conscious digital creation. Lightweight pages. System fonts. No unnecessary requests. Less is the right direction.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ── Footer négatif ────────────────────────────────────────────── -->
+<div class="bb-cover" style="margin-bottom:0;border-top:var(--stroke) solid var(--line-neg);">
+  <div class="bb-container">
+
+    <!-- Corps principal -->
+    <div class="bb-cover-body">
+      <div class="bb-cover-aside">
+        wogo-studio.be<br>
+        GitHub Pages<br>
+        —<br>
+        Work in progress<br>
+        v2 — 2026
+      </div>
+      <div>
+        <p class="bb-cover-title">Learning<br>code.</p>
+        <p class="bb-cover-sub">One push at a time.</p>
+      </div>
+    </div>
+
+    <!-- Barre bottom -->
+    <div class="bb-cover-top" style="border-top:var(--stroke) solid var(--line-neg);border-bottom:none;">
+      <div>
+        <img src="Assets/logo-wogo.svg" alt="WOGO" style="height:40px;width:auto;max-width:100%;filter:invert(1);">
+      </div>
+      <div>
+        <span class="bb-label" style="color:var(--muted-neg);">Brandbook v2 — Identity system — 2026</span>
+      </div>
+      <div>
+        <span class="bb-label" style="color:var(--muted-neg);">Work in progress</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const PUNCT = /([!?.,;:()\[\]{}&«»\u002D\u2013\u2014\u2026\u00D7"'\/])/g;
+  const SELECTORS = [
+    '.bb-hero-tagline',
+    '.bb-clash-display',
+    '.bb-quote',
+    '.bb-neg-statement-tagline',
+    '.bb-cover-title'
+  // footer utilise aussi bb-cover-title — déjà couvert
+  ];
+
+  function wrapPunct(el) {
+    el.childNodes.forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const text = node.textContent;
+      if (!PUNCT.test(text)) return;
+      PUNCT.lastIndex = 0;
+      const wrapped = text.replace(PUNCT, '<span class="rp rp--sm">$1</span>');
+      const span = document.createElement('span');
+      span.innerHTML = wrapped;
+      node.replaceWith(...span.childNodes);
+    });
+  }
+
+  document.querySelectorAll(SELECTORS.join(',')).forEach(wrapPunct);
+</script>
+</body>
+</html>
