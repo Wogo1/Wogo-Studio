@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO Brandbook v3</title>
+  <link rel="preload" href="Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <style>
+    @font-face {
+      font-family: "Wogo Display";
+      src: url("Assets/fonts/rethink-sans-latin-wght.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg:        #d9d7d1;
+      --paper:     #cfcdc6;
+      --ink:       #111111;
+      --ink-muted: #4d4c4a;
+      --line:      rgba(17, 17, 17, 0.2);
+
+      --neg-bg:    #161616;
+      --neg-ink:   #d9d7d1;
+      --neg-muted: #a3a19c;
+      --neg-line:  rgba(217, 215, 209, 0.2);
+
+      --font-display: "Wogo Display", ui-sans-serif, system-ui, sans-serif;
+      --font-mono:    ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-rig:     "rig-solid-bold-halftone", var(--font-display);
+
+      --text-meta:      12px;
+      --text-body:      14px;
+      --text-label:     clamp(12px, 1.4vw, 16px);
+      --text-statement: clamp(32px, 5.2vw, 64px);
+      --text-display:   clamp(64px, 13vw, 176px);
+
+      --track-display:   0;
+      --track-statement: 0;
+      --track-title:     0.005em;
+      
+      --lead-display:   0.92;
+      --lead-statement: 1.02;
+      --lead-title:     1.05;
+      --lead-body:      1.6;
+
+      --space-2xs: 4px;
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  24px;
+      --space-lg:  40px;
+      --space-xl:  64px;
+      --space-2xl: 100px;
+
+      --container: 1100px;
+      --sidebar:   200px;
+      --gutter:    20px;
+      --stroke:    1px;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg); color: var(--ink); }
+
+    body {
+      font-family: var(--font-mono);
+      font-size: var(--text-body);
+      line-height: var(--lead-body);
+      font-kerning: normal;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      hanging-punctuation: first last;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    a { color: inherit; text-underline-offset: 3px; }
+
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+    .rp { font-family: var(--font-rig); font-weight: 700; letter-spacing: 0; }
+
+    .bb-wrap {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Cover */
+
+    .bb-cover {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--paper);
+      border-bottom: var(--stroke) solid var(--ink);
+    }
+
+    .bb-cover::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      z-index: -1;
+      pointer-events: none;
+      background-image: var(--grain);
+      opacity: 0.5;
+      mix-blend-mode: multiply;
+    }
+
+    .bb-cover__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-block: var(--space-md);
+      border-bottom: var(--stroke) solid var(--line);
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+    }
+
+    .bb-cover__logo { width: clamp(96px, 14vw, 150px); display: block; }
+
+    .bb-cover__body {
+      display: grid;
+      gap: var(--space-lg);
+      padding-block: clamp(80px, 14vw, 180px) clamp(64px, 10vw, 120px);
+    }
+
+    .bb-cover__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-display);
+      line-height: var(--lead-display);
+      letter-spacing: var(--track-display);
+    }
+
+    .bb-cover__title .rp { font-size: 0.7em; margin-left: 0.04em; }
+
+
+    /* The cut: two copies of one letter, split on a shallow diagonal, top sheared sideways.
+       The margin reserves the shear so the next letter never collides. */
+
+    .cut { position: relative; display: inline-block; margin-inline-end: var(--cut-shift, 0.06em); }
+
+    .nobreak { white-space: nowrap; }
+
+    .cut__base { clip-path: polygon(-20% var(--cut-l, 19%), 120% var(--cut-r, 15%), 120% 160%, -20% 160%); }
+
+    .cut__top {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(-20% -80%, 120% -80%, 120% var(--cut-r, 15%), -20% var(--cut-l, 19%));
+      transform: translateX(var(--cut-shift, 0.06em));
+      user-select: none;
+    }
+
+    /* Sections */
+
+    .bb-section {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: var(--gutter);
+      padding-block: var(--space-2xl);
+      border-bottom: var(--stroke) solid var(--ink);
+    }
+
+    .bb-section__aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+    }
+
+    .bb-section__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: var(--lead-title);
+      letter-spacing: var(--track-title);
+      color: var(--ink);
+    }
+
+    .bb-status {
+      align-self: start;
+      margin-top: var(--space-sm);
+      padding: var(--space-2xs) var(--space-xs);
+      border: var(--stroke) solid currentColor;
+      color: var(--ink);
+    }
+
+    .bb-section__main { display: grid; gap: var(--space-xl); min-width: 0; }
+
+    .bb-statement {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-statement);
+      line-height: var(--lead-statement);
+      letter-spacing: var(--track-statement);
+      text-wrap: balance;
+      max-width: 18ch;
+    }
+
+    .bb-prose { max-width: 64ch; color: var(--ink-muted); text-wrap: pretty; }
+    .bb-prose strong { color: var(--ink); font-weight: 700; }
+    .bb-prose + .bb-prose { margin-top: var(--space-sm); }
+
+    .bb-block { display: grid; gap: var(--space-md); }
+
+    .bb-block__title {
+      font-size: var(--text-meta);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .bb-cover__baseline {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(22px, 2.6vw, 34px);
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    /* Pairing: letters x punctuation */
+
+    .bb-mix { display: grid; }
+
+    .bb-mix__row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding-block: var(--space-md);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .bb-mix__lines {
+      display: grid;
+      gap: 0.18em;
+      min-width: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--mix-size);
+      line-height: var(--lead-display);
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .bb-mix__row--xl { --mix-size: clamp(48px, 8vw, 104px); }
+    .bb-mix__row--l  { --mix-size: clamp(36px, 5vw, 56px); }
+    .bb-mix__row--s  { --mix-size: 32px; }
+
+    .bb-glyph-group { display: grid; gap: var(--space-sm); }
+
+    .bb-glyph-group__name { font-size: var(--text-meta); color: var(--ink-muted); }
+
+    .bb-glyphs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      border-top: var(--stroke) solid var(--line);
+      border-left: var(--stroke) solid var(--line);
+    }
+
+    .bb-glyph {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border-right: var(--stroke) solid var(--line);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .bb-glyph__rig { font-family: var(--font-rig); font-weight: 700; font-size: 52px; line-height: 1; }
+
+    .bb-glyph__std {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--ink-muted);
+    }
+
+    /* Roles */
+
+    .bb-roles { display: grid; }
+
+    .bb-role {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      padding-block: var(--space-md);
+      border-bottom: var(--stroke) solid var(--line);
+    }
+
+    .bb-role__spec { font-size: var(--text-meta); color: var(--ink-muted); line-height: 1.7; }
+    .bb-role__spec b { display: block; color: var(--ink); }
+
+    .bb-role__sample { min-width: 0; overflow-wrap: anywhere; }
+
+    .bb-role__sample--display {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: var(--lead-display);
+      letter-spacing: var(--track-display);
+    }
+
+    .bb-role__sample--statement {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: var(--lead-statement);
+      letter-spacing: var(--track-statement);
+    }
+
+    .bb-role__sample--body { font-size: var(--text-body); max-width: 60ch; }
+    .bb-role__sample--meta { font-size: var(--text-meta); color: var(--ink-muted); }
+
+    .bb-cover__bar, .bb-role__spec, .bb-role__sample--meta, .bb-foot { font-variant-numeric: tabular-nums; }
+
+    .bb-rules.bb-rules--type { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .bb-rules--type .bb-rule__demo { font-size: clamp(40px, 5vw, 64px); }
+    .bb-rules--type .bb-rule__demo--caps { letter-spacing: 0.04em; }
+
+    .bb-pair { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: baseline; }
+    .bb-pair__no { letter-spacing: -0.06em; color: var(--ink-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+    /* Rules */
+
+    .bb-rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      border-top: var(--stroke) solid var(--ink);
+      border-left: var(--stroke) solid var(--ink);
+    }
+
+    .bb-rule {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      padding: var(--space-md);
+      border-right: var(--stroke) solid var(--ink);
+      border-bottom: var(--stroke) solid var(--ink);
+    }
+
+    .bb-rule__demo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(56px, 7vw, 88px);
+      line-height: var(--lead-display);
+      letter-spacing: var(--track-display);
+      min-height: 1.1em;
+    }
+
+    .bb-rule__demo--rig { font-family: var(--font-rig); font-weight: 700; letter-spacing: 0.06em; overflow-wrap: anywhere; }
+
+    .bb-rule__demo--grain {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--paper);
+      min-height: 120px;
+    }
+
+    .bb-rule__demo--grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--grain);
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    .bb-rule__name { font-weight: 700; }
+    .bb-rule__text { color: var(--ink-muted); font-size: var(--text-meta); line-height: 1.7; }
+
+    /* Negative */
+
+    .bb-neg {
+      background: var(--neg-bg);
+      color: var(--neg-ink);
+      --ink: var(--neg-ink);
+      --ink-muted: var(--neg-muted);
+      --line: var(--neg-line);
+    }
+
+    .bb-neg ::selection { background: var(--neg-ink); color: var(--neg-bg); }
+
+    .bb-neg .bb-section { border-bottom-color: var(--neg-bg); }
+
+    .bb-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-block: var(--space-lg);
+      font-size: var(--text-meta);
+      color: var(--ink-muted);
+    }
+
+    /* Motion: one authored moment. The cut happens once, on arrival. */
+
+    @keyframes bb-grain {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-6%, 4%); }
+      50%  { transform: translate(5%, -7%); }
+      75%  { transform: translate(-3%, -4%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @keyframes bb-cut {
+      from { transform: translate(0, 0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bb-cover::after { animation: bb-grain 0.9s steps(4) infinite; }
+      .bb-cover .cut__top { animation: bb-cut 1.1s var(--ease-out-expo) 0.5s both; }
+    }
+
+    @media (max-width: 720px) {
+      .bb-section { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl); }
+      .bb-role { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="bb-cover">
+  <div class="bb-wrap">
+    <div class="bb-cover__bar">
+      <img class="bb-cover__logo" src="Assets/logo-wogo.svg" alt="WOGO">
+      <span>Brandbook v3 · living document · v0.7</span>
+    </div>
+    <div class="bb-cover__body">
+      <h1 class="bb-cover__title"><span class="nobreak">Bran<span class="cut"><span class="cut__base">d</span><span class="cut__top" aria-hidden="true">d</span></span>book</span><br>v3<span class="rp">.</span></h1>
+      <p class="bb-cover__baseline">From somewhere high tech &amp; analog</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="bb-wrap">
+    <section class="bb-section" aria-labelledby="type-title">
+      <div class="bb-section__aside">
+        <h2 class="bb-section__title" id="type-title">Typography</h2>
+        <span>Faces · roles · gestures</span>
+        <span class="bb-status">Display face on trial</span>
+      </div>
+
+      <div class="bb-section__main">
+        <p class="bb-statement">Quiet letters<span class="rp">,</span> loud gestures<span class="rp">.</span></p>
+
+        <div>
+          <p class="bb-prose">The signature does not live in the typeface. It lives in what is done to it: a dense set, one cut on an ascender, halftone punctuation, film grain on the ground.</p>
+          <p class="bb-prose"><strong>Rethink Sans</strong> carries the letters, self-hosted as one 35&nbsp;KB variable file (Latin subset). <strong>Rig Solid Bold Halftone</strong> takes over on punctuation. <strong>System monospace</strong> carries everything that is read rather than seen.</p>
+        </div>
+
+        <div class="bb-block">
+          <h3 class="bb-block__title">Roles</h3>
+          <div class="bb-roles">
+            <div class="bb-role">
+              <p class="bb-role__spec"><b>Display</b>Rethink Sans 800<br>clamp 64–176px · 0 · lh 0.92</p>
+              <p class="bb-role__sample bb-role__sample--display">Building<br>in public<span class="rp">.</span></p>
+            </div>
+            <div class="bb-role">
+              <p class="bb-role__spec"><b>Statement</b>Rethink Sans 800<br>clamp 32–64px · 0 · lh 1.02</p>
+              <p class="bb-role__sample bb-role__sample--statement">Version after version<span class="rp">,</span> one idea at a time<span class="rp">.</span></p>
+            </div>
+                        <div class="bb-role">
+              <p class="bb-role__spec"><b>Body</b>System monospace<br>14px · lh 1.6 · max 64ch</p>
+              <p class="bb-role__sample bb-role__sample--body">A personal laboratory exploring storytelling, design, front-end and hardware, built in public with an agentic process.</p>
+            </div>
+            <div class="bb-role">
+              <p class="bb-role__spec"><b>Meta</b>System monospace<br>12px · muted</p>
+              <p class="bb-role__sample bb-role__sample--meta">v0.7 · 2026-11-06 · work in progress</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bb-block">
+          <h3 class="bb-block__title">Letters × punctuation</h3>
+          <p class="bb-prose">Rethink Sans carries the letters; every special character switches to Rig Solid Bold Halftone. Three sizes to judge where the pairing holds. The last row sits below the 36px floor on purpose.</p>
+          <div class="bb-mix">
+            <div class="bb-mix__row bb-mix__row--xl">
+              <p class="bb-role__spec"><b>Display</b>104px</p>
+              <div class="bb-mix__lines"><p>Interface <span class="rp">/</span> Code <span class="rp">/</span> Story <span class="rp">/</span> Matter<span class="rp">.</span></p><p>High tech <span class="rp">&amp;</span> analog<span class="rp">?</span></p></div>
+            </div>
+            <div class="bb-mix__row bb-mix__row--l">
+              <p class="bb-role__spec"><b>Statement</b>56px</p>
+              <div class="bb-mix__lines"><p><span class="rp">«</span> Never polished<span class="rp">.</span> <span class="rp">»</span></p><p>Code<span class="rp">,</span> copy <span class="rp">&amp;</span> copper <span class="rp">—</span> v0<span class="rp">.</span>7 <span class="rp">(</span>work in progress<span class="rp">)</span><span class="rp">…</span></p><p>100<span class="rp">%</span> native<span class="rp">;</span> 0 framework<span class="rp">!</span></p></div>
+            </div>
+            <div class="bb-mix__row bb-mix__row--s">
+              <p class="bb-role__spec"><b>Small</b>32px · below the 36px floor</p>
+              <div class="bb-mix__lines"><p><span class="rp">[</span> lab <span class="rp">]</span> <span class="rp">×</span> hello<span class="rp">@</span>wogo<span class="rp">-</span>studio<span class="rp">.</span>be</p><p>Is it done<span class="rp">?</span> Not yet <span class="rp">—</span> 2026 → <span class="rp">?</span></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bb-block">
+          <h3 class="bb-block__title">Glyph inventory</h3>
+          <p class="bb-prose">Every special character Rig Solid draws, large, with the Rethink Sans equivalent in the corner. Missing from Rig: arrows, † ‡, ± ≈ ≠ ≤ ≥ and №; those stay in Rethink Sans.</p>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Punctuation</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">.</span><span class="bb-glyph__std" aria-hidden="true">.</span></div><div class="bb-glyph"><span class="bb-glyph__rig">,</span><span class="bb-glyph__std" aria-hidden="true">,</span></div><div class="bb-glyph"><span class="bb-glyph__rig">:</span><span class="bb-glyph__std" aria-hidden="true">:</span></div><div class="bb-glyph"><span class="bb-glyph__rig">;</span><span class="bb-glyph__std" aria-hidden="true">;</span></div><div class="bb-glyph"><span class="bb-glyph__rig">!</span><span class="bb-glyph__std" aria-hidden="true">!</span></div><div class="bb-glyph"><span class="bb-glyph__rig">?</span><span class="bb-glyph__std" aria-hidden="true">?</span></div><div class="bb-glyph"><span class="bb-glyph__rig">¡</span><span class="bb-glyph__std" aria-hidden="true">¡</span></div><div class="bb-glyph"><span class="bb-glyph__rig">¿</span><span class="bb-glyph__std" aria-hidden="true">¿</span></div><div class="bb-glyph"><span class="bb-glyph__rig">…</span><span class="bb-glyph__std" aria-hidden="true">…</span></div><div class="bb-glyph"><span class="bb-glyph__rig">·</span><span class="bb-glyph__std" aria-hidden="true">·</span></div><div class="bb-glyph"><span class="bb-glyph__rig">•</span><span class="bb-glyph__std" aria-hidden="true">•</span></div></div>
+            </div>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Quotes &amp; brackets</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">"</span><span class="bb-glyph__std" aria-hidden="true">"</span></div><div class="bb-glyph"><span class="bb-glyph__rig">'</span><span class="bb-glyph__std" aria-hidden="true">'</span></div><div class="bb-glyph"><span class="bb-glyph__rig">«</span><span class="bb-glyph__std" aria-hidden="true">«</span></div><div class="bb-glyph"><span class="bb-glyph__rig">»</span><span class="bb-glyph__std" aria-hidden="true">»</span></div><div class="bb-glyph"><span class="bb-glyph__rig">‹</span><span class="bb-glyph__std" aria-hidden="true">‹</span></div><div class="bb-glyph"><span class="bb-glyph__rig">›</span><span class="bb-glyph__std" aria-hidden="true">›</span></div><div class="bb-glyph"><span class="bb-glyph__rig">(</span><span class="bb-glyph__std" aria-hidden="true">(</span></div><div class="bb-glyph"><span class="bb-glyph__rig">)</span><span class="bb-glyph__std" aria-hidden="true">)</span></div><div class="bb-glyph"><span class="bb-glyph__rig">[</span><span class="bb-glyph__std" aria-hidden="true">[</span></div><div class="bb-glyph"><span class="bb-glyph__rig">]</span><span class="bb-glyph__std" aria-hidden="true">]</span></div><div class="bb-glyph"><span class="bb-glyph__rig">{</span><span class="bb-glyph__std" aria-hidden="true">{</span></div><div class="bb-glyph"><span class="bb-glyph__rig">}</span><span class="bb-glyph__std" aria-hidden="true">}</span></div></div>
+            </div>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Dashes &amp; slashes</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">-</span><span class="bb-glyph__std" aria-hidden="true">-</span></div><div class="bb-glyph"><span class="bb-glyph__rig">–</span><span class="bb-glyph__std" aria-hidden="true">–</span></div><div class="bb-glyph"><span class="bb-glyph__rig">—</span><span class="bb-glyph__std" aria-hidden="true">—</span></div><div class="bb-glyph"><span class="bb-glyph__rig">/</span><span class="bb-glyph__std" aria-hidden="true">/</span></div><div class="bb-glyph"><span class="bb-glyph__rig">\</span><span class="bb-glyph__std" aria-hidden="true">\</span></div><div class="bb-glyph"><span class="bb-glyph__rig">|</span><span class="bb-glyph__std" aria-hidden="true">|</span></div><div class="bb-glyph"><span class="bb-glyph__rig">_</span><span class="bb-glyph__std" aria-hidden="true">_</span></div></div>
+            </div>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Signs &amp; maths</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">+</span><span class="bb-glyph__std" aria-hidden="true">+</span></div><div class="bb-glyph"><span class="bb-glyph__rig">×</span><span class="bb-glyph__std" aria-hidden="true">×</span></div><div class="bb-glyph"><span class="bb-glyph__rig">÷</span><span class="bb-glyph__std" aria-hidden="true">÷</span></div><div class="bb-glyph"><span class="bb-glyph__rig">=</span><span class="bb-glyph__std" aria-hidden="true">=</span></div><div class="bb-glyph"><span class="bb-glyph__rig">&lt;</span><span class="bb-glyph__std" aria-hidden="true">&lt;</span></div><div class="bb-glyph"><span class="bb-glyph__rig">&gt;</span><span class="bb-glyph__std" aria-hidden="true">&gt;</span></div><div class="bb-glyph"><span class="bb-glyph__rig">~</span><span class="bb-glyph__std" aria-hidden="true">~</span></div><div class="bb-glyph"><span class="bb-glyph__rig">^</span><span class="bb-glyph__std" aria-hidden="true">^</span></div><div class="bb-glyph"><span class="bb-glyph__rig">%</span><span class="bb-glyph__std" aria-hidden="true">%</span></div><div class="bb-glyph"><span class="bb-glyph__rig">°</span><span class="bb-glyph__std" aria-hidden="true">°</span></div><div class="bb-glyph"><span class="bb-glyph__rig">*</span><span class="bb-glyph__std" aria-hidden="true">*</span></div></div>
+            </div>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Symbols</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">&amp;</span><span class="bb-glyph__std" aria-hidden="true">&amp;</span></div><div class="bb-glyph"><span class="bb-glyph__rig">@</span><span class="bb-glyph__std" aria-hidden="true">@</span></div><div class="bb-glyph"><span class="bb-glyph__rig">#</span><span class="bb-glyph__std" aria-hidden="true">#</span></div><div class="bb-glyph"><span class="bb-glyph__rig">$</span><span class="bb-glyph__std" aria-hidden="true">$</span></div><div class="bb-glyph"><span class="bb-glyph__rig">€</span><span class="bb-glyph__std" aria-hidden="true">€</span></div><div class="bb-glyph"><span class="bb-glyph__rig">£</span><span class="bb-glyph__std" aria-hidden="true">£</span></div><div class="bb-glyph"><span class="bb-glyph__rig">¥</span><span class="bb-glyph__std" aria-hidden="true">¥</span></div><div class="bb-glyph"><span class="bb-glyph__rig">¢</span><span class="bb-glyph__std" aria-hidden="true">¢</span></div><div class="bb-glyph"><span class="bb-glyph__rig">§</span><span class="bb-glyph__std" aria-hidden="true">§</span></div><div class="bb-glyph"><span class="bb-glyph__rig">¶</span><span class="bb-glyph__std" aria-hidden="true">¶</span></div><div class="bb-glyph"><span class="bb-glyph__rig">©</span><span class="bb-glyph__std" aria-hidden="true">©</span></div><div class="bb-glyph"><span class="bb-glyph__rig">®</span><span class="bb-glyph__std" aria-hidden="true">®</span></div><div class="bb-glyph"><span class="bb-glyph__rig">™</span><span class="bb-glyph__std" aria-hidden="true">™</span></div></div>
+            </div>
+            <div class="bb-glyph-group">
+              <h4 class="bb-glyph-group__name">Figures — Rig has them too</h4>
+              <div class="bb-glyphs"><div class="bb-glyph"><span class="bb-glyph__rig">0</span><span class="bb-glyph__std" aria-hidden="true">0</span></div><div class="bb-glyph"><span class="bb-glyph__rig">1</span><span class="bb-glyph__std" aria-hidden="true">1</span></div><div class="bb-glyph"><span class="bb-glyph__rig">2</span><span class="bb-glyph__std" aria-hidden="true">2</span></div><div class="bb-glyph"><span class="bb-glyph__rig">3</span><span class="bb-glyph__std" aria-hidden="true">3</span></div><div class="bb-glyph"><span class="bb-glyph__rig">4</span><span class="bb-glyph__std" aria-hidden="true">4</span></div><div class="bb-glyph"><span class="bb-glyph__rig">5</span><span class="bb-glyph__std" aria-hidden="true">5</span></div><div class="bb-glyph"><span class="bb-glyph__rig">6</span><span class="bb-glyph__std" aria-hidden="true">6</span></div><div class="bb-glyph"><span class="bb-glyph__rig">7</span><span class="bb-glyph__std" aria-hidden="true">7</span></div><div class="bb-glyph"><span class="bb-glyph__rig">8</span><span class="bb-glyph__std" aria-hidden="true">8</span></div><div class="bb-glyph"><span class="bb-glyph__rig">9</span><span class="bb-glyph__std" aria-hidden="true">9</span></div></div>
+            </div>
+        </div>
+
+        <div class="bb-block">
+          <h3 class="bb-block__title">Spacing the letters</h3>
+          <div class="bb-rules bb-rules--type">
+            <article class="bb-rule">
+              <p class="bb-rule__demo bb-pair" aria-hidden="true"><span>Build</span><span class="bb-pair__no">Build</span></p>
+              <h3 class="bb-rule__name">Tracking follows size</h3>
+              <p class="bb-rule__text">Tracking is set per face and per size. Rethink Sans 800 is drawn tight, so it never goes negative: 0 at display and statement, +0.005em on small bold titles. Letters may come close; they never touch.</p>
+            </article>
+            <article class="bb-rule">
+              <p class="bb-rule__demo bb-rule__demo--caps" aria-hidden="true">WOGO LAB</p>
+              <h3 class="bb-rule__name">Caps open, lowercase rests</h3>
+              <p class="bb-rule__text">Capitals are always opened: +0.04em at display, +0.08em when small. Lowercase text and the monospace body are never tracked: their spacing is drawn into the font.</p>
+            </article>
+            <article class="bb-rule">
+              <p class="bb-rule__demo" aria-hidden="true">Ag<br>Ag</p>
+              <h3 class="bb-rule__name">Leading runs the other way</h3>
+              <p class="bb-rule__text">Line spacing tightens as size grows: 0.92 at display, 1.02 at statement, 1.6 for body. Descenders and ascenders may meet the next line's space, never its letters.</p>
+            </article>
+            <article class="bb-rule">
+              <p class="bb-rule__demo" aria-hidden="true">fi Ta 0</p>
+              <h3 class="bb-rule__name">The font knows best</h3>
+              <p class="bb-rule__text">Kerning always on, no synthetic bold or italic, tabular figures in data and metadata. Headlines are balanced and break between phrases; body text avoids lone last words.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="bb-neg">
+    <div class="bb-wrap">
+      <section class="bb-section" aria-labelledby="gesture-title">
+        <div class="bb-section__aside">
+          <h2 class="bb-section__title" id="gesture-title">Gestures</h2>
+          <span>Three rules, no more</span>
+        </div>
+
+        <div class="bb-section__main">
+          <div class="bb-rules">
+            <article class="bb-rule">
+              <p class="bb-rule__demo nobreak" aria-hidden="true">pub<span class="cut"><span class="cut__base">l</span><span class="cut__top">l</span></span>ic</p>
+              <h3 class="bb-rule__name">The cut</h3>
+              <p class="bb-rule__text">One per composition, on an ascender (b d f h k l t). Display sizes only, never under 56px. Pure CSS: two copies of the letter split on a shallow diagonal, the top sheared 0.06em sideways, with that space reserved so the next letter stays clear.</p>
+            </article>
+            <article class="bb-rule">
+              <p class="bb-rule__demo bb-rule__demo--rig" aria-hidden="true">&amp; . ! ? « »</p>
+              <h3 class="bb-rule__name">The punctuation</h3>
+              <p class="bb-rule__text">Rig Solid Bold Halftone on . , : ; ! ? &amp; « » / [ ] — ×, set at 0.7em of the line. It repeats the logo's extrusion. Only in 800 lines of 36px and more: below that, or in a lighter weight, the halftone outweighs the letters and the letterface keeps its own punctuation.</p>
+            </article>
+            <article class="bb-rule">
+              <div class="bb-rule__demo bb-rule__demo--grain" aria-hidden="true"></div>
+              <h3 class="bb-rule__name">The grain</h3>
+              <p class="bb-rule__text">Film grain belongs to the ground, never to the text. One inline SVG tile, no image request. It flickers like film; with reduced motion it holds still.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bb-foot">
+        <span>Brandbook v3 · first slice: cover, typography, gestures</span>
+        <span>Next: colour as light · motion · grid · voice</span>
+      </footer>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
