@@ -34,7 +34,7 @@ Every delivery carries a point of view. WOGO is not a portfolio or a blog: the s
 - No build step today.
 - Site language: English. Working conversations: English.
 - Brandbook v2 (`wogo-brandbook-v2.html`) is a prototype, not validated; the live site is only updated after validation.
-- Display typeface on trial: Rethink Sans 800, self-hosted (see `studio/typography.md`; not yet validated). Colour rule decided: colour exists only as light inside cells bounded by the ink line (stained glass behind the leading), never as UI fill; palette still open.
+- Display typeface on trial: Rethink Sans 800, self-hosted (see `studio/typography.md`; not yet validated). Colour (2026-11-06): black (ink #111) and white (ground #d9d7d1) plus three electric colours, blue oklch(0.50 0.27 266), purple oklch(0.50 0.27 305) at equal value (Albers/Moscoso vibration), yellow oklch(0.88 0.20 95) as signal. Stained-glass direction postponed: too early.
 - Open: sidebar width 160 vs 200px; third-party font requests vs the frugality principles.
 
 ## Brand Commitments

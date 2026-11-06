@@ -60,7 +60,19 @@
 
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
+      --blue:   #1e40f9;
+      --purple: #8900da;
+      --yellow: #ffd400;
+
       --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @supports (color: oklch(0 0 0)) {
+      :root {
+        --blue:   oklch(0.50 0.27 266);
+        --purple: oklch(0.50 0.27 305);
+        --yellow: oklch(0.88 0.20 95);
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,13 +90,23 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    ::selection { background: var(--ink); color: var(--bg); }
+    ::selection { background: var(--blue); color: #fff; }
 
     a { color: inherit; text-underline-offset: 3px; }
 
-    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
     .rp { font-family: var(--font-rig); font-weight: 700; letter-spacing: 0; }
+
+    /* Punctuation carries the voltage: Rig glyphs in display lines take the blue on the light ground. */
+    .bb-statement .rp,
+    .bb-role__sample--display .rp,
+    .bb-role__sample--statement .rp,
+    .bb-mix__lines .rp,
+    .bb-rule__demo--rig,
+    .bb-glyph__rig { color: var(--volt, var(--blue)); }
+
+    .bb-neg { --volt: currentColor; }
 
     .bb-wrap {
       max-width: var(--container);
@@ -98,11 +120,21 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: var(--paper);
-      border-bottom: var(--stroke) solid var(--ink);
+      background: var(--blue);
+      color: var(--bg);
+      --ink: var(--bg);
+      --ink-muted: var(--bg);
+      --line: rgba(217, 215, 209, 0.35);
     }
 
-    .bb-cover::after {
+    .bb-cover ::selection { background: var(--yellow); color: var(--neg-bg); }
+
+    .bb-cover .cut { --cut-l: 31%; --cut-r: 26%; }
+    .bb-cover .cut__top { color: var(--yellow); }
+
+    .bb-cover__logo { filter: invert(1) brightness(0.86) sepia(0.08); }
+
+    .bb-cover--grain::after {
       content: "";
       position: absolute;
       inset: -50%;
@@ -125,6 +157,8 @@
     }
 
     .bb-cover__logo { width: clamp(96px, 14vw, 150px); display: block; }
+
+    .bb-cut-demo .cut__top { color: var(--purple); }
 
     .bb-cover__body {
       display: grid;
@@ -192,8 +226,10 @@
       margin-top: var(--space-sm);
       padding: var(--space-2xs) var(--space-xs);
       border: var(--stroke) solid currentColor;
-      color: var(--ink);
+      color: var(--blue);
     }
+
+    .bb-neg .bb-status { color: var(--yellow); }
 
     .bb-section__main { display: grid; gap: var(--space-xl); min-width: 0; }
 
@@ -388,6 +424,101 @@
     .bb-rule__name { font-weight: 700; }
     .bb-rule__text { color: var(--ink-muted); font-size: var(--text-meta); line-height: 1.7; }
 
+    /* Colour: three colours on black and white. */
+
+    .bb-palette {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1.4fr 1.2fr 1.2fr;
+      min-height: 280px;
+      border: var(--stroke) solid var(--ink);
+    }
+
+    .bb-chip {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      min-width: 0;
+      font-size: var(--text-meta);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bb-chip + .bb-chip { border-left: var(--stroke) solid var(--ink); }
+
+    .bb-chip__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(18px, 2.2vw, 28px);
+      line-height: 1;
+    }
+
+    .bb-chip--blue   { background: var(--blue);   color: #fff; }
+    .bb-chip--purple { background: var(--purple); color: #fff; }
+    .bb-chip--yellow { background: var(--yellow); color: var(--neg-bg); }
+    .bb-chip--ink    { background: var(--neg-bg); color: var(--neg-ink); }
+    .bb-chip--ground { background: var(--bg);     color: #111111; }
+
+    .bb-vibrate {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 220px;
+    }
+
+    .bb-vibrate span:first-child { background: var(--blue); }
+    .bb-vibrate span:last-child  { background: var(--purple); }
+
+    .bb-marker {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-statement);
+      line-height: var(--lead-statement);
+    }
+
+    .bb-marker mark {
+      background: var(--yellow);
+      color: var(--neg-bg);
+      padding-inline: 0.08em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .bb-matrix { width: 100%; border-collapse: collapse; font-size: var(--text-meta); font-variant-numeric: tabular-nums; }
+
+    .bb-matrix th, .bb-matrix td {
+      padding: var(--space-sm);
+      border: var(--stroke) solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .bb-matrix thead th { font-weight: 700; }
+
+    .bb-matrix td b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.2; }
+
+    .bb-on-ground { background: var(--bg); }
+    .bb-on-ink    { background: var(--neg-bg); }
+    .bb-matrix .t-blue   { color: var(--blue); }
+    .bb-matrix .t-purple { color: var(--purple); }
+    .bb-matrix .t-yellow { color: var(--yellow); }
+    .bb-matrix .t-ink    { color: var(--neg-bg); }
+    .bb-matrix .t-ground { color: var(--neg-ink); }
+    .bb-matrix .is-no b  { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .bb-on-ground span { color: #4d4c4a; }
+    .bb-on-ink span    { color: var(--neg-muted); }
+
+    .bb-table-wrap { overflow-x: auto; }
+
+    .bb-volt {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: clamp(12px, 1.6vw, 20px);
+    }
+
+    .bb-volt::before { content: ""; background: var(--blue); }
+    .bb-volt::after  { content: ""; background: var(--purple); }
+
     /* Negative */
 
     .bb-neg {
@@ -398,7 +529,6 @@
       --line: var(--neg-line);
     }
 
-    .bb-neg ::selection { background: var(--neg-ink); color: var(--neg-bg); }
 
     .bb-neg .bb-section { border-bottom-color: var(--neg-bg); }
 
@@ -427,13 +557,16 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .bb-cover::after { animation: bb-grain 0.9s steps(4) infinite; }
+      .bb-cover--grain::after { animation: bb-grain 0.9s steps(4) infinite; }
       .bb-cover .cut__top { animation: bb-cut 1.1s var(--ease-out-expo) 0.5s both; }
     }
 
     @media (max-width: 720px) {
       .bb-section { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl); }
       .bb-role { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+      .bb-palette { grid-template-columns: 1fr 1fr; }
+      .bb-chip--ground { grid-column: span 2; }
+      .bb-chip + .bb-chip { border-left: 0; border-top: var(--stroke) solid var(--ink); }
     }
   </style>
 </head>
@@ -567,40 +700,126 @@
         </div>
       </div>
     </section>
+
+    <section class="bb-section" aria-labelledby="gesture-title">
+      <div class="bb-section__aside">
+        <h2 class="bb-section__title" id="gesture-title">Gestures</h2>
+        <span>Three rules, no more</span>
+      </div>
+
+      <div class="bb-section__main">
+        <div class="bb-rules">
+          <article class="bb-rule">
+            <p class="bb-rule__demo nobreak bb-cut-demo" aria-hidden="true">pub<span class="cut"><span class="cut__base">l</span><span class="cut__top">l</span></span>ic</p>
+            <h3 class="bb-rule__name">The cut</h3>
+            <p class="bb-rule__text">One per composition, on an ascender (b d f h k l t). The fragment takes a colour: purple on the light ground, yellow on blue or ink. Display sizes only, never under 56px. Pure CSS: two copies of the letter split on a shallow diagonal, the top sheared 0.06em sideways, with that space reserved so the next letter stays clear.</p>
+          </article>
+          <article class="bb-rule">
+            <p class="bb-rule__demo bb-rule__demo--rig" aria-hidden="true">&amp; . ! ? « »</p>
+            <h3 class="bb-rule__name">The punctuation</h3>
+            <p class="bb-rule__text">Rig Solid Bold Halftone on . , : ; ! ? &amp; « » / [ ] — ×, set at 0.7em of the line. It repeats the logo's extrusion. Only in 800 lines of 36px and more: below that, or in a lighter weight, the halftone outweighs the letters and the letterface keeps its own punctuation.</p>
+          </article>
+          <article class="bb-rule">
+            <div class="bb-rule__demo bb-rule__demo--grain" aria-hidden="true"></div>
+            <h3 class="bb-rule__name">The grain <span class="bb-status">On hold</span></h3>
+            <p class="bb-rule__text">Film grain belongs to the ground, never to the text. On hold since the palette went electric: grain dulls luminous colour. Kept here, off by default (class bb-cover--grain).</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <div class="bb-volt" aria-hidden="true"></div>
 
   <div class="bb-neg">
     <div class="bb-wrap">
-      <section class="bb-section" aria-labelledby="gesture-title">
+
+
+      <section class="bb-section" aria-labelledby="colour-title">
         <div class="bb-section__aside">
-          <h2 class="bb-section__title" id="gesture-title">Gestures</h2>
-          <span>Three rules, no more</span>
+          <h2 class="bb-section__title" id="colour-title">Colour</h2>
+          <span>Three colours · black · white</span>
+          <span class="bb-status">Proposal</span>
         </div>
 
         <div class="bb-section__main">
-          <div class="bb-rules">
+          <p class="bb-statement">Black<span class="rp">,</span> white<span class="rp">,</span> and three volts<span class="rp">.</span></p>
+
+          <div>
+            <p class="bb-prose">Ink and ground carry the page. Three electric colours carry the rest: a blue that acts, a purple that answers it, a yellow that signals. Blue and purple share the same lightness and intensity, after Josef Albers and Victor Moscoso: side by side, they vibrate.</p>
+            <p class="bb-prose">Defined in OKLCH with sRGB fallbacks. Purple and yellow reach beyond sRGB: on a wide-gamut screen they burn brighter.</p>
+          </div>
+
+          <div class="bb-palette">
+            <div class="bb-chip bb-chip--blue"><span class="bb-chip__name">Blue</span><span>Acts<br>oklch(0.50 0.27 266)<br>#1e40f9</span></div>
+            <div class="bb-chip bb-chip--purple"><span class="bb-chip__name">Purple</span><span>Answers<br>oklch(0.50 0.27 305)<br>#8900da</span></div>
+            <div class="bb-chip bb-chip--yellow"><span class="bb-chip__name">Yellow</span><span>Signals<br>oklch(0.88 0.20 95)<br>#ffd400</span></div>
+            <div class="bb-chip bb-chip--ink"><span class="bb-chip__name">Ink</span><span>Black<br>#111111<br>#161616 ground</span></div>
+            <div class="bb-chip bb-chip--ground"><span class="bb-chip__name">Ground</span><span>White<br>#d9d7d1</span></div>
+          </div>
+
+          <div class="bb-block">
+            <h3 class="bb-block__title">Vibration</h3>
+            <div class="bb-vibrate" aria-hidden="true"><span></span><span></span></div>
+            <p class="bb-prose">Same lightness, same chroma, 1.03:1 between them: the eye cannot tell which one is in front. A large-area effect only. Never text of one on the other.</p>
+          </div>
+
+          <div class="bb-block">
+            <h3 class="bb-block__title">Signal</h3>
+            <p class="bb-marker">Version after version<span class="rp">,</span> <mark>one idea at a time</mark><span class="rp">.</span></p>
+            <p class="bb-prose">Yellow never sits as text on the light ground (1.01:1). It marks: under ink text, like a highlighter, or as type on the dark ground.</p>
+          </div>
+
+          <div class="bb-block">
+            <h3 class="bb-block__title">Contrast matrix</h3>
+            <div class="bb-table-wrap">
+              <table class="bb-matrix">
+                <thead>
+                  <tr><th scope="col">Text</th><th scope="col">On ground #d9d7d1</th><th scope="col">On ink #161616</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Blue</th><td class="bb-on-ground t-blue"><b>Aa</b><span>4.62 · body text</span></td><td class="bb-on-ink t-blue is-no"><b>Aa</b><span>2.72 · decoration only</span></td></tr>
+                  <tr><th scope="row">Purple</th><td class="bb-on-ground t-purple"><b>Aa</b><span>4.74 · body text</span></td><td class="bb-on-ink t-purple is-no"><b>Aa</b><span>2.65 · decoration only</span></td></tr>
+                  <tr><th scope="row">Yellow</th><td class="bb-on-ground t-yellow is-no"><b>Aa</b><span>1.01 · never</span></td><td class="bb-on-ink t-yellow"><b>Aa</b><span>12.64 · body text</span></td></tr>
+                  <tr><th scope="row">Ink</th><td class="bb-on-ground t-ink"><b>Aa</b><span>13.12 · body text</span></td><td class="bb-on-ink t-ink is-no"><b>Aa</b><span>1.04 · never</span></td></tr>
+                  <tr><th scope="row">Ground</th><td class="bb-on-ground t-ground is-no"><b>Aa</b><span>1.0 · never</span></td><td class="bb-on-ink t-ground"><b>Aa</b><span>12.57 · body text</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bb-rules bb-rules--type">
             <article class="bb-rule">
-              <p class="bb-rule__demo nobreak" aria-hidden="true">pub<span class="cut"><span class="cut__base">l</span><span class="cut__top">l</span></span>ic</p>
-              <h3 class="bb-rule__name">The cut</h3>
-              <p class="bb-rule__text">One per composition, on an ascender (b d f h k l t). Display sizes only, never under 56px. Pure CSS: two copies of the letter split on a shallow diagonal, the top sheared 0.06em sideways, with that space reserved so the next letter stays clear.</p>
+              <h3 class="bb-rule__name">Black and white first</h3>
+              <p class="bb-rule__text">Ink and ground cover nine tenths of any screen. Colour is an event, not a background.</p>
             </article>
             <article class="bb-rule">
-              <p class="bb-rule__demo bb-rule__demo--rig" aria-hidden="true">&amp; . ! ? « »</p>
-              <h3 class="bb-rule__name">The punctuation</h3>
-              <p class="bb-rule__text">Rig Solid Bold Halftone on . , : ; ! ? &amp; « » / [ ] — ×, set at 0.7em of the line. It repeats the logo's extrusion. Only in 800 lines of 36px and more: below that, or in a lighter weight, the halftone outweighs the letters and the letterface keeps its own punctuation.</p>
+              <h3 class="bb-rule__name">Blue acts</h3>
+              <p class="bb-rule__text">Links, focus rings, text selection, the thing to click. On the light ground only: on ink it drops to 2.72:1.</p>
             </article>
             <article class="bb-rule">
-              <div class="bb-rule__demo bb-rule__demo--grain" aria-hidden="true"></div>
-              <h3 class="bb-rule__name">The grain</h3>
-              <p class="bb-rule__text">Film grain belongs to the ground, never to the text. One inline SVG tile, no image request. It flickers like film; with reduced motion it holds still.</p>
+              <h3 class="bb-rule__name">Purple answers</h3>
+              <p class="bb-rule__text">Blue's partner at equal value. Together they make the large, vibrating moments. Never one as text on the other.</p>
+            </article>
+            <article class="bb-rule">
+              <h3 class="bb-rule__name">Punctuation carries the voltage</h3>
+              <p class="bb-rule__text">In display lines on the light ground, Rig glyphs turn blue: letters in ink, special characters in colour. On ink they stay in the ground colour.</p>
+            </article>
+            <article class="bb-rule">
+              <h3 class="bb-rule__name">The cover owns the field</h3>
+              <p class="bb-rule__text">One screen per piece may be fully blue: the cover, the opening. Text in the ground colour (4.62:1), the cut fragment in yellow (4.65:1). Ink never sits on blue (2.84:1).</p>
+            </article>
+            <article class="bb-rule">
+              <h3 class="bb-rule__name">Yellow signals</h3>
+              <p class="bb-rule__text">A marker under ink text, or type on the dark ground. Once per screen. Never yellow text on the light ground.</p>
             </article>
           </div>
         </div>
       </section>
 
       <footer class="bb-foot">
-        <span>Brandbook v3 · first slice: cover, typography, gestures</span>
-        <span>Next: colour as light · motion · grid · voice</span>
+        <span>Brandbook v3 · slices 1–2: cover, typography, gestures, colour</span>
+        <span>Next: motion · grid · voice</span>
       </footer>
     </div>
   </div>

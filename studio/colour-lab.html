@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO Colour Lab</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <style>
+    @font-face {
+      font-family: "Wogo Display";
+      src: url("../Assets/fonts/rethink-sans-latin-wght.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg:    #161616;
+      --ink:   #d9d7d1;
+      --muted: #a3a19c;
+      --line:  rgba(217, 215, 209, 0.2);
+      --lead:  #050505;
+      --lead-width: 4px;
+
+      --font-display: "Wogo Display", ui-sans-serif, system-ui, sans-serif;
+      --font-mono:    ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-rig:     "rig-solid-bold-halftone", var(--font-display);
+
+      --container: 1240px;
+      --gutter: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg); color: var(--ink); }
+
+    body {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.6;
+      font-kerning: normal;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-underline-offset: 3px; }
+
+    .rp { font-family: var(--font-rig); font-weight: 700; }
+
+    .cl-page { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+    .cl-head {
+      display: grid;
+      gap: 24px;
+      padding-block: 64px 56px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .cl-head__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(44px, 7vw, 96px);
+      line-height: 0.92;
+    }
+
+    .cl-head__lede { max-width: 66ch; color: var(--muted); }
+    .cl-head__lede p + p { margin-top: 12px; }
+
+    .cl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 48px var(--gutter);
+      padding-block: 56px;
+    }
+
+    .cl-cand { display: grid; gap: 24px; align-content: start; }
+
+    .cl-cand__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1;
+    }
+
+    .cl-cand__ref { font-size: 12px; line-height: 1.7; color: var(--muted); max-width: 52ch; }
+    .cl-cand__ref b { color: var(--ink); font-weight: 700; }
+
+    .window {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: 1.6fr repeat(7, 1fr);
+      grid-template-areas:
+        "a a b c c d"
+        "a a b c c d"
+        "e f f f g d"
+        "e h h i g j"
+        "k h h i l j"
+        "k m n n l o"
+        "p m n n q o"
+        "p r r s q o";
+      gap: var(--lead-width);
+      aspect-ratio: 3 / 4.6;
+      padding: var(--lead-width);
+      background: var(--lead);
+      clip-path: shape(from 0% 100%, line to 0% 30%, arc to 50% 0% of 100% 34.6% cw, arc to 100% 30% of 100% 34.6% cw, line to 100% 100%, close);
+    }
+
+    .pane {
+      --c: var(--p1);
+      background:
+        radial-gradient(120% 90% at 35% 30%,
+          color-mix(in oklch, var(--c), white 28%) 0%,
+          var(--c) 55%,
+          color-mix(in oklch, var(--c), black 22%) 100%);
+    }
+
+    .pane--2 { --c: var(--p2); }
+    .pane--3 { --c: var(--p3); }
+    .pane--4 { --c: var(--p4); }
+    .pane--5 { --c: var(--p5); }
+
+    .window .pane:nth-child(1)  { grid-area: a; }
+    .window .pane:nth-child(2)  { grid-area: b; }
+    .window .pane:nth-child(3)  { grid-area: c; }
+    .window .pane:nth-child(4)  { grid-area: d; }
+    .window .pane:nth-child(5)  { grid-area: e; }
+    .window .pane:nth-child(6)  { grid-area: f; }
+    .window .pane:nth-child(7)  { grid-area: g; }
+    .window .pane:nth-child(8)  { grid-area: h; }
+    .window .pane:nth-child(9)  { grid-area: i; }
+    .window .pane:nth-child(10) { grid-area: j; }
+    .window .pane:nth-child(11) { grid-area: k; }
+    .window .pane:nth-child(12) { grid-area: l; }
+    .window .pane:nth-child(13) { grid-area: m; }
+    .window .pane:nth-child(14) { grid-area: n; }
+    .window .pane:nth-child(15) { grid-area: o; }
+    .window .pane:nth-child(16) { grid-area: p; }
+    .window .pane:nth-child(17) { grid-area: q; }
+    .window .pane:nth-child(18) { grid-area: r; }
+    .window .pane:nth-child(19) { grid-area: s; }
+
+    .cl-swatches { display: grid; border-top: 1px solid var(--line); }
+
+    .cl-swatch {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .cl-swatch .pane { aspect-ratio: 1; outline: var(--lead-width) solid var(--lead); margin-left: var(--lead-width); }
+    .cl-swatch b { display: block; color: var(--ink); }
+    .cl-swatch span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .cl-type {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 0.95;
+      color: var(--ink);
+    }
+
+    .cl-foot {
+      padding-block: 40px 80px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cl-foot ul { list-style: none; display: grid; gap: 8px; max-width: 80ch; }
+
+    .cand-riso {
+      --p1: #0078bf;
+      --p2: #765ba7;
+      --p3: #ffe800;
+      --p4: #ff48b0;
+      --p5: #3255a4;
+    }
+
+    .cand-flavin {
+      --p1: oklch(0.55 0.25 262);
+      --p2: oklch(0.45 0.27 295);
+      --p3: oklch(0.93 0.19 105);
+      --p4: oklch(0.72 0.24 350);
+      --p5: oklch(0.86 0.22 145);
+    }
+
+    .cand-vibrate {
+      --p1: oklch(0.50 0.27 266);
+      --p2: oklch(0.50 0.27 305);
+      --p3: oklch(0.88 0.20 95);
+      --p4: oklch(0.88 0.12 300);
+      --p5: oklch(0.30 0.16 270);
+    }
+  </style>
+</head>
+<body>
+<main class="cl-page">
+
+  <header class="cl-head">
+    <h1 class="cl-head__title">Colour Lab<span class="rp">,</span> round 2<span class="rp">.</span></h1>
+    <div class="cl-head__lede">
+      <p>Round 1 (medieval glass chemistry) felt too sombre. The brief now: electric, built on blue, purple and yellow, and anchored in a real graphic reference. Same window, same lead, three palettes. No grain.</p>
+      <p>The values are wide-gamut OKLCH where the reference is light. On a P3 screen (any recent Mac) they glow harder than on a standard one; the browser maps them down automatically.</p>
+    </div>
+  </header>
+
+  <div class="cl-grid">
+
+    <section class="cl-cand cand-riso">
+      <h2 class="cl-cand__name">Riso inks</h2>
+      <p class="cl-cand__ref"><b>The risograph.</b> The stencil duplicator of zines and independent studios: flat spot inks, overprints, halftone. Kin to the Rig punctuation. Blue and Yellow are the inks' published screen values; Purple, Fluorescent Pink and Medium Blue are approximations of physical inks.</p>
+      <div class="window" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--3"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--5"></span><span class="pane pane--3"></span><span class="pane"></span><span class="pane pane--5"></span><span class="pane pane--4"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--3"></span><span class="pane"></span><span class="pane pane--5"></span><span class="pane pane--2"></span></div>
+      <p class="cl-type">Code<span class="rp">,</span> copy <span class="rp">&amp;</span> copper<span class="rp">.</span></p>
+      <div class="cl-swatches">
+        <div class="cl-swatch"><span class="pane"></span><p><b>Blue</b><span>#0078BF · Pantone 3005 U</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--2"></span><p><b>Purple</b><span>#765BA7 · approx.</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--3"></span><p><b>Yellow</b><span>#FFE800 · Pantone Yellow U</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--4"></span><p><b>Fluorescent Pink</b><span>#FF48B0 · approx.</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--5"></span><p><b>Medium Blue</b><span>#3255A4 · approx.</span></p></div>
+      </div>
+    </section>
+
+    <section class="cl-cand cand-flavin">
+      <h2 class="cl-cand__name">Flavin<span class="rp">,</span> Chiesa Rossa</h2>
+      <p class="cl-cand__ref"><b>Dan Flavin, Santa Maria Annunciata in Chiesa Rossa, Milan (1996–97).</b> His last work: coloured fluorescent tubes in a 1930s church, the colours running through the nave like night, dawn and day. Colour as light, in a church, literally. Values interpret fluorescent light, not paint.</p>
+      <div class="window" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--3"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--2"></span><span class="pane pane--3"></span><span class="pane"></span><span class="pane"></span><span class="pane pane--5"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--4"></span><span class="pane pane--3"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--2"></span></div>
+      <p class="cl-type">Code<span class="rp">,</span> copy <span class="rp">&amp;</span> copper<span class="rp">.</span></p>
+      <div class="cl-swatches">
+        <div class="cl-swatch"><span class="pane"></span><p><b>Fluorescent blue</b><span>oklch(0.55 0.25 262)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--2"></span><p><b>Ultraviolet</b><span>oklch(0.45 0.27 295)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--3"></span><p><b>Fluorescent yellow</b><span>oklch(0.93 0.19 105)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--4"></span><p><b>Fluorescent pink</b><span>oklch(0.72 0.24 350)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--5"></span><p><b>Fluorescent green</b><span>oklch(0.86 0.22 145)</span></p></div>
+      </div>
+    </section>
+
+    <section class="cl-cand cand-vibrate">
+      <h2 class="cl-cand__name">Vibrating colours</h2>
+      <p class="cl-cand__ref"><b>Josef Albers → Victor Moscoso.</b> Moscoso, Albers' student at Yale, set colours of equal value and intensity side by side until the eye cannot tell which one is in front. Here blue and purple share the same lightness and chroma, so they vibrate; yellow breaks the tie.</p>
+      <div class="window" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--3"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--2"></span><span class="pane pane--3"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane pane--4"></span><span class="pane"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--5"></span><span class="pane pane--2"></span><span class="pane"></span><span class="pane pane--3"></span></div>
+      <p class="cl-type">Code<span class="rp">,</span> copy <span class="rp">&amp;</span> copper<span class="rp">.</span></p>
+      <div class="cl-swatches">
+        <div class="cl-swatch"><span class="pane"></span><p><b>Electric blue</b><span>oklch(0.50 0.27 266)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--2"></span><p><b>Electric purple</b><span>oklch(0.50 0.27 305) · same L and C as blue</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--3"></span><p><b>Signal yellow</b><span>oklch(0.88 0.20 95)</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--4"></span><p><b>Lilac</b><span>oklch(0.88 0.12 300) · same L as yellow</span></p></div>
+        <div class="cl-swatch"><span class="pane pane--5"></span><p><b>Night blue</b><span>oklch(0.30 0.16 270)</span></p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="cl-foot">
+    <ul>
+      <li>Round 1 (cobalt, ruby, silver stain, emerald, murrey, clear) stays in brandbook v3 until a round 2 palette is chosen.</li>
+      <li>Riso values: print-shop references (Blue, Yellow) and community approximations; screen colours only approximate physical inks.</li>
+      <li>Flavin's palette at Chiesa Rossa is reported as blue, pink, yellow and green, with ultraviolet in some sources.</li>
+    </ul>
+  </footer>
+
+</main>
+</body>
+</html>
