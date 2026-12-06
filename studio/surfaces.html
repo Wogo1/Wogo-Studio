@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO Surfaces</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <style>
+    @font-face {
+      font-family: "Wogo Display";
+      src: url("../Assets/fonts/rethink-sans-latin-wght.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --ground: #d9d7d1;
+      --ink:    #111111;
+      --night:  #161616;
+      --muted:  #4d4c4a;
+      --night-muted: #a3a19c;
+
+      --blue:   #1e40f9;
+      --purple: #8900da;
+      --yellow: #ffd400;
+
+      --font-display: "Wogo Display", ui-sans-serif, system-ui, sans-serif;
+      --font-mono:    ui-monospace, "SFMono-Regular", "Menlo", monospace;
+      --font-rig:     "rig-solid-bold-halftone", var(--font-display);
+    }
+
+    @supports (color: oklch(0 0 0)) {
+      :root {
+        --blue:   oklch(0.50 0.27 266);
+        --purple: oklch(0.50 0.27 305);
+        --yellow: oklch(0.88 0.20 95);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--ground); color: var(--ink); }
+
+    body {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.6;
+      font-kerning: normal;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--blue); color: #fff; }
+
+    .rp { font-family: var(--font-rig); font-weight: 700; letter-spacing: 0; }
+
+    .page { max-width: 1100px; margin-inline: auto; padding-inline: 20px; }
+
+    .page__head {
+      display: grid;
+      gap: 24px;
+      padding-block: 64px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .page__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: 0.92;
+    }
+
+    .page__title .rp { color: var(--blue); }
+
+    .page__lede { max-width: 64ch; color: var(--muted); }
+    .page__lede p + p { margin-top: 12px; }
+
+    .study {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 20px;
+      padding-block: 64px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+    }
+
+    .study__meta { display: grid; gap: 8px; align-content: start; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .study__meta b { color: var(--ink); font-size: 13px; }
+
+    .study__frame { justify-self: start; width: 100%; }
+    .study__frame--square   { max-width: 640px; }
+    .study__frame--portrait { max-width: 560px; }
+    .study__frame--wide     { max-width: 880px; }
+
+    /* Surface: a container that scales like an image. */
+
+    .s {
+      container-type: inline-size;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      outline: 1px solid rgba(17, 17, 17, 0.25);
+    }
+
+    .s--square   { aspect-ratio: 1; }
+    .s--portrait { aspect-ratio: 4 / 5; }
+    .s--wide     { aspect-ratio: 16 / 9; }
+
+    .s--blue   { background: var(--blue);   color: var(--ground); }
+    .s--ground { background: var(--ground); color: var(--ink); }
+    .s--night  { background: var(--night);  color: var(--ground); }
+
+    .s__pad { display: grid; padding: 7cqi; gap: 4cqi; min-height: 0; }
+
+    .s__kick { font-family: var(--font-mono); font-size: 2.3cqi; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+    .s__display {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .s__text { font-family: var(--font-display); font-weight: 400; line-height: 1.25; }
+
+    .s__foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 2cqi;
+      align-items: end;
+      font-size: 2.1cqi;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s__logo { width: 16cqi; display: block; }
+    .s--blue .s__logo, .s--night .s__logo { filter: invert(1) brightness(0.86) sepia(0.08); }
+
+    /* The cut */
+
+    .cut { position: relative; display: inline-block; margin-inline-end: var(--cut-shift, 0.06em); }
+    .cut__base { clip-path: polygon(-20% var(--cut-l, 19%), 120% var(--cut-r, 15%), 120% 160%, -20% 160%); }
+    .cut__top {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(-20% -80%, 120% -80%, 120% var(--cut-r, 15%), -20% var(--cut-l, 19%));
+      transform: translateX(var(--cut-shift, 0.06em));
+      user-select: none;
+    }
+
+    /* Code */
+
+    .code {
+      font-family: var(--font-mono);
+      font-size: 1.9cqi;
+      line-height: 1.6;
+      white-space: pre;
+      tab-size: 2;
+      font-variant-ligatures: none;
+    }
+
+    .s--ground .code .k { color: var(--blue); }
+    .s--ground .code .v { color: var(--purple); }
+    .s--ground .code .c { color: var(--muted); }
+    .s--night  .code .k { color: var(--ground); }
+    .s--night  .code .v { color: var(--yellow); }
+    .s--night  .code .c { color: var(--night-muted); }
+
+    mark { background: var(--yellow); color: var(--night); padding-inline: 0.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+    /* 01 — Tracking */
+
+    .t-track { grid-template-rows: auto 1fr auto; }
+    .t-track__stack { display: grid; align-content: center; gap: 1cqi; }
+    .t-track__row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3cqi; }
+    .t-track__word { font-size: 17cqi; line-height: 0.95; white-space: nowrap; }
+    .t-track__val { font-size: 2.3cqi; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .t-track__row--no .t-track__word { text-decoration: line-through; text-decoration-color: var(--yellow); text-decoration-thickness: 0.09em; }
+    .t-track__row--no .t-track__word { opacity: 0.55; }
+    .t-track__word--045 { letter-spacing: -0.045em; }
+    .t-track__word--02  { letter-spacing: -0.02em; }
+    .t-track__title { font-size: 6.4cqi; }
+
+    /* 02 — The cut */
+
+    .t-cut { grid-template-columns: 0.9fr 1.1fr; }
+    .t-cut__glyph { display: grid; place-items: center; background: var(--blue); color: var(--ground); }
+    .t-cut__glyph .s__display { font-size: 40cqi; line-height: 1; --cut-l: 33%; --cut-r: 27%; --cut-shift: 0.07em; }
+    .t-cut__glyph .cut__top { color: var(--yellow); }
+    .t-cut__title { font-size: 4.6cqi; }
+    .t-cut__title .rp { color: var(--blue); }
+
+    /* 03 — 16 KB */
+
+    .t-kb { grid-template-rows: auto 1fr auto auto; }
+    .t-kb__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqi; align-content: center; }
+    .t-kb__num { font-size: 15cqi; }
+    .t-kb__num--no { text-decoration: line-through; text-decoration-color: var(--yellow); text-decoration-thickness: 0.06em; opacity: 0.6; }
+    .t-kb__cap { font-family: var(--font-mono); font-size: 2.3cqi; color: var(--night-muted); margin-top: 1.5cqi; }
+    .t-kb__lesson { font-size: 4.6cqi; }
+    .t-kb .code { font-size: 2.1cqi; padding: 3cqi; border: 1px solid rgba(217, 215, 209, 0.25); }
+
+    /* 04 — Vibration */
+
+    .t-vib { grid-template-columns: 1fr 1fr; color: var(--ground); }
+    .t-vib::before { content: ""; grid-area: 1 / 1; background: var(--blue); }
+    .t-vib::after  { content: ""; grid-area: 1 / 2; background: var(--purple); }
+    .t-vib__pad { grid-area: 1 / 1 / 2 / 3; z-index: 1; grid-template-rows: auto 1fr auto; }
+    .t-vib__ratio { font-size: 24cqi; align-self: center; justify-self: center; white-space: nowrap; }
+    .t-vib__quote { font-size: 3.4cqi; max-width: 30ch; }
+
+    /* 05 — Glyph wall */
+
+    .t-wall { grid-template-rows: auto auto 1fr auto; }
+    .t-wall__title { font-size: 8.6cqi; }
+    .t-wall__title .rp { color: var(--blue); }
+    .t-wall__grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      gap: 1.2cqi 2.4cqi;
+      font-family: var(--font-rig);
+      font-weight: 700;
+      font-size: 7.2cqi;
+      line-height: 1.1;
+      color: var(--blue);
+    }
+
+    /* 06 — Four rounds */
+
+    .t-rounds { grid-template-columns: 1.15fr 1fr; }
+    .t-rounds__list { display: grid; align-content: center; gap: 2.4cqi; font-size: 1.85cqi; line-height: 1.5; color: var(--muted); }
+    .t-rounds__list b { color: var(--ink); font-weight: 700; display: block; }
+    .t-rounds__list s { text-decoration-color: var(--purple); text-decoration-thickness: 2px; }
+    .t-rounds__win { display: grid; align-content: end; gap: 2cqi; padding: 6cqi; background: var(--ink); color: var(--ground); }
+    .t-rounds__name { font-size: 9.4cqi; }
+    .t-rounds__name .rp { color: var(--yellow); }
+
+    /* 07 — Invisible */
+
+    .t-inv { grid-template-rows: 1fr auto; }
+    .t-inv__ghost { align-self: center; font-size: 13.5cqi; color: var(--yellow); }
+    .t-inv__cap { font-size: 3.8cqi; max-width: 34ch; }
+    .t-inv__cap b { font-weight: 800; }
+
+    @media (max-width: 720px) {
+      .study { grid-template-columns: minmax(0, 1fr); padding-block: 40px; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="page__head">
+    <h1 class="page__title">Surfaces<span class="rp">,</span> round 1<span class="rp">.</span></h1>
+    <div class="page__lede">
+      <p>Seven surfaces built from what this session actually taught: the tracking that failed twice, the cut, the font file that lied, the vibrating pair, the glyph inventory, four rounds of type, a colour that disappears. Nothing invented.</p>
+      <p>Each one tests a pairing of content and visual impact: the visual should be the content, not decorate it. Formats are real-world ones. Every surface is a CSS container sized in <code>cqi</code>, so it scales like an image.</p>
+    </div>
+  </header>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>01 · Tracking follows size</b>
+      <span>4:5 · post</span>
+      <span>Pairing: the lesson is shown as its own failed attempts.</span>
+      <span>Source: studio/typography.md</span>
+    </div>
+    <div class="study__frame study__frame--portrait">
+      <article class="s s--portrait s--blue">
+        <div class="s__pad t-track">
+          <p class="s__kick">Lesson 01 · type</p>
+          <div class="t-track__stack" aria-hidden="true">
+            <div class="t-track__row t-track__row--no"><span class="s__display t-track__word t-track__word--045">Build</span><span class="t-track__val">−0.045em</span></div>
+            <div class="t-track__row t-track__row--no"><span class="s__display t-track__word t-track__word--02">Build</span><span class="t-track__val">−0.02em</span></div>
+            <div class="t-track__row"><span class="s__display t-track__word">Build</span><span class="t-track__val">0</span></div>
+          </div>
+          <div class="s__foot">
+            <p class="s__display t-track__title">Rejected twice<span class="rp">.</span><br>Then it breathed<span class="rp">.</span></p>
+            <img class="s__logo" src="../Assets/logo-wogo.svg" alt="WOGO">
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>02 · The cut</b>
+      <span>16:9 · OG image / slide</span>
+      <span>Pairing: the gesture and the code that draws it, side by side.</span>
+      <span>Source: wogo-brandbook-v3.html</span>
+    </div>
+    <div class="study__frame study__frame--wide">
+      <article class="s s--wide s--ground t-cut">
+        <div class="t-cut__glyph" aria-hidden="true"><span class="s__display"><span class="cut"><span class="cut__base">d</span><span class="cut__top">d</span></span></span></div>
+        <div class="s__pad">
+          <p class="s__display t-cut__title">Two copies<span class="rp">,</span><br>one diagonal<span class="rp">.</span></p>
+<pre class="code">.cut__base {
+  <span class="k">clip-path</span>: <span class="v">polygon(-20% 19%, 120% 15%,
+    120% 160%, -20% 160%)</span>;
+}
+.cut__top {
+  <span class="k">clip-path</span>: <span class="v">polygon(-20% -80%, 120% -80%,
+    120% 15%, -20% 19%)</span>;
+  <span class="k">transform</span>: <span class="v">translateX(0.06em)</span>;
+}</pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>03 · The file that lied</b>
+      <span>1:1 · post</span>
+      <span>Pairing: two numbers carry the story; the fix is the code.</span>
+      <span>Source: Assets/fonts, this session</span>
+    </div>
+    <div class="study__frame study__frame--square">
+      <article class="s s--square s--night">
+        <div class="s__pad t-kb">
+          <p class="s__kick">Lesson 03 · self-hosting</p>
+          <div class="t-kb__nums">
+            <div><p class="s__display t-kb__num t-kb__num--no">16 KB</p><p class="t-kb__cap">one static weight, 400</p></div>
+            <div><p class="s__display t-kb__num">35 KB</p><p class="t-kb__cap">the real variable font, 400–800</p></div>
+          </div>
+          <p class="s__text t-kb__lesson">The text rendered thin. The file was the wrong one. <mark>Check the fvar table</mark> before you trust a font.</p>
+<pre class="code"><span class="k">pyftsubset</span> RethinkSans[wght].ttf \
+  <span class="v">--unicodes</span>=<span class="v">"U+0000-00FF,…"</span> \
+  <span class="v">--flavor</span>=<span class="v">woff2</span></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>04 · 1.03:1</b>
+      <span>1:1 · post</span>
+      <span>Pairing: the number sits exactly on the seam it measures.</span>
+      <span>Source: brandbook v3, colour; Moscoso, TCJ interview</span>
+    </div>
+    <div class="study__frame study__frame--square">
+      <article class="s s--square t-vib">
+        <div class="s__pad t-vib__pad">
+          <p class="s__kick">Lesson 04 · colour</p>
+          <p class="s__display t-vib__ratio">1<span class="rp">.</span>03<span class="rp">:</span>1</p>
+          <div class="s__foot">
+            <p class="s__text t-vib__quote">“…your eye will not be able to tell which one is in front of the other.” Victor Moscoso, on vibrating colours</p>
+            <span>blue × purple</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>05 · Sixty-five glyphs</b>
+      <span>4:5 · post</span>
+      <span>Pairing: the inventory is the image.</span>
+      <span>Source: Rig Solid coverage, checked at render</span>
+    </div>
+    <div class="study__frame study__frame--portrait">
+      <article class="s s--portrait s--ground">
+        <div class="s__pad t-wall">
+          <p class="s__kick">Lesson 05 · punctuation</p>
+          <p class="s__display t-wall__title">65 glyphs<span class="rp">.</span><br>No arrows<span class="rp">.</span></p>
+          <p class="t-wall__grid" aria-label="Rig Solid Bold Halftone glyphs">! " # $ % &amp; ' ( ) * + , - . / : ; &lt; = &gt; ? @ [ \ ] ^ _ ` { | } ~ ¡ ¿ « » ‹ › – — … × ÷ · • ° § ¶ © ® ™ € £ ¥ ¢ 0 1 2 3 4 5 6 7 8 9</p>
+          <div class="s__foot"><span>Rig Solid Bold Halftone · missing: → † ‡ ± ≈ ≠ ≤ ≥ №</span><img class="s__logo" src="../Assets/logo-wogo.svg" alt="WOGO"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>06 · Four rounds</b>
+      <span>16:9 · slide / note header</span>
+      <span>Pairing: the process is the list; the outcome gets the mass.</span>
+      <span>Source: studio/type-specimen-r1…r4</span>
+    </div>
+    <div class="study__frame study__frame--wide">
+      <article class="s s--wide s--ground t-rounds">
+        <div class="s__pad t-rounds__list">
+          <p><b>Round 1 · too weird</b><s>Hubot Sans</s> · <s>Archivo</s> · <s>Unbounded</s> · <s>Anybody</s> · <s>Big Shoulders</s> · <s>Grenze Gotisch</s></p>
+          <p><b>Round 2 · too calm, too common</b><s>Geist</s> · <s>Inter</s> · <s>Instrument Sans</s> · <s>Jost</s> · <s>Outfit</s> · <s>Instrument Serif</s> · <s>Newsreader</s></p>
+          <p><b>Round 3 · treatment over typeface</b><s>Bricolage</s> (taken) · <s>Hanken</s> · <s>Schibsted</s> · <s>Host</s> · <s>Geist</s></p>
+          <p><b>Round 4 · twenty-two free faces</b><s>Clash Grotesk</s> · <s>Golos Text</s> · <s>Anek Latin</s> · <s>Switzer</s> · Rethink Sans</p>
+        </div>
+        <div class="t-rounds__win">
+          <span class="s__kick">On trial · 800</span>
+          <p class="s__display t-rounds__name">Rethink<br>Sans<span class="rp">.</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="study">
+    <div class="study__meta">
+      <b>07 · A colour that disappears</b>
+      <span>1:1 · post</span>
+      <span>Pairing: the failure is performed, then named. The ghost is decorative; the caption carries the message.</span>
+      <span>Source: brandbook v3, contrast matrix</span>
+    </div>
+    <div class="study__frame study__frame--square">
+      <article class="s s--square s--ground">
+        <div class="s__pad t-inv">
+          <p class="s__display t-inv__ghost" aria-hidden="true">Yellow on the ground<span class="rp">.</span></p>
+          <div class="s__foot">
+            <p class="s__text t-inv__cap"><b>1.01:1.</b> You see it, through hue. Contrast is measured in luminance, and for low vision it is gone. Yellow only marks, under ink.</p>
+            <img class="s__logo" src="../Assets/logo-wogo.svg" alt="WOGO">
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

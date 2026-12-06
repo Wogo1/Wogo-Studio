@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Twelve or fifty-eight</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* Open question 1: twelve columns with no gutter, or Gerstner's 58 units with a 2-unit gutter.
+       Same page width, same margins; only the division changes. Bars are structure: ink, square. */
+
+    .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .intro .statement { grid-column: 5 / 13; }
+    .intro .text { grid-column: 9 / 14; }
+
+    .grid-demo { row-gap: var(--line); }
+    .grid-demo > .meta { grid-row: span 2; }
+    .grid-demo > .text { grid-column: 6 / 11; }
+
+    .lanes { grid-column: 2 / 14; display: grid; grid-template-columns: 8rem 1fr; row-gap: var(--line); align-items: center; margin-block-start: var(--pair); }
+
+    .lane {
+      display: grid;
+      block-size: 3rlh;
+      position: relative;
+    }
+    .lane--12 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+    .lane--58 { grid-template-columns: repeat(58, minmax(0, 1fr)); }
+
+    /* The grid drawn behind each lane: one hairline per track. */
+    .lane::before {
+      content: "";
+      position: absolute;
+      inset: -0.25rlh 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(to right, color-mix(in oklch, currentColor 35%, transparent) 0 1px, transparent 1px calc(100% / var(--tracks)));
+      border-inline-end: 1px solid color-mix(in oklch, currentColor 35%, transparent);
+    }
+    .lane--12 { --tracks: 12; }
+    .lane--58 { --tracks: 58; }
+
+    .lane span { background: currentColor; }
+    .lane--12 span + span { box-shadow: inset 1px 0 0 var(--ground); }
+    .field-ink .lane--12 span + span { box-shadow: inset 1px 0 0 var(--ink); }
+
+    .nope { grid-column: 1 / -1; align-self: center; padding-inline-start: var(--half); outline: 1px dashed currentColor; outline-offset: -1px; block-size: 100%; display: flex; align-items: center; }
+
+    .verdict .text { grid-column: 6 / 11; }
+    .verdict dl { font-size: 1rem; line-height: 1rlh; grid-column: 6 / 14; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--col); row-gap: var(--line); margin: 0; }
+    .verdict dt { font-weight: 700; }
+    .verdict dd { margin: 0; }
+
+    @container (max-width: 760px) {
+      .intro .statement, .intro .text, .grid-demo > .text, .verdict .text, .verdict dl { grid-column: 2 / 14; }
+      .lanes { grid-template-columns: 1fr; row-gap: var(--half); }
+      .verdict dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>Open question 1 — the grid</span>
+    <span>Studio, internal</span>
+    <span>2026-12-02</span>
+  </header>
+
+  <section class="s intro">
+    <p class="meta"><b>Q1</b><br>The grid</p>
+    <h2 class="statement">Twelve or fifty-eight.</h2>
+    <p class="text">The same page, divided two ways. Twelve columns with no gutter, as every board is built today. Or Karl Gerstner's grid for Capital (1962): 58 units with a 2-unit gutter, so that 1, 2, 3, 4, 5 or 6 columns all fall on the same units.</p>
+  </section>
+
+  <section class="s grid-demo">
+    <p class="meta"><b>A</b><br>Twelve columns<br>no gutter<br>today</p>
+    <p class="text">Twelve divides by 1, 2, 3, 4 and 6. Not by 5. The gutter is not in the grid: tiles add half a line of ground between them, dividers and text use none.</p>
+    <div class="lanes">
+      <p class="label row-label">1 column</p><div class="lane lane--12"><span style="grid-column: span 12"></span></div>
+      <p class="label row-label">2 columns</p><div class="lane lane--12"><span style="grid-column: span 6"></span><span style="grid-column: span 6"></span></div>
+      <p class="label row-label">3 columns</p><div class="lane lane--12"><span style="grid-column: span 4"></span><span style="grid-column: span 4"></span><span style="grid-column: span 4"></span></div>
+      <p class="label row-label">4 columns</p><div class="lane lane--12"><span style="grid-column: span 3"></span><span style="grid-column: span 3"></span><span style="grid-column: span 3"></span><span style="grid-column: span 3"></span></div>
+      <p class="label row-label">5 columns</p><div class="lane lane--12"><p class="nope label">12 ÷ 5 — does not divide</p></div>
+      <p class="label row-label">6 columns</p><div class="lane lane--12"><span style="grid-column: span 2"></span><span style="grid-column: span 2"></span><span style="grid-column: span 2"></span><span style="grid-column: span 2"></span><span style="grid-column: span 2"></span><span style="grid-column: span 2"></span></div>
+    </div>
+  </section>
+
+  <section class="s grid-demo field-ink">
+    <p class="meta"><b>B</b><br>Gerstner<br>58 units<br>2-unit gutter</p>
+    <p class="text">Every division from 1 to 6 lands on the same 58 units, the gutter included. Columns change from one block to the next without leaving the grid: three columns above, five below, and their edges still meet.</p>
+    <div class="lanes">
+      <p class="label row-label">1 × 58</p><div class="lane lane--58"><span style="grid-column: 1 / span 58"></span></div>
+      <p class="label row-label">2 × 28</p><div class="lane lane--58"><span style="grid-column: 1 / span 28"></span><span style="grid-column: 31 / span 28"></span></div>
+      <p class="label row-label">3 × 18</p><div class="lane lane--58"><span style="grid-column: 1 / span 18"></span><span style="grid-column: 21 / span 18"></span><span style="grid-column: 41 / span 18"></span></div>
+      <p class="label row-label">4 × 13</p><div class="lane lane--58"><span style="grid-column: 1 / span 13"></span><span style="grid-column: 16 / span 13"></span><span style="grid-column: 31 / span 13"></span><span style="grid-column: 46 / span 13"></span></div>
+      <p class="label row-label">5 × 10</p><div class="lane lane--58"><span style="grid-column: 1 / span 10"></span><span style="grid-column: 13 / span 10"></span><span style="grid-column: 25 / span 10"></span><span style="grid-column: 37 / span 10"></span><span style="grid-column: 49 / span 10"></span></div>
+      <p class="label row-label">6 × 8</p><div class="lane lane--58"><span style="grid-column: 1 / span 8"></span><span style="grid-column: 11 / span 8"></span><span style="grid-column: 21 / span 8"></span><span style="grid-column: 31 / span 8"></span><span style="grid-column: 41 / span 8"></span><span style="grid-column: 51 / span 8"></span></div>
+    </div>
+  </section>
+
+  <section class="s verdict">
+    <p class="meta"><b>V</b><br>What it costs</p>
+    <dl>
+      <div><dt>Twelve</dt><dd>Nothing to change: system.css, every board and the type scale (sizes counted in columns) are built on it. Five columns is impossible; a five-part list falls back to rows or to 4 + 1.</dd></div>
+      <div><dt>Fifty-eight</dt><dd>Five columns become possible, and the gutter is drawn into the grid. But every grid-column in every board has to be rewritten (2 / 8 becomes 1 / 29), and the type scale, counted in columns, has to be recounted in units.</dd></div>
+    </dl>
+  </section>
+
+</main>
+</body>
+</html>

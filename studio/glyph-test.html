@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Glyph test</title>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* Rig has capitals only. Its glyph is a face sitting on the baseline (0.651 em) plus an extrusion
+       hanging below it (0.109 em). The whole volume is scaled into Rethink's x-height (0.496 em),
+       then lifted so the extrusion, not the face, touches the baseline. Ink is the text's ink. */
+    .rg {
+      font-family: var(--font-rig);
+      font-weight: 700;
+      font-size: 0.653em;
+      position: relative;
+      inset-block-start: -0.109em;
+      margin-inline: 0.03em;
+    }
+
+    .rg--cap { font-size: 0.921em; }
+    .guides-cap { background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+    .rg--a { font-size: 0.776em; inset-block-start: 0; margin-inline: 0; }
+
+    .guides {
+      background:
+        linear-gradient(currentColor, currentColor) 0 calc(100% - 0.496em) / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+      background-origin: border-box;
+    }
+
+    .calib { row-gap: var(--block); }
+    .calib .meta { grid-column: 2 / 4; }
+    .calib .voice { grid-column: 4 / 14; --fit: 9.4; white-space: nowrap; animation: none; }
+
+    .pair-test { row-gap: var(--block); }
+    .pair-test .meta { grid-column: 2 / 4; }
+    .pair-test .voice, .pair-test .statement { grid-column: 4 / 14; }
+    .pair-test .voice { --fit: 11; --lines: 3; }
+    .pair-test .voice, .pair-test .statement { animation: none; }
+  </style>
+</head>
+<body>
+<main class="page">
+  <section class="s calib">
+    <p class="meta"><b>Capitals</b><br>o, w and g,<br>volume in cap height</p>
+    <p class="voice guides-cap">HI<span class="rg rg--cap">G</span>H &amp; ANAL<span class="rg rg--cap">O</span><span class="rg rg--cap">G</span></p>
+    <p class="meta"><b>Capitals</b><br>the name</p>
+    <p class="voice guides-cap"><span class="rg rg--cap">W</span><span class="rg rg--cap">O</span><span class="rg rg--cap">G</span><span class="rg rg--cap">O</span> LAB</p>
+  </section>
+
+  <section class="s calib">
+    <p class="meta"><b>Before</b><br>face on x-height,<br>no lift, no spacing</p>
+    <p class="voice guides">high tech &amp; anal<span class="rg rg--a">o</span>g</p>
+    <p class="meta"><b>After</b><br>volume in x-height,<br>lifted, spaced</p>
+    <p class="voice guides">high tech &amp; anal<span class="rg">o</span>g</p>
+  </section>
+
+  <section class="s calib field-blue">
+    <p class="meta"><b>After</b><br>on a field,<br>same ink as the type</p>
+    <p class="voice">fr<span class="rg">o</span>m s<span class="rg">o</span>me<span class="rg">w</span>here</p>
+  </section>
+
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="voice">Fr<span class="rg">o</span>m s<span class="rg">o</span>me<span class="rg">w</span>here<br>high tech &amp; anal<span class="rg">o</span>g</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="voice">From somewhere<br>high tech &amp; analog</p>
+  </section>
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="voice">Rules<br>first</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="voice">Rules<br>first</p>
+  </section>
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="statement">Rules bef<span class="rg">o</span>re pages</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="statement">Rules before pages</p>
+  </section>
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="statement"><span class="rg">W</span><span class="rg">O</span>G<span class="rg">O</span> is a lab<span class="rg">o</span>rat<span class="rg">o</span>ry, n<span class="rg">o</span>t a finished p<span class="rg">o</span>rtf<span class="rg">o</span>li<span class="rg">o</span>.</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="statement">WOGO is a laboratory, not a finished portfoli<span class="rg">o</span>.</p>
+  </section>
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="statement">Interface · C<span class="rg">o</span>de · St<span class="rg">o</span>ry · Matter</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="statement">Interface · Code · St<span class="rg">o</span>ry · Matter</p>
+  </section>
+  <section class="s pair-test">
+    <p class="meta"><b>A</b><br>every o, g, w</p>
+    <p class="statement">Six recruits. Three <span class="rg">o</span>n duty.</p>
+    <p class="meta"><b>B</b><br>one letter,<br>the event</p>
+    <p class="statement">Six recruits. Three <span class="rg">o</span>n duty.</p>
+  </section>
+</main>
+</body>
+</html>

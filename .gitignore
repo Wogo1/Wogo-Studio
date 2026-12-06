@@ -4,3 +4,5 @@ CLAUDE.md
 .claude/settings.local.json
 .claude/skills/impeccable/scripts/bin/
 .impeccable/config.local.json
+
+studio/_inspi/

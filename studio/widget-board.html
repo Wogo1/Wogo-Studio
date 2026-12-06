@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Dividers and widgets</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* Candidate rule: one radius, taken from the line. Tiles and dividers only; hairlines stay square.
+       Inside a rounded object the inset equals the radius, measured at the ink (text-box trims every line box). */
+
+    :root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
+
+    .label {
+      font-size: var(--size-text);
+      line-height: 1rlh;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ink-trim { text-box: trim-both cap alphabetic; }
+
+    .intro .meta { grid-row: 1; }
+    .intro .statement { grid-column: 5 / 12; grid-row: 1; }
+    .intro .text { grid-column: 9 / 14; }
+
+    /* D — dividers: sticky sheets on the page columns, one field each, piled like an index of folders */
+
+    .stack {
+      grid-column: 2 / 14;
+      display: grid;
+      padding-block-start: var(--tab);
+    }
+
+    .divider {
+      position: sticky;
+      inset-block-start: calc(var(--i) * var(--tab) + var(--tab));
+      min-block-size: 72svh;
+      margin-block-start: var(--tab);
+      container-type: inline-size;
+      background: var(--ground);
+      border: 1px solid currentColor;
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding-block: var(--inset);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto auto 1fr;
+      align-content: start;
+    }
+
+    .divider:first-child { margin-block-start: 0; }
+
+    .divider .tab {
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline-start: calc(var(--i) * 100cqi / 6 - 1px);
+      inline-size: calc(100cqi / 6 + 2px);
+      block-size: var(--tab);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--inset);
+      background: inherit;
+      color: inherit;
+      border: 1px solid currentColor;
+      border-block-end: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .divider:first-child .tab { inset-inline-start: -1px; }
+
+    .divider .n    { grid-column: 1 / 3;  grid-row: 1; padding-inline-start: var(--inset); }
+    .divider .foot { grid-column: 7 / 13; grid-row: 1; justify-self: end; padding-inline-end: var(--inset); }
+    .divider .voice {
+      grid-column: 2 / 13;
+      grid-row: 2;
+      margin-block-start: var(--block);
+      --fit: 24;
+      --screen: 40svh;
+      white-space: nowrap;
+    }
+    .divider .note { grid-column: 8 / 12; grid-row: 3; margin-block-start: var(--block); }
+
+    .divider--blue   { background: var(--blue);   color: var(--ground); }
+    .divider--yellow { background: var(--yellow); color: var(--ink); }
+    .divider--ink    { background: var(--ink);    color: var(--ground); }
+    .divider--thread { border-style: dashed; }
+    .divider--thread .tab { border-style: dashed; border-block-end: 0; }
+
+    /* W — widgets: rounded tiles on the twelve columns, one field each */
+
+    .tiles {
+      grid-column: 2 / 14;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--half);
+    }
+
+    .tile {
+      background: var(--ground);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: var(--inset);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      row-gap: var(--line);
+      min-block-size: 12rlh;
+    }
+
+    .tile > * { text-box: trim-both cap alphabetic; }
+    .tile .figure { align-self: end; margin-block-end: round(up, 0.22em, 0.5rlh); }
+
+    .tile--blue   { background: var(--blue);   color: var(--ground); }
+    .tile--yellow { background: var(--yellow); color: var(--ink); }
+    .tile--ink    { background: var(--ink);    color: var(--ground); }
+    .tile--line   { background: none; border: 1px solid currentColor; }
+    .tile--dashed { background: none; border: 1px dashed currentColor; }
+
+    .tile .row { display: flex; justify-content: space-between; gap: var(--line); }
+
+    .t-day     { grid-column: span 6; }
+    .t-now     { grid-column: span 4; }
+    .t-commits { grid-column: span 2; }
+    .t-weight  { grid-column: span 5; }
+    .t-list    { grid-column: span 7; grid-template-rows: auto 1fr; }
+
+    .checks { list-style: none; display: grid; align-content: end; }
+    .checks li {
+      display: flex;
+      align-items: center;
+      gap: 1.2ch;
+      line-height: 1rlh;
+      padding-block: calc(var(--half) / 2);
+      border-block-start: 1px solid currentColor;
+    }
+    .checks li::before {
+      content: "";
+      inline-size: 1.1em;
+      block-size: 1.1em;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+    }
+    .checks .on::before { background: currentColor; }
+    .checks .ver { margin-inline-start: auto; }
+
+    /* S — system panel: the construction grid drawn in dashes, brackets around the voice */
+
+    .panel { position: relative; isolation: isolate; }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px calc(var(--col) * 3)) var(--col) 0 / calc(var(--col) * 12 + 1px) 100% no-repeat,
+        repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 8rlh);
+      -webkit-mask: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 5px);
+      mask: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 5px);
+    }
+
+    .panel .small  { grid-column: 2 / 7; grid-row: 1; }
+    .panel .status { grid-column: 8 / 13; grid-row: 1; white-space: pre; }
+
+    .panel .side {
+      grid-column: 14;
+      grid-row: 1 / 3;
+      justify-self: center;
+      align-self: start;
+      writing-mode: vertical-rl;
+      padding: var(--inset) var(--half);
+      border: 1px solid currentColor;
+    }
+
+    .brackets {
+      --b: 4px;
+      --l: 1.5rlh;
+      grid-column: 2 / 13;
+      grid-row: 2;
+      margin-block-start: var(--block);
+      padding: var(--pair) var(--col);
+      background:
+        linear-gradient(currentColor 0 0) top left / var(--l) var(--b),
+        linear-gradient(currentColor 0 0) top left / var(--b) var(--l),
+        linear-gradient(currentColor 0 0) top right / var(--l) var(--b),
+        linear-gradient(currentColor 0 0) top right / var(--b) var(--l),
+        linear-gradient(currentColor 0 0) bottom left / var(--l) var(--b),
+        linear-gradient(currentColor 0 0) bottom left / var(--b) var(--l),
+        linear-gradient(currentColor 0 0) bottom right / var(--l) var(--b),
+        linear-gradient(currentColor 0 0) bottom right / var(--b) var(--l);
+      background-repeat: no-repeat;
+      container-type: inline-size;
+    }
+
+    .brackets .voice { --fit: 13.6; --lines: 2; --screen: 56svh; white-space: nowrap; }
+
+    /* T — ticket: versions as a route table, the hash as a barcode */
+
+    .ticket .rule-list { grid-column: 2 / 14; }
+    .ticket .rule-list > * { padding-block: var(--half); align-items: center; }
+    .ticket .from { grid-column: 1 / 3; }
+    .ticket .arrow { grid-column: 3 / 4; }
+    .ticket .to { grid-column: 4 / 8; }
+    .ticket .h { grid-column: 8 / 10; }
+    .ticket .date {
+      grid-column: 10 / 13;
+      justify-self: stretch;
+      text-align: center;
+      background: var(--ink);
+      color: var(--ground);
+      padding-block: var(--half);
+      font-variant-numeric: tabular-nums;
+    }
+    .ticket .date--open { background: none; color: var(--ink); border: 1px dashed currentColor; }
+
+    .stub {
+      grid-column: 2 / 14;
+      margin-block-start: var(--block);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto 1fr auto;
+      column-gap: var(--col);
+      row-gap: var(--pair);
+      padding: var(--inset);
+      border-radius: var(--radius);
+      min-block-size: 14rlh;
+    }
+    .stub > * { text-box: trim-both cap alphabetic; }
+    .stub .label:first-child { grid-column: 1 / -1; }
+    .stub .figure { grid-row: 3; align-self: end; }
+    .stub figure { grid-row: 3; display: grid; gap: var(--line); justify-items: end; align-self: end; }
+
+    .barcode {
+      inline-size: 366px;
+      max-inline-size: 100%;
+      block-size: 3rlh;
+      background: linear-gradient(to right, currentColor 0px 4px, transparent 4px 8px, currentColor 8px 12px, transparent 12px 20px, currentColor 20px 24px, transparent 24px 30px, currentColor 30px 34px, transparent 34px 40px, currentColor 40px 44px, transparent 44px 50px, currentColor 50px 58px, transparent 58px 64px, currentColor 64px 72px, transparent 72px 78px, currentColor 78px 82px, transparent 82px 88px, currentColor 88px 96px, transparent 96px 102px, currentColor 102px 106px, transparent 106px 112px, currentColor 112px 120px, transparent 120px 126px, currentColor 126px 134px, transparent 134px 140px, currentColor 140px 144px, transparent 144px 150px, currentColor 150px 158px, transparent 158px 164px, currentColor 164px 168px, transparent 168px 174px, currentColor 174px 182px, transparent 182px 188px, currentColor 188px 192px, transparent 192px 198px, currentColor 198px 202px, transparent 202px 208px, currentColor 208px 216px, transparent 216px 222px, currentColor 222px 226px, transparent 226px 232px, currentColor 232px 236px, transparent 236px 242px, currentColor 242px 250px, transparent 250px 256px, currentColor 256px 264px, transparent 264px 270px, currentColor 270px 278px, transparent 278px 284px, currentColor 284px 288px, transparent 288px 294px, currentColor 294px 302px, transparent 302px 308px, currentColor 308px 312px, transparent 312px 318px, currentColor 318px 322px, transparent 322px 328px, currentColor 328px 336px, transparent 336px 342px, currentColor 342px 346px, transparent 346px 352px, transparent 352px 354px, currentColor 354px 358px, transparent 358px 362px, currentColor 362px 366px);
+    }
+
+    @container (max-width: 1100px) {
+      .t-day, .t-now, .t-weight, .t-list { grid-column: span 6; }
+      .t-commits { grid-column: span 6; }
+    }
+
+    @container (max-width: 760px) {
+      .intro .statement, .intro .text, .intro .meta { grid-column: 2 / 14; grid-row: auto; }
+      .divider .tab { inline-size: calc(100cqi / 3); inset-inline-start: calc(var(--i) * 100cqi / 6); }
+      .divider .foot { display: none; }
+      .divider .n { grid-column: 1 / 13; }
+      .divider .note { grid-column: 2 / 12; }
+      .t-day, .t-now, .t-commits, .t-weight, .t-list { grid-column: span 12; }
+      .tile { min-block-size: 8rlh; }
+      .panel .small, .panel .status, .brackets { grid-column: 2 / 14; grid-row: auto; }
+      .panel .status { white-space: normal; }
+      .panel .side { display: none; }
+      .brackets { padding-inline: var(--inset); }
+      .ticket .from { grid-column: 1 / 4; }
+      .ticket .arrow { display: none; }
+      .ticket .to { grid-column: 4 / 13; }
+      .ticket .h { grid-column: 1 / 6; }
+      .ticket .date { grid-column: 6 / 13; }
+      .stub { grid-template-columns: 1fr; }
+      .stub figure { grid-row: auto; justify-items: start; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>Dividers and widgets — draft 0.2</span>
+    <span>Studio, internal</span>
+    <span>2026-11-30</span>
+  </header>
+
+  <section class="s intro">
+    <p class="meta"><b>D</b><br>Dividers</p>
+    <h2 class="statement">Five dividers, one stack.</h2>
+    <p class="text">Scroll. Each territory is a sheet with a tab, in its own field; the sheets pin and pile up like an index of folders, so the tabs stay readable. Sticky positioning only, no script.</p>
+    <div class="stack">
+      <article class="divider divider--blue" style="--i: 0">
+        <p class="tab label"><span>Interface</span><span>01</span></p>
+        <p class="n label ink-trim">01</p>
+        <p class="foot label ink-trim">Studio delivers, World searches</p>
+        <h3 class="voice">Interface</h3>
+        <p class="note text">Design, type, layout, identity. Rules before pages: the constitution, the boards, the brand book.</p>
+      </article>
+      <article class="divider divider--ink" style="--i: 1">
+        <p class="tab label"><span>Code</span><span>02</span></p>
+        <p class="n label ink-trim">02</p>
+        <p class="foot label ink-trim">0 KB of JavaScript so far</p>
+        <h3 class="voice">C<span class="rg">o</span>de</h3>
+        <p class="note text">Native front-end, automation, agents. HTML and CSS, no framework; agents and skills versioned in the repo.</p>
+      </article>
+      <article class="divider divider--yellow" style="--i: 2">
+        <p class="tab label"><span>Story</span><span>03</span></p>
+        <p class="n label ink-trim">03</p>
+        <p class="foot label ink-trim">Notes, manifesto</p>
+        <h3 class="voice">St<span class="rg">o</span>ry</h3>
+        <p class="note text">Copy, narrative, notes in public. The copywriter's trade, where this lab comes from.</p>
+      </article>
+      <article class="divider" style="--i: 3">
+        <p class="tab label"><span>Matter</span><span>04</span></p>
+        <p class="n label ink-trim">04</p>
+        <p class="foot label ink-trim">Assets not yet in the repo</p>
+        <h3 class="voice">Matter</h3>
+        <p class="note text">Hardware, electronics, the homelab. The analog half of the baseline.</p>
+      </article>
+      <article class="divider divider--thread" style="--i: 4">
+        <p class="tab label"><span>Thought</span><span>05</span></p>
+        <p class="n label ink-trim">05</p>
+        <p class="foot label ink-trim">Throughline — studio/pillars.md</p>
+        <h3 class="voice">Th<span class="rg">o</span>ught</h3>
+        <p class="note text">Not a territory: the thread through the four, the angle each of them is seen from.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="s widgets">
+    <p class="meta"><b>W</b><br>Widgets<br>rounded tiles, same grid</p>
+    <div class="tiles">
+      <div class="tile tile--blue t-day">
+        <p class="label">Today</p>
+        <p class="figure">M<span class="rg">o</span>nday</p>
+        <div class="row"><span>2026-11-30</span><span>Rules, name letters, widgets</span></div>
+      </div>
+      <div class="tile tile--yellow t-now">
+        <p class="label">Now</p>
+        <p class="figure figure--num"><span class="unit">v</span>0.7<span class="rp">,</span></p>
+        <p>In progress. Rules first, pages next.</p>
+      </div>
+      <div class="tile tile--ink t-commits">
+        <p class="label">Commits</p>
+        <p class="figure figure--num">24</p>
+        <p>Since 2026-02.</p>
+      </div>
+      <div class="tile tile--dashed t-weight">
+        <p class="label">Weight</p>
+        <p class="figure figure--num">48<span class="unit">KB</span></p>
+        <p>Rules board, font included.</p>
+      </div>
+      <div class="tile tile--line t-list">
+        <p class="label">Recruits — 3 on duty</p>
+        <ul class="checks">
+          <li class="on">impeccable <span class="ver">4.8.0</span></li>
+          <li class="on">emilkowal-animations <span class="ver">cf93c57</span></li>
+          <li class="on">chrome-devtools <span class="ver">1.12.0</span></li>
+          <li>front-end-dev <span class="ver">to port</span></li>
+          <li>copywriter <span class="ver">to port</span></li>
+          <li>digital-thinker <span class="ver">to port</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s panel field-yellow">
+    <p class="small text">WOGO is a creative lab working where interface, code, story and matter meet. It builds in public, one version a week, with native HTML and CSS and a small crew of agents versioned in the repository.</p>
+    <p class="status label">System status: in progress --
+Output: weekly        / BE
+Stack: HTML, CSS      [0 JS]</p>
+    <div class="brackets">
+      <h2 class="voice">A lab that<br>sh<span class="rg">o</span><span class="rg rg--w">w</span>s its seams</h2>
+    </div>
+    <p class="side label">Internal system / v0.7</p>
+  </section>
+
+  <section class="s ticket">
+    <p class="meta"><b>T</b><br>Ticket<br>versions as a route</p>
+    <div class="rule-list label">
+      <div><span class="from">v0.4</span><span class="arrow">&gt;</span><span class="to">Header</span><span class="h">7e09fce</span><span class="date">2026-03-01</span></div>
+      <div><span class="from">v0.5</span><span class="arrow">&gt;</span><span class="to">Footer</span><span class="h">3045b5e</span><span class="date">2026-03-04</span></div>
+      <div><span class="from">v0.6</span><span class="arrow">&gt;</span><span class="to">Sidebar</span><span class="h">68a5afe</span><span class="date">2026-03-17</span></div>
+      <div><span class="from">v0.7</span><span class="arrow">&gt;</span><span class="to">Brand book v3</span><span class="h">1ad49d2</span><span class="date">2026-11-06</span></div>
+      <div><span class="from">v0.8</span><span class="arrow">&gt;</span><span class="to">Rules first</span><span class="h">—</span><span class="date date--open">Open</span></div>
+    </div>
+    <div class="stub field-blue">
+      <p class="label">Boarding pass — the bars are the hash, 4 bits per character</p>
+      <p class="figure figure--mono">1ad49d2</p>
+      <figure>
+        <div class="barcode" role="img" aria-label="Barcode encoding the hash 1ad49d2"></div>
+        <figcaption class="label">git checkout 1ad49d2</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — One movement, between surfaces</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* Rule X: the movement happens between surfaces, not inside them (2026-12-03: "the parallax from one surface
+       to the next rather than the boxes appearing"). Three ways to pass from one full surface to the next,
+       each a stack of four sheets: ground, blue, ink, yellow. Scroll-driven, CSS only. */
+
+    :root { --radius: 1rlh; }
+    html { background: var(--ink); }
+    .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .sheet {
+      min-block-size: 100svh;
+      border: 0;
+      align-content: space-between;
+      overflow: clip;
+    }
+    .sheet .voice { grid-column: 2 / 14; --fit: 15; white-space: nowrap; }
+    .sheet .text { grid-column: 9 / 14; }
+    .f-ground { background: var(--ground); color: var(--ink); }
+    .f-blue   { background: var(--blue);   color: var(--ground); }
+    .f-ink    { background: var(--ink);    color: var(--ground); outline: 1px solid color-mix(in oklch, var(--ground) 18%, transparent); outline-offset: -1px; }
+    .f-yellow { background: var(--yellow); color: var(--ink); }
+
+    .intro { background: var(--ground); color: var(--ink); border: 0; min-block-size: 70svh; align-content: center; }
+    .intro .statement { grid-column: 5 / 13; }
+    .intro .text { grid-column: 9 / 14; }
+
+    /* A — Slide over: each surface rises over the last, its rounded corners on the previous colour.
+       The surface leaving keeps its place, but its content drifts down and fades: it is left behind. */
+    .stack-a .sheet { border-radius: var(--radius) var(--radius) 0 0; view-timeline-name: --a; }
+    .stack-a .sheet + .sheet { margin-block-start: calc(-1 * var(--radius)); }
+    @keyframes drift { to { translate: 0 45svh; opacity: 0.3; } }
+
+    /* B — Recede: the surface pins and steps back, smaller and darker, like a card under the next one,
+       which rises over it. Driven by the next surface's entry. */
+    .stack-b { timeline-scope: --b2, --b3, --b4; }
+    .stack-b .sheet { position: sticky; inset-block-start: 0; border-radius: var(--radius) var(--radius) 0 0; transform-origin: 50% 0; }
+    .stack-b .sheet:nth-child(2) { view-timeline-name: --b2; }
+    .stack-b .sheet:nth-child(3) { view-timeline-name: --b3; }
+    .stack-b .sheet:nth-child(4) { view-timeline-name: --b4; }
+    @keyframes recede { to { scale: 0.9; filter: brightness(0.55); border-radius: calc(var(--radius) * 2); } }
+
+    /* C — Curtain: the surface lifts away at scroll speed, its rounded foot like a blind going up, and uncovers
+       the next one, already standing still underneath. */
+    .stack-c .sheet { position: relative; z-index: calc(10 - var(--n)); border-radius: 0 0 var(--radius) var(--radius); view-timeline-name: --c; }
+    .stack-c .sheet + .sheet { margin-block-start: calc(-1 * var(--radius)); }
+    @keyframes hold { from { translate: 0 -100svh; } to { translate: 0 0; } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stack-a .sheet > * { animation: drift linear both; animation-timeline: --a; animation-range: exit 0% exit 100%; }
+      .stack-b .sheet:nth-child(1) { animation: recede linear both; animation-timeline: --b2; animation-range: entry 0% entry 100%; }
+      .stack-b .sheet:nth-child(2) { animation: recede linear both; animation-timeline: --b3; animation-range: entry 0% entry 100%; }
+      .stack-b .sheet:nth-child(3) { animation: recede linear both; animation-timeline: --b4; animation-range: entry 0% entry 100%; }
+      .stack-c .sheet:not(:first-child) > * { animation: hold linear both; animation-timeline: --c; animation-range: entry 0% entry 100%; }
+    }
+
+    @container (max-width: 760px) {
+      .sheet .text, .intro .statement, .intro .text { grid-column: 2 / 14; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>One movement — between surfaces</span>
+    <span>Studio, internal</span>
+    <span>2026-12-03</span>
+  </header>
+
+  <section class="s intro">
+    <p class="meta"><b>X</b><br>One movement</p>
+    <h1 class="statement">The movement is the passage from one surface to the next<span class="rp rp--dot">.</span></h1>
+    <p class="text">Nothing pops in. The boxes stay still on their surface; what moves is the surface itself, at a different speed from the next. Three ways to pass, each over the same four surfaces: ground, blue, ink, yellow. Scroll slowly through each one. With reduced motion asked by the system, the surfaces simply follow one another, rounded, without parallax.</p>
+  </section>
+
+  <section class="s intro">
+    <p class="meta"><b>A</b><br>Slide over</p>
+    <h2 class="statement">The next surface rises over the last; the last one's content is left behind<span class="rp rp--dot">.</span></h2>
+    <p class="text">What the brand book does today. The surface leaving drifts down and fades under the one arriving.</p>
+  </section>
+  <div class="stack-a">
+      <section class="s sheet f-ground" style="--n: 1">
+        <p class="meta"><b>A1</b><br>Ground</p>
+        <h3 class="voice">Snow, cold</h3>
+        <p class="text">Surface 1 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-blue" style="--n: 2">
+        <p class="meta"><b>A2</b><br>Blue</p>
+        <h3 class="voice">Interface</h3>
+        <p class="text">Surface 2 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-ink" style="--n: 3">
+        <p class="meta"><b>A3</b><br>Ink</p>
+        <h3 class="voice">Code</h3>
+        <p class="text">Surface 3 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-yellow" style="--n: 4">
+        <p class="meta"><b>A4</b><br>Yellow</p>
+        <h3 class="voice">Story</h3>
+        <p class="text">Surface 4 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+  </div>
+
+  <section class="s intro">
+    <p class="meta"><b>B</b><br>Recede</p>
+    <h2 class="statement">The last surface pins and steps back, smaller and darker, like a card under the next<span class="rp rp--dot">.</span></h2>
+    <p class="text">A pile of sheets: you see the edge of the previous one behind the new one. The deepest of the three.</p>
+  </section>
+  <div class="stack-b">
+      <section class="s sheet f-ground" style="--n: 1">
+        <p class="meta"><b>B1</b><br>Ground</p>
+        <h3 class="voice">Snow, cold</h3>
+        <p class="text">Surface 1 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-blue" style="--n: 2">
+        <p class="meta"><b>B2</b><br>Blue</p>
+        <h3 class="voice">Interface</h3>
+        <p class="text">Surface 2 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-ink" style="--n: 3">
+        <p class="meta"><b>B3</b><br>Ink</p>
+        <h3 class="voice">Code</h3>
+        <p class="text">Surface 3 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-yellow" style="--n: 4">
+        <p class="meta"><b>B4</b><br>Yellow</p>
+        <h3 class="voice">Story</h3>
+        <p class="text">Surface 4 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+  </div>
+
+  <section class="s intro">
+    <p class="meta"><b>C</b><br>Curtain</p>
+    <h2 class="statement">The last surface lifts away like a blind and uncovers the next, already in place<span class="rp rp--dot">.</span></h2>
+    <p class="text">The reverse of A: the new surface does not arrive, it was there underneath. Its rounded edge is at the foot of the one leaving.</p>
+  </section>
+  <div class="stack-c">
+      <section class="s sheet f-ground" style="--n: 1">
+        <p class="meta"><b>C1</b><br>Ground</p>
+        <h3 class="voice">Snow, cold</h3>
+        <p class="text">Surface 1 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-blue" style="--n: 2">
+        <p class="meta"><b>C2</b><br>Blue</p>
+        <h3 class="voice">Interface</h3>
+        <p class="text">Surface 2 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-ink" style="--n: 3">
+        <p class="meta"><b>C3</b><br>Ink</p>
+        <h3 class="voice">Code</h3>
+        <p class="text">Surface 3 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+      <section class="s sheet f-yellow" style="--n: 4">
+        <p class="meta"><b>C4</b><br>Yellow</p>
+        <h3 class="voice">Story</h3>
+        <p class="text">Surface 4 of 4. Scroll on: watch the edge between this surface and the next.</p>
+      </section>
+  </div>
+
+  <section class="s intro" style="min-block-size: 100svh">
+    <p class="meta"><b>?</b><br>Which one</p>
+    <h2 class="statement">A, B or C<span class="rp rp--q">?</span></h2>
+  </section>
+
+</main>
+</body>
+</html>

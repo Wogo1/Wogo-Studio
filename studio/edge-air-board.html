@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Square at the edge, round in the air</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* One page, three kinds of thing. A surface touches both edges: square. An object sits on the ground: round.
+       Structure (rules, tables, labels) is never round. */
+
+    :root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
+
+    .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* The tag that names each kind, pinned in the meta column. */
+    .kind { grid-column: 2 / 5; display: grid; gap: var(--half); align-content: start; }
+    .kind b { font-weight: 700; }
+    .kind .rule { padding-block-start: var(--half); border-block-start: 1px solid currentColor; }
+
+    /* A — surface */
+    .cover { border: 0; --head: max(4rlh, round(up, calc(var(--col) * 1.5), 1rlh)); row-gap: var(--pair); }
+    .cover .voice { grid-column: 2 / 14; --fit: 25; }
+    .cover .text  { grid-column: 9 / 14; }
+    .cover .kind  { grid-row: 3; align-self: end; }
+
+    /* B — objects: two folders and two tiles, on the columns, ground around them */
+    .objects .stack { grid-column: 6 / 14; display: grid; padding-block-start: var(--tab); }
+    .folder {
+      position: relative;
+      container-type: inline-size;
+      margin-block-start: calc(var(--tab) + var(--half));
+      min-block-size: 10rlh;
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding: var(--inset);
+      display: grid;
+      align-content: space-between;
+    }
+    .folder:first-child { margin-block-start: 0; }
+    .folder > * { text-box: trim-both cap alphabetic; }
+    .folder .tab {
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline-start: calc(var(--i) * 100cqi / 4);
+      inline-size: calc(100cqi / 4);
+      block-size: var(--tab);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--inset);
+      background: inherit;
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-box: none;
+    }
+    .folder .figure { white-space: nowrap; }
+    .folder--blue   { background: var(--blue);   color: var(--ground); }
+    .folder--yellow { background: var(--yellow); color: var(--ink); }
+
+    .objects .tiles { grid-column: 6 / 14; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--half); margin-block-start: var(--line); }
+    .tile { border-radius: var(--radius); padding: var(--inset); display: grid; align-content: space-between; min-block-size: 10rlh; row-gap: var(--line); }
+    .tile > * { text-box: trim-both cap alphabetic; }
+    .tile--ink { grid-column: span 5; background: var(--ink); color: var(--ground); }
+    .tile--line { grid-column: span 3; outline: 1px solid currentColor; outline-offset: -1px; }
+    .objects .kind { grid-row: 1 / 3; }
+
+    /* C — structure: a table of rules, the dates as plain rectangles */
+    .structure .rule-list { grid-column: 6 / 14; }
+    .structure .rule-list > div { display: grid; grid-template-columns: 2fr 1fr 4fr 3fr; align-items: center; padding-block: var(--half); border-block-end: 1px solid currentColor; }
+    .structure .rule-list > div:first-child { border-block-start: 1px solid currentColor; }
+    .structure .date { background: var(--ink); color: var(--ground); text-align: center; padding-block: var(--half); font-variant-numeric: tabular-nums; }
+    .structure .date--open { background: none; color: var(--ink); outline: 1px dashed currentColor; outline-offset: -1px; }
+
+    @container (max-width: 760px) {
+      .cover .text, .kind, .objects .stack, .objects .tiles, .structure .rule-list { grid-column: 2 / 14; grid-row: auto; }
+      .folder .tab { inline-size: calc(100cqi / 2); inset-inline-start: calc(var(--i) * 100cqi / 2); }
+      .tile--ink, .tile--line { grid-column: span 8; }
+      .structure .rule-list > div { grid-template-columns: 1fr 2fr 2fr; }
+      .structure .rule-list .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <section class="s cover field-blue">
+    <h1 class="voice">Rules<br>first<span class="rp">,</span></h1>
+    <p class="text">Pages come after. A page that breaks a rule is wrong, even when it looks good.</p>
+    <div class="kind label">
+      <b>A — Surface</b>
+      <span class="rule">Touches both edges.<br>Square. Swiss.</span>
+    </div>
+  </section>
+
+  <section class="s objects">
+    <div class="kind label">
+      <b>B — Objects</b>
+      <span class="rule">Ground all around.<br>Round. One radius.</span>
+    </div>
+    <div class="stack">
+      <article class="folder folder--blue" style="--i: 0">
+        <p class="tab label"><span>Interface</span><span>01</span></p>
+        <p class="label">Design, type, layout</p>
+        <p class="figure">Interface</p>
+      </article>
+      <article class="folder folder--yellow" style="--i: 1">
+        <p class="tab label"><span>Story</span><span>03</span></p>
+        <p class="label">Notes, manifesto</p>
+        <p class="figure">St<span class="rg">o</span>ry</p>
+      </article>
+    </div>
+    <div class="tiles">
+      <div class="tile tile--ink"><p class="label">Today</p><p class="figure">M<span class="rg">o</span>nday</p></div>
+      <div class="tile tile--line"><p class="label">Commits</p><p class="figure figure--num">24</p></div>
+    </div>
+  </section>
+
+  <section class="s structure">
+    <div class="kind label">
+      <b>C — Structure</b>
+      <span class="rule">Rules, tables, labels.<br>Never round.</span>
+    </div>
+    <div class="rule-list label">
+      <div><span>v0.6</span><span class="arrow">&gt;</span><span>Sidebar</span><span class="date">2026-03-17</span></div>
+      <div><span>v0.7</span><span class="arrow">&gt;</span><span>Brand book v3</span><span class="date">2026-11-06</span></div>
+      <div><span>v0.8</span><span class="arrow">&gt;</span><span>Rules first</span><span class="date date--open">Open</span></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

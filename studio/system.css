@@ -1,0 +1,341 @@
+/* WOGO — system base, drawn from studio/rules.md (draft 0.1) */
+
+@font-face {
+  font-family: "Wogo Display";
+  src: url("../Assets/fonts/rethink-sans-latin-wght.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --ground: #fdfdfd;
+  --ink:    #111111;
+  --blue:   #1e40f9;
+  --yellow: #ffd400;
+
+  --font-display: "Wogo Display", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --font-rig:     "rig-solid-bold-halftone", var(--font-display);
+
+  --ease-cut: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --half:  0.5rlh;
+  --line:  1rlh;
+  --pair:  2rlh;
+  --block: 4rlh;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --blue:   oklch(0.50 0.27 266);
+    --ground: oklch(0.996 0 0);
+    --yellow: oklch(0.88 0.20 95);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--ground); color: var(--ink); overflow-x: clip; }
+
+body {
+  font-family: var(--font-mono);
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--ink); color: var(--ground); }
+
+/* I · II — the viewport is the format; one unit governs everything.
+   --col is registered as a length so it computes once on the section and inherits as pixels:
+   a nested container (tile, divider) reads the page column, not its own. */
+
+@property --col { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.page { container-type: inline-size; }
+
+.s, .bar {
+  --col: calc(100cqi / 14);
+
+  /* III — the scale is written in cap heights snapped to the half line.
+     Rethink's cap height is 0.70 em, so a cap of n lines is a body of n / 0.7 lines.
+     The cap sits on the line grid: every space measured at the ink stays a whole number of half lines. */
+  --size-text: 1rem;
+  --cap-statement: max(1.5rlh, round(nearest, calc(var(--col) * 0.47), 0.5rlh));
+  --cap-figure:    max(2.5rlh, round(nearest, calc(var(--col) * 0.94), 0.5rlh));
+  --size-statement: calc(var(--cap-statement) / 0.7);
+  --size-figure:    calc(var(--cap-figure) / 0.7);
+
+  /* Tracking: one value per step, for every letter of the line, Rig letters included.
+     Set where the Rig letters sit as letters of the word: tighter, Rethink's own letters start to touch.
+     Numerals are apart: tabular (0.56 em each), never Rig, they close tighter. */
+  --track-statement: 0;
+  --track-figure:    -0.01;
+  --track-voice:     -0.01;
+  --track-numerals:  -0.035;
+
+  /* Optical margin: capitals carry 0.047 em of sidebearing; display hangs it outside the column. */
+  --hang: -0.045em;
+
+  display: grid;
+  grid-template-columns: var(--col) repeat(12, minmax(0, 1fr)) var(--col);
+}
+
+.s {
+  --head: max(6rlh, round(up, calc(var(--col) * 2), 1rlh));
+  --tail: max(4rlh, round(up, var(--col), 1rlh));
+  align-content: start;
+  row-gap: var(--line);
+  padding-block: var(--head) var(--tail);
+  border-block-start: 1px solid currentColor;
+}
+
+.bar { padding-block: var(--line); line-height: 1rlh; }
+.bar > :nth-child(1) { grid-column: 2 / 5; font-weight: 700; }
+.bar > :nth-child(2) { grid-column: 6 / 9; }
+.bar > :nth-child(3) { grid-column: 9 / 12; }
+.bar > :nth-child(4) { grid-column: 12 / 14; text-align: end; }
+
+/* VI — small text is the structure */
+
+.meta { grid-column: 2 / 5; font-size: 1rem; line-height: 1rlh; }
+.meta b { font-weight: 700; }
+
+.text {
+  grid-column: 6 / 11;
+  font-size: 1rem;
+  line-height: 1rlh;
+  text-wrap: pretty;
+  max-inline-size: 62ch;
+}
+
+/* III — three sizes, far apart; spacing is measured at the ink */
+
+.statement, .voice, .figure {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-kerning: normal;
+  margin-inline-start: var(--hang);
+  text-box: trim-both cap alphabetic;
+}
+
+/* Statement: line pitch = cap + 1 line, so every baseline after the first lands on the grid. */
+.statement {
+  font-size: var(--size-statement);
+  line-height: calc(var(--cap-statement) + 1rlh);
+  --tr: var(--track-statement);
+  letter-spacing: calc(var(--tr) * 1em);
+  text-wrap: balance;
+}
+
+/* Voice: sized by its block and by the screen, never by the scale. Pitch = 1.2 cap. */
+.voice {
+  font-size: min(calc(var(--fit, 18) * 1cqi), calc(var(--screen, 64svh) / var(--lines, 1)));
+  line-height: 0.84;
+  --tr: var(--track-voice);
+  letter-spacing: calc(var(--tr) * 1em);
+}
+
+/* Figure: the voice at tile scale. One size for every tile, so cap heights align across the grid.
+   Rethink's numerals are tabular only (0.56 em each, no pnum): the tighter tracking closes them. */
+.figure {
+  font-size: var(--size-figure);
+  line-height: calc(var(--cap-figure) + 1rlh);
+  --tr: var(--track-figure);
+  letter-spacing: calc(var(--tr) * 1em);
+  white-space: nowrap;
+}
+
+/* A figure made only of numerals (48, 24, 0.7): tabular digits close tighter. */
+.figure--num { --tr: var(--track-numerals); }
+
+/* Strings that identify (hash, date, version in a table) are mono; quantities that count are display. */
+.voice--mono, .figure--mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  margin-inline-start: 0;
+}
+
+/* A unit or a prefix next to a figure: mono at text size, its cap top on the figure's cap top. */
+.unit {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--size-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 0;
+  vertical-align: calc(var(--cap-figure) - 1cap);
+  margin-inline: var(--half) 0;
+}
+
+.unit:first-child { margin-inline: 0 var(--half); }
+.figure:has(> .unit:first-child) { margin-inline-start: 0; }
+
+/* VII — punctuation is an event.
+   Rig's comma spans 0.352 em; scaled to 0.76 em it takes the height of Rethink's comma (0.268 em),
+   and its point lands on the size of Rethink's period. Approach matches Rethink's (0.02 em). */
+
+.rp {
+  --size: 0.76;
+  font-family: var(--font-rig);
+  font-weight: 700;
+  font-size: calc(var(--size) * 1em);
+  letter-spacing: 0;
+  position: relative;
+  /* Weight (2026-12-03, rig-weight-board B): a stroke of its own ink, 0.003 em of the line, brings the halftone
+     face closer to Rethink 800. Same value for every Rig sign, divided by the sign's own scale. */
+  -webkit-text-stroke: calc(0.003em / var(--size)) currentColor;
+}
+
+/* Period: same body as the comma; lifted so its extrusion, not its face, lands on Rethink's period. */
+.rp--dot { inset-block-start: -0.082em; }
+
+/* Question mark: a cap-height sign. Volume 0.747 em scaled to Rethink's ? (0.712 em), extrusion on the baseline. */
+.rp--q { --size: 0.95; inset-block-start: -0.085em; margin-inline-start: 0.02em; }
+
+/* The name's letters: o and w of the display set in Rig.
+   Rig has capitals only: a face on the baseline plus an extrusion below. The whole volume is scaled
+   into Rethink's lowercase, overshoot included, and lifted so the extrusion lands where Rethink's o lands.
+
+   Spacing: the Rig letter starts from the sidebearings of the Rethink letter it replaces (a round o has
+   less than a straight n, a diagonal w overhangs), plus a little on the right, where the extrusion fills
+   the white the Rethink shape would leave (--nbl, --nbr). The line's tracking then applies to it as to
+   every other letter. One tracking per step, for the whole word.
+   Same ink as the type. */
+
+.rg {
+  --nbl: 0.016;                    /* left: Rethink o */
+  --nbr: 0.022;                    /* right: the extrusion side, it fills the white a round leaves */
+  --size: 0.684;                   /* O: 0.760 em of volume → Rethink o, 0.520 em with overshoot */
+  --lift: 0.0915;
+  --lsb: 0.0075;                   /* Rig O sidebearings, already scaled */
+  --rsb: 0.006;
+  font-family: var(--font-rig);
+  font-weight: 700;
+  position: relative;
+  font-size: calc(var(--size) * 1em);
+  inset-block-start: calc(var(--lift) * -1em);
+  margin-inline-start: calc((var(--nbl) - var(--lsb)) / var(--size) * 1em);
+  margin-inline-end:   calc((var(--nbr) - var(--rsb)) / var(--size) * 1em);
+  /* Weight: the same stroke as the punctuation (0.003 em of the line). It grows every shape by 0.0015 em a side,
+     under half a pixel even at voice size: the sidebearings above are kept as measured. */
+  -webkit-text-stroke: calc(0.003em / var(--size)) currentColor;
+}
+
+.rg--w {
+  --nbl: 0;                        /* Rethink w overhangs (−0.015); the Rig W's outline reads lighter */
+  --nbr: 0.015;                    /* extrusion side */
+  --size: 0.673;                   /* W: 0.737 em → Rethink w, 0.496 em, no overshoot */
+  --lift: 0.098;
+  --lsb: -0.017;                   /* Rig W overhangs left */
+  --rsb: 0.0013;
+}
+
+/* In capitals the volume fits Rethink's cap height (0.70 em, 0.724 em with overshoot): o, w and g take Rig.
+   Capitals carry wider sidebearings (0.047 straight, 0.027 round). */
+.rg--cap       { --size: 0.953; --lift: 0.0966; --lsb: 0.0105; --rsb: 0.0086; --nbl: 0.027; --nbr: 0.035; }
+.rg--cap.rg--w { --size: 0.95;  --lift: 0.098;  --lsb: -0.024; --rsb: 0.002; --nbl: 0.005; --nbr: 0.02; }
+
+/* III · VII — display figures in Rig (2026-12-03, page-rhythm rule C). Rig digits are capitals: scaled into
+   Rethink's cap height with overshoot, extrusion on the baseline (as .rg--cap). Only at figure size: a quantity
+   that counts, in a tile. Dates, hashes and figures in text stay mono or Rethink. */
+
+.rnum {
+  --size: 0.953;
+  font-family: var(--font-rig);
+  font-weight: 700;
+  font-size: calc(var(--size) * 1em);
+  position: relative;
+  inset-block-start: -0.0966em;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: calc(0.003em / var(--size)) currentColor;
+}
+
+/* VII — quotation marks (2026-12-03, page-rhythm rule B): a borrowed voice set in display is framed in Rig.
+   The marks are larger than the question mark's setting and lifted a touch; the opening one hangs in the margin
+   so the words stay on the grid (never more than three quarters of a column on a narrow screen). */
+
+.rp--quote { --size: 1.25; inset-block-start: 0.06em; }
+
+/* Any other sign in display (= + × / & % @ # : ; ! …): the question mark's setting, a cap-height sign with its
+   extrusion on the baseline. An approximation until each sign is measured. */
+.rp--sign { --size: 0.95; inset-block-start: -0.085em; margin-inline: 0.02em; }
+.quote .rp--quote:first-child { margin-inline-start: max(-0.42em, calc(-0.75 * var(--col, 2rem))); }
+
+/* The name (2026-12-03): WOGO is set in Rig capitals in every text that is not mono — voice, statement, figure,
+   titles. In the mono (text, labels, meta, the bar) it stays mono, like every sign there. Fitted into the cap height of the line around it, extrusion on the baseline (as .rg--cap),
+   with the same stroke as every Rig sign. Write <span class="wogo">WOGO</span>; never letter by letter. */
+
+.wogo {
+  --size: 0.953;
+  font-family: var(--font-rig);
+  font-weight: 700;
+  font-size: calc(var(--size) * 1em);
+  position: relative;
+  inset-block-start: -0.0966em;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  -webkit-text-stroke: calc(0.003em / var(--size)) currentColor;
+}
+
+
+/* VIII — colour is a field: one ground, one ink */
+
+.field-blue   { background: var(--blue);   color: var(--ground); }
+.field-yellow { background: var(--yellow); color: var(--ink); }
+.field-ink    { background: var(--ink);    color: var(--ground); }
+
+.field-blue ::selection,
+.field-ink ::selection { background: var(--ground); color: var(--ink); }
+
+/* IX — hairlines, not boxes */
+
+.rule-list { display: grid; grid-template-columns: subgrid; }
+
+.rule-list > * {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  border-block-start: 1px solid currentColor;
+}
+
+.rule-list > :last-child { border-block-end: 1px solid currentColor; }
+
+/* X — one movement (2026-12-03): the passage between surfaces, not elements appearing. The old verb (the cut on
+   every statement and voice) is set aside; the passage lives with the surfaces, in each page. */
+
+/* Narrow screens: the twelve columns hold, the reading measure widens */
+
+@container (max-width: 760px) {
+  .meta, .text { grid-column: 2 / 14; }
+  .bar > :nth-child(2), .bar > :nth-child(3) { display: none; }
+  .bar > :nth-child(4) { grid-column: 9 / 14; }
+}
+
+/* I — Gerstner's grid (adopted 2026-12-02): 58 units between the margins, 2-unit gutter.
+   1 to 6 columns land on the same units: 58, 2 × 28, 3 × 18, 4 × 13, 5 × 10, 6 × 8.
+   The margin stays one measure column, so the type scale and spacing do not move.
+   Unit u starts on grid line u + 1. */
+
+.g58 { grid-template-columns: var(--col) repeat(58, minmax(0, 1fr)) var(--col); }
+
+/* The grid made visible: one hairline per unit, between the margins. */
+.g58 { position: relative; isolation: isolate; }
+.g58::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--col);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(to right, color-mix(in oklch, currentColor 30%, transparent) 0 1px, transparent 1px calc(100% / 58));
+  border-inline-end: 1px solid color-mix(in oklch, currentColor 30%, transparent);
+}
+:root:has(#show-grid:checked) .g58::after { opacity: 1; }

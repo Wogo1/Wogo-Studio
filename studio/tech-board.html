@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Tech surfaces</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* T1 — the grid is one line: the voice set in mono */
+
+    .oneline .voice { grid-column: 2 / 14; --fit: 17.4; margin-block-end: 0.22em; }
+    .oneline .text  { grid-column: 9 / 14; }
+
+    /* T2 — weight: a figure, one caption, a ledger */
+
+    .weight .meta  { grid-row: 1; }
+    .weight .voice { grid-column: 5 / 14; grid-row: 1; --fit: 22.2; white-space: nowrap; }
+
+    .ledger { grid-column: 5 / 14; margin-block-start: var(--pair); }
+    .ledger > * { padding-block: var(--half); line-height: 1rlh; }
+    .ledger .k { grid-column: 1 / 6; }
+    .ledger .v { grid-column: 6 / 10; text-align: end; font-variant-numeric: tabular-nums; }
+    .ledger .total { font-weight: 700; }
+
+    /* T3 — diff: what the constitution removed, what it wrote */
+
+    .diff .statement { grid-column: 2 / 7; grid-row: 1 / 3; align-self: start; }
+    .diff .meta { grid-row: 3; }
+
+    .listing {
+      grid-column: 8 / 14;
+      grid-row: 1 / 4;
+      list-style: none;
+      counter-reset: ln;
+    }
+
+    .listing li {
+      counter-increment: ln;
+      display: grid;
+      grid-template-columns: 3ch 2ch 1fr;
+      padding-block: var(--half);
+      border-block-start: 1px solid currentColor;
+      line-height: 1rlh;
+    }
+
+    .listing li:last-child { border-block-end: 1px solid currentColor; }
+    .listing li::before { content: counter(ln, decimal-leading-zero); }
+    .listing .op { font-weight: 700; }
+    .listing .del code { text-decoration: line-through; text-decoration-thickness: 1px; }
+    .listing .add code { font-weight: 700; }
+    .listing code { font: inherit; overflow-wrap: anywhere; }
+
+    /* T4 — the log: one commit runs off the edge */
+
+    .log .voice { grid-column: 2 / 14; --fit: 22.4; }
+    .log .text { grid-column: 9 / 14; margin-block-end: var(--pair); }
+
+    .log .rule-list { grid-column: 2 / 14; }
+    .log .rule-list > * { padding-block: var(--half); line-height: 1rlh; }
+    .log .h { grid-column: 1 / 2; }
+    .log .d { grid-column: 2 / 4; font-variant-numeric: tabular-nums; }
+    .log .m { grid-column: 4 / 13; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* T5 — process: the agents, counted */
+
+    .process .rule-list { grid-column: 2 / 14; }
+    .process .rule-list > * { padding-block: var(--pair); }
+    .process .n { grid-column: 1 / 2; }
+    .process .statement { grid-column: 2 / 7; }
+    .process .gist { grid-column: 8 / 13; line-height: 1rlh; }
+    .process q { quotes: "“" "”"; }
+
+    /* T6 — a session: the prompt, then what the agent actually did */
+
+    .session .meta { grid-row: 1; }
+    .session .prompt {
+      grid-column: 2 / 8;
+      grid-row: 2;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: calc(var(--col) * 0.5);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-box: trim-both cap alphabetic;
+    }
+    .session .prompt .rp { font-family: var(--font-rig); font-size: 1.25em; }
+    .session .rule-list { grid-column: 9 / 14; grid-row: 1 / 4; align-self: start; }
+    .session .rule-list > * { padding-block: var(--half); line-height: 1rlh; }
+    .session .tool { grid-column: 1 / 2; font-weight: 700; }
+    .session .arg { grid-column: 2 / 6; overflow-wrap: anywhere; }
+    .session .text { grid-column: 2 / 8; grid-row: 3; margin-block-start: var(--line); }
+
+    /* T7 — recruits: what works on the repo, by version */
+
+    .recruits .statement { grid-column: 2 / 7; grid-row: 1 / 3; }
+    .recruits .meta { grid-row: 3; align-self: end; }
+    .recruits .rule-list { grid-column: 8 / 14; grid-row: 1 / 4; }
+    .recruits .rule-list > * { padding-block: var(--half); line-height: 1rlh; }
+    .recruits .name { grid-column: 1 / 4; font-weight: 700; }
+    .recruits .kind { grid-column: 4 / 5; }
+    .recruits .ver  { grid-column: 5 / 7; text-align: end; font-variant-numeric: tabular-nums; }
+
+    /* T8 — the tree: a dense block against the void */
+
+    .tree .meta  { grid-row: 1; }
+    .tree .voice { grid-column: 5 / 9; grid-row: 1; --fit: 26; }
+    .tree .text  { grid-column: 10 / 14; grid-row: 1; align-self: end; }
+    .tree ul {
+      grid-column: 2 / 14;
+      margin-block-start: var(--block);
+      list-style: none;
+      columns: 3;
+      column-gap: var(--col);
+      line-height: 1rlh;
+      border-block-start: 1px solid currentColor;
+      padding-block-start: var(--line);
+    }
+
+    .foot { --head: var(--pair); --tail: var(--pair); }
+    .foot .meta:last-child { grid-column: 9 / 14; }
+
+    @container (max-width: 760px) {
+      .oneline .text { grid-column: 2 / 14; }
+      .weight .voice { grid-column: 2 / 14; grid-row: auto; --fit: 26; }
+      .weight .meta { grid-row: auto; }
+      .ledger { grid-column: 2 / 14; }
+      .ledger .k { grid-column: 1 / 9; }
+      .ledger .v { grid-column: 9 / 13; }
+      .diff .statement, .diff .meta, .listing { grid-column: 2 / 14; grid-row: auto; }
+      .diff .statement { font-size: calc(var(--col) * 1.3); }
+      .log .text { grid-column: 2 / 14; }
+      .log .d { display: none; }
+      .log .m { grid-column: 3 / 13; }
+      .process .statement { grid-column: 2 / 13; font-size: calc(var(--col) * 1.3); }
+      .process .gist { grid-column: 2 / 13; }
+      .session .prompt, .session .text, .session .rule-list,
+      .recruits .statement, .recruits .meta, .recruits .rule-list,
+      .tree .voice, .tree .text, .tree .meta { grid-column: 2 / 14; grid-row: auto; }
+      .session .prompt { font-size: calc(var(--col) * 1.1); }
+      .recruits .statement { font-size: calc(var(--col) * 1.3); }
+      .tree ul { columns: 1; }
+      .foot .meta:last-child { grid-column: 2 / 14; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>Tech surfaces — draft 0.1</span>
+    <span>Studio, internal</span>
+    <span>2026-11-17</span>
+  </header>
+
+  <section class="s oneline field-ink">
+    <p class="meta"><b>T1</b><br>The grid<br>is one line</p>
+    <p class="voice voice--mono">100cqi/14</p>
+    <p class="text">Twelve columns and two margins, divided from the width of the screen. Every margin, column and display size on these pages comes out of that one line. Nothing else is measured.</p>
+  </section>
+
+  <section class="s weight field-blue">
+    <p class="meta"><b>T2</b><br>Weight</p>
+    <p class="voice">48 KB<span class="rp">,</span></p>
+    <div class="ledger rule-list">
+      <div><span class="k">Rules board — HTML, CSS, inline logo, gzip</span><span class="v">12.5 KB</span></div>
+      <div><span class="k">Display face — Rethink Sans, woff2, Latin</span><span class="v">35.6 KB</span></div>
+      <div><span class="k">JavaScript</span><span class="v">0 KB</span></div>
+      <div><span class="k">Frameworks</span><span class="v">0</span></div>
+      <div><span class="k">Rig Solid, Adobe Fonts — third party, not counted</span><span class="v">?</span></div>
+      <div class="total"><span class="k">Total, measured 2026-11-17</span><span class="v">48.1 KB</span></div>
+    </div>
+  </section>
+
+  <section class="s diff">
+    <h2 class="statement">Five tokens out. Four rules in.</h2>
+    <p class="meta"><b>T3</b><br>Diff<br>brandbook v3 → constitution</p>
+    <ol class="listing">
+      <li class="del"><span class="op">−</span><code>--container: 1100px;</code></li>
+      <li class="del"><span class="op">−</span><code>--sidebar: 200px;</code></li>
+      <li class="del"><span class="op">−</span><code>--text-statement: clamp(32px, 5.2vw, 64px);</code></li>
+      <li class="del"><span class="op">−</span><code>--text-display: clamp(64px, 13vw, 176px);</code></li>
+      <li class="del"><span class="op">−</span><code>--space-lg: 40px;</code></li>
+      <li class="add"><span class="op">+</span><code>--col: calc(100cqi / 14);</code></li>
+      <li class="add"><span class="op">+</span><code>--line: 1rlh;</code></li>
+      <li class="add"><span class="op">+</span><code>font-size: calc(var(--fit) * 1cqi);</code></li>
+      <li class="add"><span class="op">+</span><code>text-box: trim-both cap alphabetic;</code></li>
+    </ol>
+  </section>
+
+  <section class="s log field-ink">
+    <p class="meta"><b>T4</b><br>The log<br>commits, in French</p>
+    <p class="voice voice--mono">1ad49d2</p>
+    <p class="text">The last commit, named by its hash. Seven characters are enough to find any version of this lab.</p>
+    <div class="rule-list">
+      <div><span class="h">1ad49d2</span><span class="d">2026-11-06</span><span class="m">v0.7 — brandbook v3 : palette noir/blanc + bleu, violet, jaune (vibration Albers/Moscoso)</span></div>
+      <div><span class="h">658e177</span><span class="d">2026-11-06</span><span class="m">v0.7 — brandbook v3 tranche 1 : couverture, typographie, gestes</span></div>
+      <div><span class="h">e429bcb</span><span class="d">2026-11-06</span><span class="m">v0.7 — typo à l'essai : Rethink Sans 800 auto-hébergée, type lab (4 rounds)</span></div>
+      <div><span class="h">6d96e45</span><span class="d">2026-11-06</span><span class="m">v0.6 — snapshot avant chantier : brandbook v2, docs studio, outillage agentique</span></div>
+      <div><span class="h">bf01ebd</span><span class="d">2026-03-17</span><span class="m">Menu Sidebar</span></div>
+      <div><span class="h">3045b5e</span><span class="d">2026-03-04</span><span class="m">0.5 Footer</span></div>
+    </div>
+  </section>
+
+  <section class="s process">
+    <p class="meta"><b>T5</b><br>Process<br>how these rules were made</p>
+    <div class="rule-list">
+      <div><span class="n">01</span><span class="statement">Prompt</span><span class="gist"><q>Not up to the level of a great graphic studio.</q> The owner, on brandbook v3.</span></div>
+      <div><span class="n">02</span><span class="statement">Research</span><span class="gist">2 agents in parallel. 111 tool calls, 195,810 tokens, 14 min for the longest.</span></div>
+      <div><span class="n">03</span><span class="statement">Rules</span><span class="gist">22 references kept. 12 rules drafted in studio/rules.md.</span></div>
+      <div><span class="n">04</span><span class="statement">Board</span><span class="gist">4 rounds of review: the comma, the scale, the spacing, the ink.</span></div>
+    </div>
+  </section>
+
+  <section class="s session field-blue">
+    <p class="meta"><b>T6</b><br>A session<br>prompt, then actions</p>
+    <p class="prompt">&gt; shall we pick the brand book back up<span class="rp">?</span></p>
+    <p class="text">The first message of this session, and the first four things the agent did with it. Reading before writing.</p>
+    <div class="rule-list">
+      <div><span class="tool">read</span><span class="arg">memory/wogo-session-state.md</span></div>
+      <div><span class="tool">git</span><span class="arg">log -3 --stat</span></div>
+      <div><span class="tool">grep</span><span class="arg">wogo-brandbook-v3.html — sections</span></div>
+      <div><span class="tool">reply</span><span class="arg">Motion first, then grid and components, then voice.</span></div>
+    </div>
+  </section>
+
+  <section class="s recruits">
+    <h2 class="statement">Six recruits. Three on duty.</h2>
+    <p class="meta"><b>T7</b><br>Recruits<br>studio/tooling.md</p>
+    <div class="rule-list">
+      <div><span class="name">impeccable</span><span class="kind">skill</span><span class="ver">4.8.0 · c3bb418</span></div>
+      <div><span class="name">emilkowal-animations</span><span class="kind">skill</span><span class="ver">cf93c57</span></div>
+      <div><span class="name">chrome-devtools</span><span class="kind">MCP</span><span class="ver">1.12.0</span></div>
+      <div><span class="name">front-end-dev</span><span class="kind">agent</span><span class="ver">to port</span></div>
+      <div><span class="name">copywriter</span><span class="kind">agent</span><span class="ver">to port</span></div>
+      <div><span class="name">digital-thinker</span><span class="kind">agent</span><span class="ver">to port</span></div>
+    </div>
+  </section>
+
+  <section class="s tree field-yellow">
+    <p class="meta"><b>T8</b><br>The tree</p>
+    <p class="voice">42</p>
+    <p class="text">Files in the repository, agent tooling aside. 120 more live in .claude/. 24 commits since 2026-02-17.</p>
+    <ul>
+        <li>.gitignore</li>
+        <li>.impeccable/config.json</li>
+        <li>.impeccable/critique/2026-11-06T12-13-02Z__wogo-brandbook-v2-html.md</li>
+        <li>.mcp.json</li>
+        <li>Assets/fonts/OFL-rethink-sans.txt</li>
+        <li>Assets/fonts/rethink-sans-latin-wght.woff2</li>
+        <li>Assets/logo-wogo-go.svg</li>
+        <li>Assets/logo-wogo-wo.svg</li>
+        <li>Assets/logo-wogo.svg</li>
+        <li>CLAUDE.md</li>
+        <li>CNAME</li>
+        <li>PRODUCT.md</li>
+        <li>README.md</li>
+        <li>css/style.css</li>
+        <li>index.html</li>
+        <li>lab.html</li>
+        <li>manifesto.html</li>
+        <li>notes.html</li>
+        <li>studio/agent-copywriter.md</li>
+        <li>studio/agent-digital-thinker.md</li>
+        <li>studio/agent-front-end-dev.md</li>
+        <li>studio/agents-roadmap.md</li>
+        <li>studio/colour-lab.html</li>
+        <li>studio/pillars.md</li>
+        <li>studio/references.md</li>
+        <li>studio/rules-board.html</li>
+        <li>studio/rules.md</li>
+        <li>studio/site-draft.html</li>
+        <li>studio/strategy.md</li>
+        <li>studio/surfaces.html</li>
+        <li>studio/system.css</li>
+        <li>studio/tech-board.html</li>
+        <li>studio/tooling.md</li>
+        <li>studio/type-specimen-r1.html</li>
+        <li>studio/type-specimen-r2.html</li>
+        <li>studio/type-specimen-r3.html</li>
+        <li>studio/type-specimen.html</li>
+        <li>studio/typography.md</li>
+        <li>wogo-brandbook-v1.html</li>
+        <li>wogo-brandbook-v2.html</li>
+        <li>wogo-brandbook-v3.html</li>
+        <li>wogo.md</li>
+    </ul>
+  </section>
+
+  <footer class="s foot">
+    <p class="meta">Draft 0.1</p>
+    <p class="meta">Every figure on this page is measured from the repository.</p>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Decisions, 2026-12-02</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    /* The three decisions of 2026-12-02 applied together, on Gerstner's 58 units:
+       IX square at the edge, round in the air; VIII colour follows the kind of thing; I the 58-unit grid. */
+
+    :root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
+
+    .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
+    
+    .meta { grid-column: 2 / 10; }
+    .cover .voice { grid-column: 2 / 60; --fit: 25; }
+    .cover .text { grid-column: 42 / 60; }
+    .wide-text { grid-column: 22 / 40; }
+    .objects .stack, .structure .table-tile { grid-column: 22 / 60; }
+    .t1 { grid-column: 2 / 12; }  .t2 { grid-column: 14 / 24; }  .t3 { grid-column: 26 / 36; }
+    .t4 { grid-column: 38 / 48; } .t5 { grid-column: 50 / 60; }
+    .cols-note { grid-column: 22 / 60; }
+
+    .meta b { font-weight: 700; }
+
+    .bar label { cursor: pointer; display: inline-flex; gap: var(--half); align-items: center; }
+    .bar input { accent-color: var(--ground); }
+
+    /* IX — surface: edge to edge, square */
+    .cover { border: 0; --head: max(4rlh, round(up, calc(var(--col) * 1.5), 1rlh)); row-gap: var(--pair); }
+
+    /* IX — objects: on the ground, round. VIII — one colour per object, fixed by territory, each once. */
+    .stack { display: grid; padding-block-start: var(--tab); }
+    .folder {
+      position: relative;
+      container-type: inline-size;
+      margin-block-start: calc(var(--tab) + var(--half));
+      min-block-size: 10rlh;
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding: var(--inset);
+      display: grid;
+      align-content: space-between;
+    }
+    .folder:first-child { margin-block-start: 0; }
+    .folder > * { text-box: trim-both cap alphabetic; }
+    .folder .tab {
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline-start: calc(var(--i) * 100cqi / 4);
+      inline-size: calc(100cqi / 4);
+      block-size: var(--tab);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--inset);
+      background: inherit;
+      border-radius: var(--radius) var(--radius) 0 0;
+      text-box: none;
+    }
+    .folder .figure { white-space: nowrap; }
+
+    .territories { row-gap: var(--line); }
+    .tile {
+      border-radius: var(--radius);
+      padding: var(--inset);
+      display: grid;
+      align-content: space-between;
+      row-gap: var(--pair);
+      min-block-size: 14rlh;
+    }
+    .tile > * { text-box: trim-both cap alphabetic; }
+    .tile .statement { margin-inline-start: 0; }
+
+    .k-interface { background: var(--blue);   color: var(--ground); }
+    .k-code      { background: var(--ink);    color: var(--ground); }
+    .k-story     { background: var(--yellow); color: var(--ink); }
+    .k-matter    { outline: 1px solid currentColor; outline-offset: -1px; }
+    .k-thought   { outline: 1px dashed currentColor; outline-offset: -1px; }
+    .k-thought.folder .tab, .k-matter.folder .tab { outline: inherit; }
+
+    /* IX — structure: rules, tables, labels; never round, never coloured */
+    .rule-list > div { display: grid; grid-template-columns: 2fr 1fr 4fr 3fr; align-items: center; padding-block: var(--half); border-block-end: 1px solid currentColor; }
+    .rule-list > div:first-child { border-block-start: 1px solid currentColor; }
+    .date { background: var(--ink); color: var(--ground); text-align: center; padding-block: var(--half); font-variant-numeric: tabular-nums; }
+    .date--open { background: none; color: var(--ink); outline: 1px dashed currentColor; outline-offset: -1px; }
+
+
+    /* IX revised — rounded everywhere. Full surfaces are sheets laid on each other: each one rises over the
+       last, its rounded top corners on the previous colour. As a sheet leaves, its content drifts down and
+       slows (parallax), so the next one seems to slide over it. CSS only, scroll-driven. */
+    html { background: var(--ink); }
+    .sheet {
+      border: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--ground);
+      color: var(--ink);
+      view-timeline-name: --sheet;
+    }
+    .sheet + .sheet { margin-block-start: calc(-1 * var(--radius)); }
+    .sheet.field-blue { background: var(--blue); color: var(--ground); }
+
+    @keyframes drift { to { translate: 0 40svh; opacity: 0.4; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet > * { animation: drift linear both; animation-timeline: --sheet; animation-range: exit 0% exit 100%; }
+    }
+
+    /* The table in a widget: an ink tile, its rules in ground. Rules stay straight inside. */
+    .table-tile { background: var(--ink); color: var(--ground); border-radius: var(--radius); padding: var(--inset); }
+    .table-tile > .label:first-child { text-box: trim-both cap alphabetic; margin-block-end: var(--line); }
+    .table-tile .date { background: var(--ground); color: var(--ink); }
+    .table-tile .date--open { background: none; color: var(--ground); }
+
+    @container (max-width: 760px) {
+      .meta, .cover .text, .wide-text, .objects .stack, .structure .table-tile, .cols-note,
+      .t1, .t2, .t3, .t4, .t5 { grid-column: 2 / 60; }
+      .tile { min-block-size: 8rlh; }
+      .folder .tab { inline-size: calc(100cqi / 2); inset-inline-start: calc(min(var(--i), 1) * 100cqi / 2); }
+      .folder .figure { font-size: min(var(--size-figure), 17cqi); }
+      .rule-list > div { grid-template-columns: 1fr 2fr 2fr; }
+      .rule-list .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>Decisions — 2026-12-02, draft 0.2</span>
+    <span><label><input type="checkbox" id="show-grid"> Show the 58 units</label></span>
+    <span>v0.8, open</span>
+  </header>
+
+  <section class="s g58 sheet cover field-blue">
+    <p class="meta"><b>IX</b><br>Surface<br>a sheet:<br>the next one<br>slides over it</p>
+    <h1 class="voice">Rules<br>first<span class="rp">,</span></h1>
+    <p class="text">Pages come after. One coloured surface per screen, at most (VIII).</p>
+  </section>
+
+  <section class="s g58 sheet objects">
+    <p class="meta"><b>IX</b><br>Objects<br>on the ground:<br>round</p>
+    <div class="stack">
+      <article class="folder k-interface" style="--i: 0">
+        <p class="tab label"><span>Interface</span><span>01</span></p>
+        <p class="label">Design, type, layout</p>
+        <p class="figure">Interface</p>
+      </article>
+      <article class="folder k-story" style="--i: 2">
+        <p class="tab label"><span>Story</span><span>03</span></p>
+        <p class="label">Notes, manifesto</p>
+        <p class="figure">St<span class="rg">o</span>ry</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="s g58 sheet territories">
+    <p class="meta"><b>VIII</b><br>Colour<br>by territory,<br>each once</p>
+    <p class="cols-note text">Five territories, five columns: the division twelve could not make. Gerstner gives 5 × 10 units, with the 2-unit gutter as the ground between the objects.</p>
+    <div class="tile k-interface t1"><p class="label">Interface</p><p class="statement">01</p></div>
+    <div class="tile k-code t2"><p class="label">Code</p><p class="statement">02</p></div>
+    <div class="tile k-story t3"><p class="label">Story</p><p class="statement">03</p></div>
+    <div class="tile k-matter t4"><p class="label">Matter</p><p class="statement">04</p></div>
+    <div class="tile k-thought t5"><p class="label">Thought — the thread</p><p class="statement">05</p></div>
+  </section>
+
+  <section class="s g58 sheet structure">
+    <p class="meta"><b>IX</b><br>Structure<br>in a widget;<br>its rules<br>stay straight</p>
+    <div class="table-tile">
+      <p class="label">Versions — the route so far</p>
+      <div class="rule-list label">
+      <div><span>v0.6</span><span class="arrow">&gt;</span><span>Sidebar</span><span class="date">2026-03-17</span></div>
+      <div><span>v0.7</span><span class="arrow">&gt;</span><span>Brand book v3</span><span class="date">2026-11-06</span></div>
+      <div><span>v0.8</span><span class="arrow">&gt;</span><span>Rules first</span><span class="date date--open">Open</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

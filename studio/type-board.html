@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Type scale</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <style>
+    .statement, .voice, .figure { animation: none !important; }
+
+    .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Guides drawn on a trimmed line: top = cap, bottom = baseline, x-height in between. */
+    .guides {
+      background:
+        linear-gradient(currentColor 0 0) 0 0 / 100% 1px no-repeat,
+        linear-gradient(currentColor 0 0) 0 calc(100% - 0.496em) / 100% 1px no-repeat,
+        linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat;
+      background-origin: border-box;
+      background-clip: border-box;
+    }
+    .guides-wrap { opacity: 1; }
+    .guides-wrap .guides { background-size: 100% 1px; }
+
+    .lined { position: relative; isolation: isolate; }
+    .lined::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: repeating-linear-gradient(to bottom, transparent 0 calc(0.5rlh - 1px), color-mix(in oklch, currentColor 18%, transparent) calc(0.5rlh - 1px) 0.5rlh);
+      background-position: 0 var(--head);
+    }
+
+    .row-scale { grid-column: 2 / 14; display: grid; grid-template-columns: subgrid; align-items: end; border-block-start: 1px solid currentColor; padding-block: var(--pair) var(--line); }
+    .scale { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+    .row-scale .label { grid-column: 1 / 4; align-self: start; }
+    .row-scale .label + * { grid-column: 4 / 13; }
+    .row-scale .readout { grid-column: 4 / 13; margin-block-start: var(--line); white-space: pre; font-size: var(--size-text); line-height: 1rlh; }
+
+    .pair { grid-column: 2 / 14; display: grid; grid-template-columns: subgrid; row-gap: var(--line); border-block-start: 1px solid currentColor; padding-block: var(--pair); }
+    .pair > .label { grid-column: 1 / 4; }
+    .pair > .a { grid-column: 4 / 8; padding-inline-end: var(--col); }
+    .pair > .b { grid-column: 8 / 12; padding-inline-end: var(--col); }
+    .pair .cap { margin-block-end: var(--line); }
+
+    .old .statement { letter-spacing: -0.0em; line-height: 1.02; margin-inline-start: 0; }
+    .old .figure    { letter-spacing: -0.02em; margin-inline-start: 0; }
+    .old .voice     { letter-spacing: -0.02em; margin-inline-start: 0; }
+
+    .rg-old {
+      font-family: var(--font-rig);
+      font-weight: 700;
+      font-size: 0.653em;
+      position: relative;
+      inset-block-start: -0.109em;
+      margin-inline: 0.03em;
+      letter-spacing: 0;
+    }
+    .rp-old { font-family: var(--font-rig); font-weight: 700; font-size: 0.62em; margin-inline-start: 0.04em; letter-spacing: 0; }
+
+    .hang-demo { border-inline-start: 1px solid currentColor; }
+
+    .tile-demo {
+      background: var(--ink);
+      color: var(--ground);
+      border-radius: 1rlh;
+      padding: 1rlh;
+      display: grid;
+      row-gap: var(--line);
+    }
+    .tile-demo > * { text-box: trim-both cap alphabetic; }
+    .tile-demo .figure { margin-block-end: round(up, 0.22em, 0.5rlh); }
+    .field-blue.tile-demo { background: var(--blue); }
+    .field-yellow.tile-demo { background: var(--yellow); color: var(--ink); }
+
+    .fig-row { grid-column: 2 / 14; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--half); }
+    .fig-row > :nth-child(1) { grid-column: span 3; }
+    .fig-row > :nth-child(2) { grid-column: span 3; }
+    .fig-row > :nth-child(3) { grid-column: span 6; }
+
+    .gaps { grid-column: 2 / 14; display: grid; grid-template-columns: 2fr 10fr; row-gap: var(--block); align-items: last baseline; }
+    .gaps .voice { --fit: 8; white-space: nowrap; }
+    .gaps .figure { font-size: calc(var(--size-figure) * 0.62); }
+    .gaps [style*="--o-l"] .rg { --nbl: var(--o-l); --nbr: var(--o-r); }
+    .gaps [style*="--o-l"] .rg--w { --nbl: var(--w-l); --nbr: var(--w-r); }
+    .gaps .voice { --tr: -0.01; }
+    .voice-test { grid-column: 4 / 14; --fit: 17; --lines: 1; white-space: nowrap; }
+
+    @container (max-width: 760px) {
+      .row-scale .label, .row-scale .label + *, .row-scale .readout,
+      .pair > .label, .pair > .a, .pair > .b { grid-column: 1 / -1; }
+      .fig-row > * { grid-column: span 12 !important; }
+      .gaps { grid-column: 2 / 14; display: grid; grid-template-columns: 2fr 10fr; row-gap: var(--block); align-items: last baseline; }
+    .gaps .voice { --fit: 8; white-space: nowrap; }
+    .gaps .figure { font-size: calc(var(--size-figure) * 0.62); }
+    .gaps [style*="--o-l"] .rg { --nbl: var(--o-l); --nbr: var(--o-r); }
+    .gaps [style*="--o-l"] .rg--w { --nbl: var(--w-l); --nbr: var(--w-r); }
+    .gaps .voice { --tr: -0.01; }
+    .voice-test { grid-column: 2 / 14; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+
+  <header class="bar field-ink">
+    <span>WOGO</span>
+    <span>Type scale — draft 0.1</span>
+    <span>Studio, internal</span>
+    <span>2026-11-30</span>
+  </header>
+
+  <!-- 1 · The scale on the line -->
+  <section class="s lined">
+    <p class="meta"><b>1</b><br>The scale<br>cap heights on the half line</p>
+    <p class="text">Every display size is written as a cap height in whole half lines, then divided by Rethink's 0.70. The cap lands on the grid, so every space measured at the ink stays a whole number of half lines. The voice alone escapes: its block sizes it.</p>
+
+    <div class="row-scale">
+      <p class="label">Text<br>mono 15 / 24</p>
+      <p class="text" style="grid-column: 4 / 9">Read, not looked at. The base of the rhythm: one line is 24 pixels, every vertical space is counted in it.</p>
+    </div>
+    <div class="row-scale">
+      <p class="label">Statement<br>cap = col × 0.47</p>
+      <p class="statement guides" data-read>Rules before pages</p>
+      <p class="readout" data-out></p>
+    </div>
+    <div class="row-scale">
+      <p class="label">Figure<br>cap = col × 0.94</p>
+      <p class="figure figure--num guides" data-read>48<span class="unit">KB</span></p>
+      <p class="readout" data-out></p>
+    </div>
+    <div class="row-scale">
+      <p class="label">Voice<br>sized by its block</p>
+      <p class="voice guides" style="--fit: 15.5; white-space: nowrap" data-read>Interface</p>
+      <p class="readout" data-out></p>
+    </div>
+  </section>
+
+  <!-- 2 · Tracking and leading -->
+  <section class="s">
+    <p class="meta"><b>2</b><br>Tracking<br>tightens as the body grows</p>
+    <p class="text">Rethink 800 is spaced for reading sizes. Before: one value everywhere (−0.02 em). After: 0 for the statement, −0.01 em for figure and voice — the spacing where the Rig letters sit as letters, see 4b — and −0.035 em for numerals alone. Plus a hang of −0.045 em so the stem, not the sidebearing, sits on the column.</p>
+
+    <div class="pair">
+      <p class="label">Statement</p>
+      <div class="a old"><p class="label cap">Before</p><p class="statement hang-demo">Five dividers, one stack.</p></div>
+      <div class="b"><p class="label cap">After</p><p class="statement hang-demo">Five dividers, one stack.</p></div>
+    </div>
+    <div class="pair">
+      <p class="label">Voice</p>
+      <div class="a old" style="container-type: inline-size"><p class="label cap">Before</p><p class="voice hang-demo" style="--fit: 26; white-space: nowrap">Matter</p></div>
+      <div class="b" style="container-type: inline-size"><p class="label cap">After</p><p class="voice hang-demo" style="--fit: 26; white-space: nowrap">Matter</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · Figures -->
+  <section class="s">
+    <p class="meta"><b>3</b><br>Figures<br>count in display,<br>identify in mono</p>
+    <p class="text">Rethink's numerals are tabular only: every digit is 0.56 em wide, there is no proportional set to switch to. The figure tracking closes them. A unit or a prefix is never set in display: mono, text size, its cap top on the figure's cap top. A string that identifies — hash, date, version in a table — stays mono.</p>
+
+    <div class="pair">
+      <p class="label">Tabular</p>
+      <div class="a old"><p class="label cap">Before, −0.02 em</p><p class="figure">2024</p></div>
+      <div class="b"><p class="label cap">After, −0.035 em</p><p class="figure figure--num">2024</p></div>
+    </div>
+
+    <div class="fig-row">
+      <div class="tile-demo">
+        <p class="label">Weight</p>
+        <p class="figure figure--num">48<span class="unit">KB</span></p>
+        <p>A unit after the figure.</p>
+      </div>
+      <div class="tile-demo field-yellow">
+        <p class="label">Now</p>
+        <p class="figure figure--num"><span class="unit">v</span>0.7<span class="rp">,</span></p>
+        <p>A prefix before, the event after.</p>
+      </div>
+      <div class="tile-demo field-blue">
+        <p class="label">Hash</p>
+        <p class="figure figure--mono">1ad49d2</p>
+        <p>Identifies: mono.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Rig letters -->
+  <section class="s">
+    <p class="meta"><b>4</b><br>The name's letters<br>measured on both faces</p>
+    <p class="text">Before: one setting for every letter, the volume fitted to the bare x-height, 0.03 em of margin, no tracking. After: O and W are calibrated apart. The O takes Rethink's overshoot (0.520 em) and approaches as Rethink's o does; the W overhangs to the left as Rethink's w does. Both follow the tracking of their line. Guides: cap, x-height, baseline.</p>
+
+    <div class="pair">
+      <p class="label">Lowercase</p>
+      <div class="a old" style="container-type: inline-size"><p class="label cap">Before</p><p class="voice guides" style="--fit: 22; white-space: nowrap">sh<span class="rg-old">o</span><span class="rg-old">w</span>s</p></div>
+      <div class="b" style="container-type: inline-size"><p class="label cap">After</p><p class="voice guides" style="--fit: 22; white-space: nowrap">sh<span class="rg">o</span><span class="rg rg--w">w</span>s</p></div>
+    </div>
+    <div class="pair">
+      <p class="label">Inside a word</p>
+      <div class="a old" style="container-type: inline-size"><p class="label cap">Before</p><p class="voice guides" style="--fit: 22; white-space: nowrap">M<span class="rg-old">o</span>nday</p></div>
+      <div class="b" style="container-type: inline-size"><p class="label cap">After</p><p class="voice guides" style="--fit: 22; white-space: nowrap">M<span class="rg">o</span>nday</p></div>
+    </div>
+    <div class="pair">
+      <p class="label">Capitals</p>
+      <div class="a old" style="container-type: inline-size"><p class="label cap">Before</p><p class="voice guides" style="--fit: 22; white-space: nowrap"><span class="rg-old" style="font-size:.921em">W</span><span class="rg-old" style="font-size:.921em">O</span><span class="rg-old" style="font-size:.921em">G</span><span class="rg-old" style="font-size:.921em">O</span></p></div>
+      <div class="b" style="container-type: inline-size"><p class="label cap">After</p><p class="voice guides" style="--fit: 22; white-space: nowrap"><span class="rg rg--cap rg--w">W</span><span class="rg rg--cap">O</span><span class="rg rg--cap">G</span><span class="rg rg--cap">O</span></p></div>
+    </div>
+  </section>
+
+  <!-- 4b · One tracking for the whole word -->
+  <section class="s">
+    <p class="meta"><b>4b</b><br>One tracking<br>for the whole word</p>
+    <p class="text">The Rig letter takes the sidebearings of an average Rethink letter, so the tracking of the line applies to it as to the others. Nothing opens around it alone: the whole word finds a spacing where the Rig letters sit as letters. At −0.01 em, the Rig letters' own sidebearings are then set four ways. Kept: C.</p>
+    <div class="gaps">
+      <p class="label">A — sidebearings of an average letter</p>
+      <p class="voice" style="--o-l:0.03;--o-r:0.03;--w-l:0.03;--w-r:0.03">sh<span class="rg">o</span><span class="rg rg--w">w</span>s C<span class="rg">o</span>de M<span class="rg">o</span>nday</p>
+      <p class="label">B — sidebearings of the Rethink letter</p>
+      <p class="voice" style="--o-l:0.016;--o-r:0.016;--w-l:-0.015;--w-r:-0.015">sh<span class="rg">o</span><span class="rg rg--w">w</span>s C<span class="rg">o</span>de M<span class="rg">o</span>nday</p>
+      <p class="label">C — B plus the extrusion side (kept)</p>
+      <p class="voice" style="">sh<span class="rg">o</span><span class="rg rg--w">w</span>s C<span class="rg">o</span>de M<span class="rg">o</span>nday</p>
+      <p class="label">D — C, a notch looser</p>
+      <p class="voice" style="--o-l:0.02;--o-r:0.028;--w-l:0.008;--w-r:0.024">sh<span class="rg">o</span><span class="rg rg--w">w</span>s C<span class="rg">o</span>de M<span class="rg">o</span>nday</p>
+    </div>
+  </section>
+
+  <!-- 5 · Rig punctuation -->
+  <section class="s">
+    <p class="meta"><b>5</b><br>Punctuation<br>the event, at the size<br>of Rethink's own</p>
+    <p class="text">Before: 0.62 em for every sign, smaller than the comma it replaces. After: each sign is calibrated on the Rethink sign it replaces. Comma and period at 0.76 em, the period lifted so its extrusion lands on the baseline; the question mark is a cap-height sign, at 0.95 em.</p>
+    <div class="pair">
+      <p class="label">Comma, period</p>
+      <div class="a old"><p class="label cap">Before</p><p class="figure guides">0.7<span class="rp-old">,</span></p></div>
+      <div class="b"><p class="label cap">After</p><p class="figure guides">0.7<span class="rp">,</span></p></div>
+    </div>
+    <div class="pair">
+      <p class="label">Reference</p>
+      <div class="a"><p class="label cap">Rethink</p><p class="figure guides">0.7,</p></div>
+      <div class="b"><p class="label cap">Period</p><p class="figure guides">0.6<span class="rp rp--dot">.</span></p></div>
+    </div>
+    <div class="pair">
+      <p class="label">Question</p>
+      <div class="a"><p class="label cap">Rethink</p><p class="figure guides">Grid?</p></div>
+      <div class="b"><p class="label cap">Rig</p><p class="figure guides">Grid<span class="rp rp--q">?</span></p></div>
+    </div>
+  </section>
+
+</main>
+<script>
+  // Board only: prints the live computed sizes next to each step.
+  document.fonts.ready.then(() => {
+    for (const el of document.querySelectorAll('[data-read]')) {
+      const out = el.parentElement.querySelector('[data-out]');
+      const cs = getComputedStyle(el);
+      const fs = parseFloat(cs.fontSize);
+      out.textContent = `body ${fs.toFixed(1)}px   cap ${(fs * 0.7).toFixed(1)}px = ${(fs * 0.7 / 24).toFixed(2)} lines   tracking ${cs.letterSpacing}   ratio to text ${(fs / 15).toFixed(1)}×`;
+    }
+  });
+</script>
+</body>
+</html>

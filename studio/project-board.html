@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planche — une page projet, quatre variantes — WOGO</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+  .variant { display: none; }
+  :root:has(#v-5:checked) #v5, :root:has(#v-1:checked) #v1, :root:has(#v-2:checked) #v2, :root:has(#v-3:checked) #v3, :root:has(#v-4:checked) #v4 { display: block; }
+  .switcher { position: fixed; z-index: 20; inset-block-end: var(--line); inset-inline: 0; display: flex; justify-content: center; pointer-events: none; }
+  .switcher .segments { pointer-events: auto; background: var(--ink); color: var(--ground); --on: var(--ink); box-shadow: 0 0 0 0.25rlh var(--ink); --n: 5; }
+  .vnote { display: none; }
+  :root:has(#v-5:checked) .vnote-5, :root:has(#v-1:checked) .vnote-1, :root:has(#v-2:checked) .vnote-2, :root:has(#v-3:checked) .vnote-3, :root:has(#v-4:checked) .vnote-4 { display: block; }
+
+  /* Emplacements : une photo à prendre, dessinée en hachures, jamais une image de banque. */
+  .ph { inline-size: 100%; block-size: 100%; display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--size-text); letter-spacing: 0.06em;
+        background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in oklch, currentColor 10%, transparent) 14px 15px), var(--ph-bg); color: var(--ph-fg); }
+  .ph-a { --ph-bg: oklch(0.86 0.02 75); --ph-fg: var(--ink); }
+  .ph-b { --ph-bg: oklch(0.55 0.03 70); --ph-fg: var(--ground); }
+  .ph-c { --ph-bg: oklch(0.32 0.02 60); --ph-fg: var(--ground); }
+  .ph span { translate: 0 -4rlh; }
+
+  /* La photo pleine page : elle se fixe puis recule (X). */
+  .shot { position: sticky; inset-block-start: 0; block-size: 100svh; margin: 0; transform-origin: 50% 0; }
+  .shot > img, .shot > .ph { grid-area: 1 / 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot { animation: recede linear both; animation-timeline: var(--tl); animation-range: entry 0% entry 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shot { position: relative; } }
+
+  /* Légende recentrée : plus de texte étalé d'un bord à l'autre. */
+  .cap-center { grid-area: 1 / 1; z-index: 1; align-self: end; justify-self: center; padding-block-end: calc(var(--block) + var(--radius)); }
+  .encart { font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; background: var(--ground); color: var(--ink);
+            border-radius: calc(var(--radius) / 2); padding: var(--half) var(--line) var(--line); inline-size: min(36ch, 100%); display: grid; gap: var(--half); text-align: start; }
+  .encart p { margin: 0; }
+  .encart-head { display: flex; justify-content: space-between; gap: var(--line); text-transform: uppercase; letter-spacing: 0.06em;
+                 padding-block-end: var(--half); border-block-end: 1px dashed currentColor; }
+  .encart-meta { opacity: 0.65; }
+
+  /* 2 — la scène : photo fixe, encarts qui passent. */
+  .stage { position: relative; }
+  .stage + *, * + .stage { margin-block-start: calc(-1 * var(--radius)); }
+  .stage-cards > :nth-child(2) { grid-row: 2; }
+  .stage-img { position: sticky; inset-block-start: 0; block-size: 100svh; border-radius: var(--radius) var(--radius) 0 0; }
+  .stage-img > * { grid-area: 1 / 1; }
+  .stage-cards { position: relative; background: none; margin-block-start: -100svh; padding-block: 70svh 50svh; row-gap: 80svh; align-items: start; }
+
+  /* 3 — la graine. */
+  .rounded-foot { border-radius: var(--radius) var(--radius) calc(var(--radius) * 3) calc(var(--radius) * 3); }
+  .seed { grid-area: 1 / 1; z-index: 1; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center;
+          padding: var(--pair) var(--line) calc(var(--pair) + var(--radius)); font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; color: var(--ground); }
+  .seed p { margin: 0; max-inline-size: 36ch; }
+  .seed-sign { align-self: center; font-family: var(--font-rig); font-size: 6rem; line-height: 0; -webkit-text-stroke: 0.003em currentColor; translate: 0 0.2em; }
+  .shot:has(img) .seed { color: var(--ink); }
+
+  /* 4 — réduit. */
+  .reduced { aspect-ratio: 3 / 2; }
+  .reduced > * { grid-area: 1 / 1; }
+  .reduced-side { align-self: end; }
+  .reduced-side .encart { outline: 1px solid currentColor; outline-offset: -1px; }
+  .op-ink .reduced-side .encart { background: var(--ink); color: var(--ground); }
+
+
+  /* 5 — simple : carré dans le projet, parallaxe standard. */
+  #v5 { --project: var(--yellow); --project-ink: var(--ink); }
+  #v5 .square, #v5 .flat-shot { border-radius: 0; }
+  #v5 .in-colour { background: var(--project); color: var(--project-ink); }
+  #v5 .in-colour .spec li { border-color: currentColor; }
+  #v5 .s.ev { animation: none; }
+  .flat-shot { position: sticky; inset-block-start: 0; block-size: 100svh; margin: 0; }
+  .flat-shot > img, .flat-shot > .ph { grid-area: 1 / 1; }
+  .flat-shot + *, #v5 .square + * { margin-block-start: 0; }
+  .flat-cap { grid-area: 1 / 1; z-index: 1; align-self: end; justify-self: center; margin-block-end: calc(var(--block) + var(--line));
+              font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; background: var(--ground); color: var(--ink);
+              padding: calc(var(--half) / 2) var(--half); max-inline-size: calc(100% - 2 * var(--line)); text-align: center; }
+  .flat-cap span:first-child { opacity: 0.6; }
+  @media (prefers-reduced-motion: reduce) { .flat-shot { position: relative; } }
+  @media (max-width: 760px) { .switcher .segments label { padding-inline: 0.25rlh; letter-spacing: 0; } }
+  @container (max-width: 760px) {
+    .stage-cards { row-gap: 60svh; }
+    .switcher .segments label { padding-inline: var(--half); }
+  }
+</style>
+</head>
+<body>
+<div class="page"><main style="timeline-scope: --p1, --p2, --p3, --p4, --p5, --p6, --p7, --p8, --p9, --p10;">
+
+  <section class="s g58 op" style="padding-block-start: var(--pair);">
+    <p class="label c1-1">Planche — 2026-12-06 — généré par studio/tools/project_board.py</p>
+    <div class="head label c1-1"><h1>Une page projet, quatre variantes</h1><span>Sélecteur en bas de l'écran</span></div>
+    <p class="lede c3-1">Un intercalaire par projet : c'est l'entrée, dans le lab. Une fois dans le projet, plus de chemises : des photos pleine page qui se fixent et reculent, des encarts réduits. Quatre photos maximum ; seule la 01 existe, les autres sont des emplacements.</p>
+    <p class="lede c3-2-3 vnote vnote-5"><b>5 — Simple.</b> Dans le projet, tout est carré : photos pleine page empilées sans recul, une ligne mono centrée sur un bandeau ; entre deux photos, le texte est posé sur la couleur du projet.</p><p class="lede c3-2-3 vnote vnote-1"><b>1 — Plein cadre.</b> Chaque photo prend l'écran et recule sous la suivante ; la légende tient dans un encart centré en bas.</p><p class="lede c3-2-3 vnote vnote-2"><b>2 — Photo fixe.</b> La photo reste en place ; des encarts réduits défilent par-dessus, à gauche, à droite, au centre.</p><p class="lede c3-2-3 vnote vnote-3"><b>3 — Graine.</b> D'après la référence « From a seed » : une ligne centrée en haut, une en bas, un signe au milieu, pied arrondi.</p><p class="lede c3-2-3 vnote vnote-4"><b>4 — Plein / réduit.</b> Une photo pleine page, puis une photo réduite à côté de son encart, en alternance.</p>
+    <div class="dividers c1-1">
+      <article class="divider v-yellow" style="--i: 0">
+        <p class="tab label"><span>Matter</span><span>02</span></p>
+        <p class="meta-row label"><span>Project — the entry, as in the lab</span><span>Workshop</span></p>
+        <h2 class="voice">The bench<span class="rp">,</span></h2>
+        <p class="note">A workbench drawn in 3D before it was built.</p>
+        <p class="go"><a class="slide label" href="#v1"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Open the project</span></a></p>
+      </article>
+    </div>
+  </section>
+
+  <div class="variant" id="v5">
+    <section class="s g58 ev e-yellow square" style="padding-block-start: 0;">
+      <p class="label c1-1" style="padding-block-start: var(--line)">Matter — project 02 — workshop</p>
+      <h2 class="sg" style="--foot: 0.16em; --fit: 19; --fit-sm: 18">The bench<span class="rp">,</span></h2>
+    </section>
+    <figure class="flat-shot photo">
+      <img src="../Assets/lab/bench/workbench-model.webp" alt="3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres.">
+      <figcaption class="flat-cap"><span>[01/04]</span> <span>Model</span> <span>— Drawn in 3D before the first cut.</span></figcaption>
+    </figure><section class="s g58 op square in-colour">
+      <div class="head label c1-1"><h3>The idea</h3><span>Before the saw</span></div>
+      <p class="lede c3-1">A workbench drawn in 3D before it was built: a perforated top, open shelves sized for two tool cases, castors to move it around the workshop.</p>
+      <ul class="spec c3-2-3">
+        <li><span>Footprint</span><span class="msg">1600 × 800 mm</span></li>
+        <li><span>Carcass</span><span class="msg">600 mm, on a 116 mm base</span></li>
+        <li><span>Top frame</span><span class="msg">190 mm deep, open on the sides</span></li>
+        <li><span>Bays</span><span class="msg">425, 425, 210 and 429 mm</span></li>
+      </ul>
+    </section>
+    <figure class="flat-shot photo">
+      <div class="ph ph-a" role="img" aria-label="Placeholder: Cut list"><span>PHOTO 02 — CUT LIST — TO SHOOT</span></div>
+      <figcaption class="flat-cap"><span>[02/04]</span> <span>Cut list</span> <span>— Every part, before the saw.</span></figcaption>
+    </figure>
+    <figure class="flat-shot photo">
+      <div class="ph ph-b" role="img" aria-label="Placeholder: Build"><span>PHOTO 03 — BUILD — TO SHOOT</span></div>
+      <figcaption class="flat-cap"><span>[03/04]</span> <span>Build</span> <span>— The carcass, square and glued.</span></figcaption>
+    </figure><section class="s g58 op square in-colour">
+      <p class="lede c3-1">Placeholder text: what the build taught, in three or four lines. One idea, first person.</p>
+    </section>
+    <figure class="flat-shot photo">
+      <div class="ph ph-c" role="img" aria-label="Placeholder: In use"><span>PHOTO 04 — IN USE — TO SHOOT</span></div>
+      <figcaption class="flat-cap"><span>[04/04]</span> <span>In use</span> <span>— The bench in the workshop.</span></figcaption>
+    </figure><section class="s g58 op op-ink square"><p class="label c1-1">End of the project — next: the homelab rack</p></section>
+  </div>
+  <div class="variant" id="v1">
+    <section class="s g58 ev e-yellow" style="padding-block-start: 0;">
+      <p class="label c1-1" style="padding-block-start: var(--line)">Matter — project 02 — workshop</p>
+      <h2 class="sg" style="--foot: 0.16em; --fit: 19; --fit-sm: 18">The bench<span class="rp">,</span></h2>
+    </section>
+    <figure class="shot photo " style="--tl: --p1">
+      <img src="../Assets/lab/bench/workbench-model.webp" alt="3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres.">
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[01/04]</span><span>Model</span><span aria-hidden="true">↘</span></p><p>Drawn in 3D before the first cut.</p><p class="encart-meta">SketchUp — 1600 × 800 mm</p></div></figcaption>
+    </figure><section style="view-timeline-name: --p1;" class="s g58 op">
+      <div class="head label c1-1"><h3>The idea</h3><span>Before the saw</span></div>
+      <p class="lede c3-1">A workbench drawn in 3D before it was built: a perforated top, open shelves sized for two tool cases, castors to move it around the workshop.</p>
+      <ul class="spec c3-2-3">
+        <li><span>Footprint</span><span class="msg">1600 × 800 mm</span></li>
+        <li><span>Carcass</span><span class="msg">600 mm, on a 116 mm base</span></li>
+        <li><span>Top frame</span><span class="msg">190 mm deep, open on the sides</span></li>
+        <li><span>Bays</span><span class="msg">425, 425, 210 and 429 mm</span></li>
+      </ul>
+    </section>
+    <figure class="shot photo " style="--tl: --p2">
+      <div class="ph ph-a" role="img" aria-label="Placeholder: Cut list"><span>PHOTO 02 — CUT LIST — TO SHOOT</span></div>
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[02/04]</span><span>Cut list</span><span aria-hidden="true">↘</span></p><p>Every part, before the saw.</p><p class="encart-meta">Photo to shoot — the sheet, the parts</p></div></figcaption>
+    </figure>
+    <figure class="shot photo " style="view-timeline-name: --p2; --tl: --p3">
+      <div class="ph ph-b" role="img" aria-label="Placeholder: Build"><span>PHOTO 03 — BUILD — TO SHOOT</span></div>
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[03/04]</span><span>Build</span><span aria-hidden="true">↘</span></p><p>The carcass, square and glued.</p><p class="encart-meta">Photo to shoot — assembly</p></div></figcaption>
+    </figure><section style="view-timeline-name: --p3;" class="s g58 op op-ink">
+      <p class="lede c3-1">Placeholder text: what the build taught, in three or four lines. One idea, first person.</p>
+    </section>
+    <figure class="shot photo " style="--tl: --p4">
+      <div class="ph ph-c" role="img" aria-label="Placeholder: In use"><span>PHOTO 04 — IN USE — TO SHOOT</span></div>
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[04/04]</span><span>In use</span><span aria-hidden="true">↘</span></p><p>The bench in the workshop.</p><p class="encart-meta">Photo to shoot — finished, in place</p></div></figcaption>
+    </figure><section style="view-timeline-name: --p4;" class="s g58 op"><p class="label c1-1">End of the project — next: the homelab rack</p></section>
+  </div>
+  <div class="variant" id="v2">
+    <section class="s g58 ev e-yellow" style="padding-block-start: 0;">
+      <p class="label c1-1" style="padding-block-start: var(--line)">Matter — project 02 — workshop</p>
+      <h2 class="sg" style="--foot: 0.16em; --fit: 19; --fit-sm: 18">The bench<span class="rp">,</span></h2>
+    </section>
+    <section class="stage">
+      <div class="stage-img photo"><img src="../Assets/lab/bench/workbench-model.webp" alt="3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres."></div>
+      <div class="stage-cards s g58"><div class="c3-1"><div class="encart"><p class="encart-head"><span>[01/04]</span><span>Model</span><span aria-hidden="true">↘</span></p><p>Drawn in 3D before the first cut.</p><p class="encart-meta">SketchUp — 1600 × 800 mm</p></div></div><div class="c3-3"><div class="encart"><p class="encart-head"><span>[note]</span><span>Why</span><span aria-hidden="true">*</span></span></p><p>Placeholder: why this bench, in two lines, in your words.</p></div></div></div>
+    </section>
+    <section class="stage">
+      <div class="stage-img photo"><div class="ph ph-a" role="img" aria-label="Placeholder: Cut list"><span>PHOTO 02 — CUT LIST — TO SHOOT</span></div></div>
+      <div class="stage-cards s g58"><div class="c3-3"><div class="encart"><p class="encart-head"><span>[02/04]</span><span>Cut list</span><span aria-hidden="true">↘</span></p><p>Every part, before the saw.</p><p class="encart-meta">Photo to shoot — the sheet, the parts</p></div></div></div>
+    </section><section class="s g58 op">
+      <div class="head label c1-1"><h3>The idea</h3><span>Before the saw</span></div>
+      <p class="lede c3-1">A workbench drawn in 3D before it was built: a perforated top, open shelves sized for two tool cases, castors to move it around the workshop.</p>
+      <ul class="spec c3-2-3">
+        <li><span>Footprint</span><span class="msg">1600 × 800 mm</span></li>
+        <li><span>Carcass</span><span class="msg">600 mm, on a 116 mm base</span></li>
+        <li><span>Top frame</span><span class="msg">190 mm deep, open on the sides</span></li>
+        <li><span>Bays</span><span class="msg">425, 425, 210 and 429 mm</span></li>
+      </ul>
+    </section>
+    <section class="stage">
+      <div class="stage-img photo"><div class="ph ph-b" role="img" aria-label="Placeholder: Build"><span>PHOTO 03 — BUILD — TO SHOOT</span></div></div>
+      <div class="stage-cards s g58"><div class="c3-2"><div class="encart"><p class="encart-head"><span>[03/04]</span><span>Build</span><span aria-hidden="true">↘</span></p><p>The carcass, square and glued.</p><p class="encart-meta">Photo to shoot — assembly</p></div></div></div>
+    </section>
+    <section class="stage">
+      <div class="stage-img photo"><div class="ph ph-c" role="img" aria-label="Placeholder: In use"><span>PHOTO 04 — IN USE — TO SHOOT</span></div></div>
+      <div class="stage-cards s g58"><div class="c3-1"><div class="encart"><p class="encart-head"><span>[04/04]</span><span>In use</span><span aria-hidden="true">↘</span></p><p>The bench in the workshop.</p><p class="encart-meta">Photo to shoot — finished, in place</p></div></div></div>
+    </section><section class="s g58 op op-ink"><p class="label c1-1">End of the project — next: the homelab rack</p></section>
+  </div>
+  <div class="variant" id="v3">
+    <section class="s g58 ev e-yellow" style="padding-block-start: 0;">
+      <p class="label c1-1" style="padding-block-start: var(--line)">Matter — project 02 — workshop</p>
+      <h2 class="sg" style="--foot: 0.16em; --fit: 19; --fit-sm: 18">The bench<span class="rp">,</span></h2>
+    </section>
+    <figure class="shot photo rounded-foot" style="--tl: --p5">
+      <img src="../Assets/lab/bench/workbench-model.webp" alt="3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres.">
+      <figcaption class="seed">
+        <p class="seed-top">Drawn in 3D before the first cut.</p>
+        <span class="seed-sign" aria-hidden="true">*</span>
+        <p class="seed-bottom">[01/04] Model<br>SketchUp — 1600 × 800 mm</p>
+      </figcaption>
+    </figure>
+    <figure class="shot photo rounded-foot" style="view-timeline-name: --p5; --tl: --p6">
+      <div class="ph ph-a" role="img" aria-label="Placeholder: Cut list"><span>PHOTO 02 — CUT LIST — TO SHOOT</span></div>
+      <figcaption class="seed">
+        <p class="seed-top">Every part, before the saw.</p>
+        <span class="seed-sign" aria-hidden="true">*</span>
+        <p class="seed-bottom">[02/04] Cut list<br>Photo to shoot — the sheet, the parts</p>
+      </figcaption>
+    </figure><section style="view-timeline-name: --p6;" class="s g58 op">
+      <div class="head label c1-1"><h3>The idea</h3><span>Before the saw</span></div>
+      <p class="lede c3-1">A workbench drawn in 3D before it was built: a perforated top, open shelves sized for two tool cases, castors to move it around the workshop.</p>
+      <ul class="spec c3-2-3">
+        <li><span>Footprint</span><span class="msg">1600 × 800 mm</span></li>
+        <li><span>Carcass</span><span class="msg">600 mm, on a 116 mm base</span></li>
+        <li><span>Top frame</span><span class="msg">190 mm deep, open on the sides</span></li>
+        <li><span>Bays</span><span class="msg">425, 425, 210 and 429 mm</span></li>
+      </ul>
+    </section>
+    <figure class="shot photo rounded-foot" style="--tl: --p7">
+      <div class="ph ph-b" role="img" aria-label="Placeholder: Build"><span>PHOTO 03 — BUILD — TO SHOOT</span></div>
+      <figcaption class="seed">
+        <p class="seed-top">The carcass, square and glued.</p>
+        <span class="seed-sign" aria-hidden="true">*</span>
+        <p class="seed-bottom">[03/04] Build<br>Photo to shoot — assembly</p>
+      </figcaption>
+    </figure>
+    <figure class="shot photo rounded-foot" style="view-timeline-name: --p7; --tl: --p8">
+      <div class="ph ph-c" role="img" aria-label="Placeholder: In use"><span>PHOTO 04 — IN USE — TO SHOOT</span></div>
+      <figcaption class="seed">
+        <p class="seed-top">The bench in the workshop.</p>
+        <span class="seed-sign" aria-hidden="true">*</span>
+        <p class="seed-bottom">[04/04] In use<br>Photo to shoot — finished, in place</p>
+      </figcaption>
+    </figure><section style="view-timeline-name: --p8;" class="s g58 op op-ink"><p class="label c1-1">End of the project — next: the homelab rack</p></section>
+  </div>
+  <div class="variant" id="v4">
+    <section class="s g58 ev e-yellow" style="padding-block-start: 0;">
+      <p class="label c1-1" style="padding-block-start: var(--line)">Matter — project 02 — workshop</p>
+      <h2 class="sg" style="--foot: 0.16em; --fit: 19; --fit-sm: 18">The bench<span class="rp">,</span></h2>
+    </section>
+    <figure class="shot photo " style="--tl: --p9">
+      <img src="../Assets/lab/bench/workbench-model.webp" alt="3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres.">
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[01/04]</span><span>Model</span><span aria-hidden="true">↘</span></p><p>Drawn in 3D before the first cut.</p><p class="encart-meta">SketchUp — 1600 × 800 mm</p></div></figcaption>
+    </figure><section style="view-timeline-name: --p9;" class="s g58 op">
+      <figure class="photo photo-object c3-1-2 reduced"><div class="ph ph-a" role="img" aria-label="Placeholder: Cut list"><span>PHOTO 02 — CUT LIST — TO SHOOT</span></div></figure>
+      <div class="c3-3 reduced-side"><div class="encart"><p class="encart-head"><span>[02/04]</span><span>Cut list</span><span aria-hidden="true">↘</span></p><p>Every part, before the saw.</p><p class="encart-meta">Photo to shoot — the sheet, the parts</p></div></div>
+      <p class="lede c3-1">A workbench drawn in 3D before it was built: a perforated top, open shelves sized for two tool cases, castors to move it around the workshop.</p>
+      <ul class="spec c3-2-3">
+        <li><span>Footprint</span><span class="msg">1600 × 800 mm</span></li>
+        <li><span>Carcass</span><span class="msg">600 mm, on a 116 mm base</span></li>
+        <li><span>Top frame</span><span class="msg">190 mm deep, open on the sides</span></li>
+        <li><span>Bays</span><span class="msg">425, 425, 210 and 429 mm</span></li>
+      </ul>
+    </section>
+    <figure class="shot photo " style="--tl: --p10">
+      <div class="ph ph-b" role="img" aria-label="Placeholder: Build"><span>PHOTO 03 — BUILD — TO SHOOT</span></div>
+      <figcaption class="cap-center"><div class="encart"><p class="encart-head"><span>[03/04]</span><span>Build</span><span aria-hidden="true">↘</span></p><p>The carcass, square and glued.</p><p class="encart-meta">Photo to shoot — assembly</p></div></figcaption>
+    </figure><section style="view-timeline-name: --p10;" class="s g58 op op-ink">
+      <figure class="photo photo-object c3-1-2 reduced"><div class="ph ph-c" role="img" aria-label="Placeholder: In use"><span>PHOTO 04 — IN USE — TO SHOOT</span></div></figure>
+      <div class="c3-3 reduced-side"><div class="encart"><p class="encart-head"><span>[04/04]</span><span>In use</span><span aria-hidden="true">↘</span></p><p>The bench in the workshop.</p><p class="encart-meta">Photo to shoot — finished, in place</p></div></div>
+      <p class="lede c3-1">Placeholder text: what the build taught, in three or four lines.</p>
+    </section><section class="s g58 op"><p class="label c1-1">End of the project — next: the homelab rack</p></section>
+  </div>
+</main></div>
+
+<div class="switcher"><div class="segments label" role="radiogroup" aria-label="Variante"><input type="radio" name="v" id="v-5" checked><label for="v-5">5 Simple</label><input type="radio" name="v" id="v-1"><label for="v-1">1 Plein cadre</label><input type="radio" name="v" id="v-2"><label for="v-2">2 Photo fixe</label><input type="radio" name="v" id="v-3"><label for="v-3">3 Graine</label><input type="radio" name="v" id="v-4"><label for="v-4">4 Plein / réduit</label></div></div>
+</body>
+</html>
