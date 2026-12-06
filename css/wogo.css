@@ -126,7 +126,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 
 /* Buttons: a pill track and a Rig asterisk that slides end to end (2026-12-06, after the « Studio⁹⁹ » slider).
    Le bouton (rules.md IX): its own object. Two lines high, the knob a quarter line inside the outline, the label one line
-   from the knob and one line from the end (inset = radius). Around it, air measured from the outline, never from its text: two lines above, the inset below. */
+   from the knob and one line from the end (inset = radius). Around it, air measured from the outline, never from its text: one line above, the inset below. */
 :root { --knob: 1.5rlh; --knob-inset: 0.25rlh; --control: calc(var(--knob) + 2 * var(--knob-inset)); --ease-slide: cubic-bezier(0.23, 1, 0.32, 1); }
 .sign { font-family: var(--font-rig); font-size: 2.6em; line-height: 0; -webkit-text-stroke: 0.003em currentColor; translate: 0 0.16em; }
 
@@ -155,7 +155,6 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .slide:active { background: currentColor; }
 .slide:active > * { color: var(--on, var(--ground)); }
 p:has(> .slide) { display: flex; text-box: none; }
-.tile > :is(p:has(> .slide), .switch) { margin-block-start: var(--line); }
 .player .track > span { text-box: trim-both cap alphabetic; }
 .player .track > .slide { margin-block-start: calc(var(--pair) - var(--half)); }
 
