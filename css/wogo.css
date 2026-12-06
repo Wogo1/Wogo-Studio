@@ -3,7 +3,7 @@
    colour by surface and by object (VIII), Gerstner's 58 units (I), mono over photos (Images). */
 
 :root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
-html { background: var(--ink); }
+html { background: var(--ground); }
 
 .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
 .lede { font-size: var(--size-text); line-height: 1rlh; }
@@ -24,7 +24,11 @@ a:hover { text-decoration-thickness: 2px; }
 .ev, .op, .photo { border: 0; border-radius: var(--radius) var(--radius) 0 0; }
 .ev + *, .op + *, .photo + * { margin-block-start: calc(-1 * var(--radius)); }
 .op { position: relative; background: var(--ground); color: var(--ink); row-gap: var(--block); align-content: start; }
-.op-ink { background: var(--ink); color: var(--ground); }
+/* 2026-12-06 — ink is never a surface. Colour and ground alternate: between two coloured surfaces, always the ground.
+   Two open surfaces in a row become one sheet of ground, without a seam. */
+.op + .op:not(.op-blue, .op-yellow) { margin-block-start: 0; border-radius: 0; padding-block-start: 0; }
+.op-blue   { background: var(--blue);   color: var(--ground); --on: var(--blue); }
+.op-yellow { background: var(--yellow); color: var(--ink);    --on: var(--yellow); }
 .s.ev {
   position: sticky; inset-block-start: 0; block-size: 100svh; overflow: clip; transform-origin: 50% 0;
   padding-block: var(--line) 0; row-gap: var(--line); grid-template-rows: auto auto 1fr; align-content: start;
@@ -32,7 +36,6 @@ a:hover { text-decoration-thickness: 2px; }
 .e-ground { background: var(--ground); color: var(--ink); }
 .e-blue   { background: var(--blue);   color: var(--ground); }
 .e-yellow { background: var(--yellow); color: var(--ink); }
-.e-ink    { background: var(--ink);    color: var(--ground); outline: 1px solid color-mix(in oklch, var(--ground) 18%, transparent); outline-offset: -1px; }
 .kick { margin-block-start: var(--block); }
 .sg {
   grid-column: 2 / -1; grid-row: 3; align-self: end; font-family: var(--font-display); font-weight: 800;
@@ -79,6 +82,8 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   gap: var(--line); min-block-size: 13rlh; overflow: clip; container-type: inline-size; min-inline-size: 0;
 }
 .tile > * { text-box: trim-both cap alphabetic; }
+:is(.tile, .divider) > :is(.row, .meta-row, .tab) > * { text-box: trim-both cap alphabetic; }
+.crop { margin-block-end: calc(-1 * var(--inset)); white-space: nowrap; }
 .tile > :first-child { margin-block-end: auto; }
 .tile .row { display: flex; justify-content: space-between; gap: var(--line); }
 .tile .figure { margin-block: 0; }
@@ -88,7 +93,6 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .v-ground { background: var(--ground); color: var(--ink); }
 .v-line   { outline: 1px solid currentColor; outline-offset: -1px; }
 .v-dashed { outline: 1px dashed currentColor; outline-offset: -1px; }
-.op-ink .v-ink { outline: 1px solid var(--ground); outline-offset: -1px; }
 .spec { list-style: none; display: grid; line-height: 1rlh; }
 .spec li { display: flex; justify-content: space-between; gap: var(--line); padding-block: calc(var(--half) / 2); border-block-start: 1px solid currentColor; text-box: none; }
 .spec li:last-child { border-block-end: 1px solid currentColor; }
@@ -156,11 +160,11 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .segments:has(> :nth-child(9):checked) { --k: 4; }
 
 @media (prefers-reduced-motion: reduce) { .slide, .slide .knob, .switch .knob, .switch .track, .segments::before { transition: none; } }
-.op-ink, .e-ink, .v-ink, .e-blue, .v-blue { --on: var(--ink); }
+.v-ink, .e-blue, .v-blue { --on: var(--ink); }
 .e-blue, .v-blue { --on: var(--blue); }
 .e-yellow, .v-yellow { --on: var(--yellow); }
 
-/* Images — mono over the picture, that is all: no veil, no gradient, no display, no Rig.
+/* Images — mono over the picture: white, on a drop shadow (2026-12-06); no display, no Rig.
    A photo is an object (rounded, on an open surface) or a whole surface (edge to edge). */
 .photo { position: relative; display: grid; overflow: clip; color: var(--ground); background: var(--ink); }
 .photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; grid-area: 1 / 1; }
@@ -180,13 +184,17 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .project .s, .project .flat-shot { border-radius: 0; }
 .project .s.ev { animation: none; outline: 0; }
 .project > * + * { margin-block-start: 0; }
+.project .sg { margin-block-end: var(--foot, 0.232em); }
 .in-colour { background: var(--project); color: var(--project-ink); --on: var(--project); }
-.flat-shot { position: sticky; inset-block-start: 0; block-size: 100svh; margin: 0; display: grid; overflow: clip; background: var(--ink); }
+.flat-shot { position: sticky; inset-block-start: 0; block-size: 100svh; margin: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: clip; background: var(--ink); }
 .flat-shot > img, .flat-shot > .ph { grid-area: 1 / 1; inline-size: 100%; block-size: 100%; object-fit: cover; }
-.flat-cap { grid-area: 1 / 1; z-index: 1; align-self: end; justify-self: center; margin-block-end: var(--pair);
-            font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; background: var(--ground); color: var(--ink);
-            padding: calc(var(--half) / 2) var(--half); max-inline-size: calc(100% - 2 * var(--line)); text-align: center; }
-.flat-cap .n { opacity: 0.6; }
+.flat-shot::after { content: ""; grid-area: 1 / 1; position: relative; z-index: 1; align-self: end; block-size: 45%;
+                    background: linear-gradient(to top, oklch(0 0 0 / 0.6), transparent); pointer-events: none; }
+/* 2026-12-06 — on a photo the text is white, carried by a drop shadow (W1, black-board.html), never a band. */
+.flat-cap { grid-area: 1 / 1; position: relative; z-index: 2; align-self: end; justify-self: center; margin-block-end: var(--pair);
+            font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; color: #fff;
+            text-shadow: 0 0 0.75em oklch(0 0 0 / 0.45), 0 1px 2px oklch(0 0 0 / 0.35); max-inline-size: calc(100% - 2 * var(--line)); text-align: center; }
+.flat-cap .n { opacity: 0.75; }
 .ph { display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--size-text); letter-spacing: 0.06em; text-transform: uppercase;
       background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in oklch, currentColor 10%, transparent) 14px 15px), var(--ph-bg); color: var(--ph-fg); }
 .ph-a { --ph-bg: oklch(0.86 0.02 75); --ph-fg: var(--ink); }
@@ -217,9 +225,10 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   [class*="c1-"], [class*="c2-"], [class*="c3-"], [class*="c4-"] { grid-column: 2 / 60; }
   .op { row-gap: var(--pair); }
   .head > :last-child { display: none; }
-  .flat-shot.screen { display: block; block-size: auto; padding-block-end: var(--pair); }
+  .flat-shot.screen { display: block; block-size: auto; padding-block-end: var(--pair); background: var(--ground); }
+  .flat-shot.screen::after { content: none; }
   .flat-shot.screen > img { block-size: auto; }
-  .flat-shot.screen .flat-cap { display: block; margin: var(--line) var(--line) 0; max-inline-size: none; text-align: start; background: none; color: var(--ground); padding: 0; }
+  .flat-shot.screen .flat-cap { display: block; margin: var(--line) var(--line) 0; max-inline-size: none; text-align: start; color: var(--ink); text-shadow: none; }
   .spec li { flex-wrap: wrap; column-gap: var(--line); row-gap: 0; }
   .spec .msg { order: 1; flex-basis: 100%; }
   .bento { grid-template-columns: minmax(0, 1fr); }
@@ -242,8 +251,46 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   .photo.screen .cap { padding: var(--half) 0 0; gap: 0; }
   .photo.screen .cap .end { text-align: start; }
   .photo.screen .cap .on-ground { color: inherit; }
-  .photo-surface.screen { background: var(--ink); color: var(--ground); padding-block-end: var(--pair); }
+  .photo-surface.screen { background: var(--ground); color: var(--ink); padding-block-end: var(--pair); }
   .photo-surface.screen .cap { padding-inline: calc(100cqi / 14); }
   .fine { flex-direction: column; }
   .manifest li { grid-template-columns: 1fr; row-gap: var(--half); }
+}
+
+/* Widgets (2026-12-06, studio/widgets-live-board.html): a tile that shows something true about the site, with its buttons.
+   One background colour; all its text, Rig figures included, takes ink or ground from it. No progress widgets yet. */
+.tall { grid-row: span 2; }
+.bento { grid-auto-flow: dense; }
+.player { justify-content: space-between; }
+.player .screen { background: var(--ground); color: var(--ink); border-radius: calc(var(--radius) / 2); aspect-ratio: 1; display: grid; place-items: center; overflow: clip; }
+.player .screen .rp { font-size: min(70cqi, 16rem); line-height: 0; position: static; translate: 0 0.06em; }
+.player .track { display: none; justify-items: center; text-align: center; gap: var(--half); }
+.player:has(.p1:checked) .t1, .player:has(.p2:checked) .t2, .player:has(.p3:checked) .t3 { display: grid; }
+.player .controls { display: flex; justify-content: center; }
+.signs { list-style: none; display: grid; }
+.signs li { display: grid; grid-template-columns: 2.4rlh 1fr auto; align-items: center; gap: var(--half); padding-block: calc(var(--half) / 2); border-block-start: 1px solid currentColor; }
+.signs li:last-child { border-block-end: 1px solid currentColor; }
+.signs .g { font-family: var(--font-rig); font-size: 1.5rlh; line-height: 1; text-align: center; text-transform: none; }
+.signs .g > * { position: static; inset: auto; translate: none; font-size: 1em; margin: 0; line-height: 1; }
+.check { inline-size: 1rlh; block-size: 1rlh; border-radius: 50%; outline: 1px solid currentColor; outline-offset: -1px; display: grid; place-items: center; }
+.check.on { background: currentColor; }
+.check.on::after { content: ""; inline-size: 0.35rlh; block-size: 0.2rlh; border: solid var(--on, var(--ground)); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -0.05rlh; }
+.filter { justify-content: space-between; }
+.filter .segments { --n: 5; align-self: start; }
+.filter .count { display: none; }
+.filter:has(.f1:checked) .c1, .filter:has(.f2:checked) .c2, .filter:has(.f3:checked) .c3, .filter:has(.f4:checked) .c4, .filter:has(.f5:checked) .c5 { display: block; }
+@container (inline-size < 36rem) {
+  .filter .segments { grid-auto-flow: row; grid-auto-rows: var(--knob); border-radius: calc(var(--knob) / 2 + 0.125rlh); align-self: stretch; }
+  .filter .segments::before { inset-block: 0.125rlh auto; block-size: var(--knob); inline-size: calc(100% - 0.25rlh); translate: 0 calc(var(--k) * 100%); }
+}
+
+/* Asterisks that turn (2026-12-06, « des astérisques qui tournent »). Measured on Rig: the ink centre of * sits at
+   0.228 em across and 0.452 em down a normal line box; the knob spins slowly, and rolls one turn as it slides. */
+@keyframes turn { to { rotate: 1turn; } }
+.knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.002em 0.193em; transform-origin: 0.228em 0.452em; }
+.signs .spin { translate: none; }
+.slide .knob, .switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
+.slide:hover .knob, .slide:focus-visible .knob, .switch input:checked + .track .knob { rotate: 1turn; }
+@media (prefers-reduced-motion: no-preference) {
+  .knob .sign, .signs .spin { animation: turn 12s linear infinite; }
 }

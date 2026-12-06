@@ -3,6 +3,9 @@ Un projet = un dict : titre, couleur (celle de son intercalaire), quatre photos 
 python3 studio/tools/build_projects.py → lab/<slug>.html"""
 import re
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from foot import foot as foot_of
 
 ROOT = Path(__file__).resolve().parents[2]
 PARTS = ROOT / 'studio' / '_parts'
@@ -11,11 +14,11 @@ C = '<span class="rp">,</span>'
 D = '<span class="rp rp--dot">.</span>'
 Q1, Q2 = '<span class="rp rp--quote">“</span>', '<span class="rp rp--quote">”</span>'
 
-COLOURS = {  # couleur du projet → encre du texte posé dessus
+COLOURS = {  # couleur du projet → encre du texte posé dessus ; l'encre n'est jamais une surface (2026-12-06)
     'blue': ('var(--blue)', 'var(--ground)'),
     'yellow': ('var(--yellow)', 'var(--ink)'),
-    'ink': ('var(--ink)', 'var(--ground)'),
 }
+OTHER = {'blue': 'yellow', 'yellow': 'blue'}  # la fin prend l'autre couleur
 
 
 def defs():
@@ -76,13 +79,12 @@ def page(pr):
       <a class="name" href="../index.html">WOGO</a>
       <nav aria-label="Main">{nav}</nav>
     </header>
-    <p class="label c1-1">{pr["kicker"]}</p>
-    <h1 class="sg" id="title" style="--foot: {pr.get("foot", "0.16em")}; --fit: {pr["fit"]}; --fit-sm: {pr["fit_sm"]}">{pr["title"]}</h1>
+    <h1 class="sg" id="title" style="--foot: {foot_of(re.sub("<[^>]+>", "", pr["title"]))}; --fit: {pr["fit"]}; --fit-sm: {pr["fit_sm"]}">{pr["title"]}</h1>
   </section>
 {body}
 
 </main>
-{(PARTS / 'footer.html').read_text().rstrip()}
+{(PARTS / 'footer.html').read_text().rstrip().replace('op-ink', 'op-' + OTHER[pr['colour']])}
 </div>
 </body>
 </html>
@@ -92,7 +94,6 @@ def page(pr):
 IDENTITY = dict(
     slug='the-identity', colour='blue', title_text='Rules first', title=f'Rules first{C}', fit=19, fit_sm=18,
     description="WOGO's identity, v0.8: a constitution of rules written before any page, then boards to test them, then pages that obey.",
-    kicker='Interface — project 01 — 2026-11-06 → 2026-12-06',
     photos=[
         dict(src='../Assets/lab/identity/01-cover.webp', screen=True, what='Cover', line='the cells lead: one letter per cell, one value each.',
              alt='The cover of the WOGO brand book: four rounded cells, blue W, ink O, yellow G, ground O, beside the line Rules first, pages next.'),
@@ -133,7 +134,6 @@ IDENTITY = dict(
 BENCH = dict(
     slug='the-bench', colour='yellow', title_text='The bench', title=f'The bench{C}', fit=19, fit_sm=18,
     description='A mobile workbench for the WOGO workshop, drawn in 3D before it was built.',
-    kicker='Matter — project 02 — workshop',
     photos=[
         dict(src='../Assets/lab/bench/workbench-model.webp', what='Model', line='drawn in 3D before the first cut.', w=1600, h=1064,
              alt='3D model of a mobile workbench: perforated top, open shelves, two tool cases, castors, dimensions in millimetres.'),

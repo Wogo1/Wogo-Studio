@@ -13,8 +13,8 @@
        Event surfaces (.ev) pin and step back; open surfaces (.op) scroll like paper; never two passages in a row. */
 
     :root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
-    html { background: var(--ink); }
-    .page { timeline-scope: --t1, --t2, --t3, --t4, --t5, --t6, --t7, --t8, --t9; }
+    html { background: var(--ground); }
+    .page { timeline-scope: --t0, --t1, --t2, --t3, --t4, --t5, --t6, --t7, --t8, --t9; }
     .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
     .mark { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
     .lede { font-size: var(--size-text); line-height: 1rlh; }
@@ -82,18 +82,17 @@
     .ev, .ev + .op, .op + .ev { border-radius: var(--radius) var(--radius) 0 0; }
     .ev + .op, .op + .ev { margin-block-start: calc(-1 * var(--radius)); }
     .op { position: relative; background: var(--ground); color: var(--ink); row-gap: var(--block); align-content: start; }
-    .op-ink { background: var(--ink); color: var(--ground); }
-    /* VIII — two surfaces in a row never share a colour: open surfaces alternate ground and ink; the second
-       lays its rounded top over the first, without motion. */
-    .op + .op { border-radius: var(--radius) var(--radius) 0 0; margin-block-start: calc(-1 * var(--radius)); }
-    .op-ink .tile.v-ink, .op-ink .cells .v-ink { outline: 1px solid var(--ground); outline-offset: -1px; }
-    .op-ink .cells .v-ground { outline: 0; }
+    /* VIII (2026-12-06) — ink is never a surface. Colour and ground alternate: between two coloured surfaces,
+       always the ground. Two open surfaces in a row become one sheet of ground, without a seam. */
+    .op + .op:not(.op-blue, .op-yellow) { border-radius: 0; margin-block-start: 0; padding-block-start: 0; }
+    .op + .op-blue, .op + .op-yellow { border-radius: var(--radius) var(--radius) 0 0; margin-block-start: calc(-1 * var(--radius)); }
+    .op-blue   { background: var(--blue);   color: var(--ground); }
+    .op-yellow { background: var(--yellow); color: var(--ink); }
     .s.ev { position: sticky; inset-block-start: 0; block-size: 100svh; overflow: clip; transform-origin: 50% 0;
       padding-block: var(--line) 0; row-gap: var(--line); grid-template-rows: auto auto 1fr; align-content: start; }
     .e-ground { background: var(--ground); color: var(--ink); }
     .e-blue   { background: var(--blue);   color: var(--ground); }
     .e-yellow { background: var(--yellow); color: var(--ink); }
-    .e-ink    { background: var(--ink);    color: var(--ground); outline: 1px solid color-mix(in oklch, var(--ground) 18%, transparent); outline-offset: -1px; }
     .kick { margin-block-start: var(--block); }
     .sg { grid-column: 2 / -1; grid-row: 3; align-self: end; font-family: var(--font-display); font-weight: 800;
       font-size: min(calc(var(--fit) * 1cqi), 62svh); line-height: 0.84; letter-spacing: -0.01em; white-space: nowrap;
@@ -128,11 +127,12 @@
     .tile { border-radius: var(--radius); padding: var(--inset); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--line);
       min-block-size: 13rlh; overflow: clip; container-type: inline-size; min-inline-size: 0; }
     .tile > * { text-box: trim-both cap alphabetic; }
+    :is(.tile, .divider) > :is(.row, .meta-row) > * { text-box: trim-both cap alphabetic; }
     .tile > :first-child { margin-block-end: auto; }
     .tile.short { min-block-size: 8rlh; }
     .tile .row { display: flex; justify-content: space-between; gap: var(--line); }
     .tile .figure { margin-block: 0; }
-    .crop { margin-block-end: calc(0.08em - var(--inset)) !important; white-space: nowrap; }
+    .crop { margin-block-end: calc(-1 * var(--inset)) !important; white-space: nowrap; }
     .v-blue   { background: var(--blue);   color: var(--ground); }
     .v-yellow { background: var(--yellow); color: var(--ink); }
     .v-ink    { background: var(--ink);    color: var(--ground); }
@@ -240,6 +240,83 @@
       .tile .crop { font-size: min(var(--size-figure), 17cqi); }
       .fine { flex-direction: column; }
     }
+    /* Buttons: a pill track and a Rig asterisk that slides end to end (2026-12-06, after the « Studio⁹⁹ » slider). */
+    :root { --knob: 1.5rlh; --ease-slide: cubic-bezier(0.23, 1, 0.32, 1); }
+    .sign { font-family: var(--font-rig); font-size: 2.6em; line-height: 0; -webkit-text-stroke: 0.003em currentColor; translate: 0 0.16em; }
+
+    .slide {
+      position: relative; display: inline-flex; align-items: center; block-size: calc(var(--knob) + 0.25rlh);
+      padding-inline: calc(var(--knob) + var(--half)) var(--line); border-radius: 999px;
+      outline: 1px solid currentColor; outline-offset: -1px; text-decoration: none; white-space: nowrap;
+      transition: padding 0.5s var(--ease-slide), background-color 0.2s, color 0.2s;
+    }
+    .slide .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide); }
+    .slide:hover, .slide:focus-visible { padding-inline: var(--line) calc(var(--knob) + var(--half)); text-decoration: none; }
+    .slide:hover .knob, .slide:focus-visible .knob { inset-inline-start: calc(100% - var(--knob) - 0.125rlh); }
+    .slide:active { background: currentColor; }
+    .slide:active > * { color: var(--on, var(--ground)); }
+
+    .switch { position: relative; display: inline-flex; align-items: center; gap: var(--half); cursor: pointer; }
+    .switch input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+    .switch .track { position: relative; inline-size: calc(var(--knob) * 2.4); block-size: calc(var(--knob) + 0.25rlh); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; transition: background-color 0.25s; }
+    .switch .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide), color 0.25s; }
+    .switch input:checked + .track { background: currentColor; }
+    .switch input:checked + .track .knob { inset-inline-start: calc(100% - var(--knob) - 0.125rlh); color: var(--on, var(--ground)); }
+    .switch input:focus-visible + .track { outline-width: 2px; }
+
+    .segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; padding: 0.125rlh; --n: 4; --k: 0; }
+    .segments input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+    .segments label { position: relative; z-index: 1; block-size: var(--knob); display: grid; place-items: center; padding-inline: var(--line); cursor: pointer; transition: color 0.25s; }
+    .segments::before { content: ""; position: absolute; inset-block: 0.125rlh; inset-inline-start: 0.125rlh; inline-size: calc((100% - 0.25rlh) / var(--n)); border-radius: 999px; background: currentColor; translate: calc(var(--k) * 100%) 0; transition: translate 0.5s var(--ease-slide); }
+    .segments input:checked + label { color: var(--on, var(--ground)); }
+    .segments input:focus-visible + label { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 999px; }
+    .segments:has(> :nth-child(3):checked) { --k: 1; }
+    .segments:has(> :nth-child(5):checked) { --k: 2; }
+    .segments:has(> :nth-child(7):checked) { --k: 3; }
+    .segments:has(> :nth-child(9):checked) { --k: 4; }
+
+    @media (prefers-reduced-motion: reduce) { .slide, .slide .knob, .switch .knob, .switch .track, .segments::before { transition: none; } }
+    .v-ink, .v-blue { --on: var(--ink); }
+    .v-blue { --on: var(--blue); }
+    .v-yellow { --on: var(--yellow); }
+
+    /* Widgets (2026-12-06, studio/widgets-live-board.html): a tile that shows something true about the site, with its buttons.
+       One background colour; all its text, Rig figures included, takes ink or ground from it. No progress widgets yet. */
+    a.slide { color: inherit; }
+    .tall { grid-row: span 2; }
+    .bento { grid-auto-flow: dense; }
+    .player { justify-content: space-between; }
+    .player .screen { background: var(--ground); color: var(--ink); border-radius: calc(var(--radius) / 2); aspect-ratio: 1; display: grid; place-items: center; overflow: clip; }
+    .player .screen .rp { font-size: min(70cqi, 16rem); line-height: 0; position: static; translate: 0 0.06em; }
+    .player .track { display: none; justify-items: center; text-align: center; gap: var(--half); }
+    .player:has(.p1:checked) .t1, .player:has(.p2:checked) .t2, .player:has(.p3:checked) .t3 { display: grid; }
+    .player .controls { display: flex; justify-content: center; }
+    .signs { list-style: none; display: grid; }
+    .signs li { display: grid; grid-template-columns: 2.4rlh 1fr auto; align-items: center; gap: var(--half); padding-block: calc(var(--half) / 2); border-block-start: 1px solid currentColor; }
+    .signs li:last-child { border-block-end: 1px solid currentColor; }
+    .signs .g { font-family: var(--font-rig); font-size: 1.5rlh; line-height: 1; text-align: center; text-transform: none; }
+    .signs .g > * { position: static; inset: auto; translate: none; font-size: 1em; margin: 0; line-height: 1; }
+    .check { inline-size: 1rlh; block-size: 1rlh; border-radius: 50%; outline: 1px solid currentColor; outline-offset: -1px; display: grid; place-items: center; }
+    .check.on { background: currentColor; }
+    .check.on::after { content: ""; inline-size: 0.35rlh; block-size: 0.2rlh; border: solid var(--on, var(--ground)); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -0.05rlh; }
+    .filter { justify-content: space-between; }
+    .filter .segments { --n: 5; align-self: start; }
+    .filter .count { display: none; }
+    .filter:has(.f1:checked) .c1, .filter:has(.f2:checked) .c2, .filter:has(.f3:checked) .c3, .filter:has(.f4:checked) .c4, .filter:has(.f5:checked) .c5 { display: block; }
+    @container (inline-size < 36rem) {
+      .filter .segments { grid-auto-flow: row; grid-auto-rows: var(--knob); border-radius: calc(var(--knob) / 2 + 0.125rlh); align-self: stretch; }
+      .filter .segments::before { inset-block: 0.125rlh auto; block-size: var(--knob); inline-size: calc(100% - 0.25rlh); translate: 0 calc(var(--k) * 100%); }
+    }
+    /* Asterisks that turn (2026-12-06, « des astérisques qui tournent »). Measured on Rig: the ink centre of * sits at
+       0.228 em across and 0.452 em down a normal line box; the knob spins slowly, and rolls one turn as it slides. */
+    @keyframes turn { to { rotate: 1turn; } }
+    .knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.002em 0.193em; transform-origin: 0.228em 0.452em; }
+    .signs .spin { translate: none; }
+    .slide .knob, .switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
+    .slide:hover .knob, .slide:focus-visible .knob, .switch input:checked + .track .knob { rotate: 1turn; }
+    @media (prefers-reduced-motion: no-preference) {
+      .knob .sign, .signs .spin { animation: turn 12s linear infinite; }
+    }
   </style>
 </head>
 <body>
@@ -266,40 +343,41 @@
 
 <main class="page">
 
-  <section class="s g58 ev hero e-ground" aria-label="WOGO brand book" style="--tl: --t1;">
+  <section class="s g58 ev hero e-ground" aria-label="WOGO brand book" style="--tl: --t0;">
     <header class="bar">
       <span class="label" style="grid-column: 2 / 20; font-weight: 700">WOGO</span>
       <nav class="label" style="grid-column: 22 / 60; display: flex; justify-content: end; gap: var(--pair)"><span>Brand book</span><span>v4, draft 0.4</span><label><input type="checkbox" id="show-grid"> 58 units</label></nav>
     </header>
     <div class="cells lead" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div>
     <div class="intro">
-      <p class="label">Brand book — 2026-12-03</p>
       <p class="statement">Rules first<span class="rp">,</span> pages next<span class="rp rp--dot">.</span></p>
       <p class="lede">A page that breaks a rule is wrong, even when it looks good. This book is the first page built on its rules: each chapter shows the rule it states.</p>
     </div>
   </section>
 
-  <section class="s g58 op op-ink" style="view-timeline-name: --t1;">
+  <section class="s g58 ev e-yellow" style="view-timeline-name: --t0; --tl: --t1;">
+    <h2 class="sg" style="--foot: 0.015em; --fit: 26; --fit-sm: 27">Rules<span class="rp rp--dot">.</span></h2>
+  </section>
+
+  <section class="s g58 op" style="view-timeline-name: --t1;">
     <div class="head label c1-1"><span>01 — The rules</span><span>Twelve, in one column</span></div>
     <p class="lede c3-1">Written before any page. Three were revised on 2026-12-03: the grid, the colour, the surfaces.</p>
     <ol class="index c3-2-3"><li><span>I</span><span class="name">The viewport is the format</span><span class="gist">No container. Between margins one column wide, Gerstner's 58 units.</span></li><li><span>II</span><span class="name">One unit governs</span><span class="gist">Columns across, lines down. Every void is a whole number of either.</span></li><li><span>III</span><span class="name">Three sizes, far apart</span><span class="gist">Text, statement, voice. Text to voice, at least 1:8.</span></li><li><span>IV</span><span class="name">Air is loaded</span><span class="gist">The void always faces something dense.</span></li><li><span>V</span><span class="name">Strict grid, one rupture</span><span class="gist">One element per screen may leave the grid.</span></li><li><span>VI</span><span class="name">Small type is structure</span><span class="gist">Captions, dates, versions carry the information.</span></li><li><span>VII</span><span class="name">Rig has a grammar</span><span class="gist">Every special character in display is Rig. Every surface ends on its status.</span></li><li><span>VIII</span><span class="name">Colour follows the thing</span><span class="gist">One coloured surface per screen. One value per object, each once.</span></li><li><span>IX</span><span class="name">Round everywhere, the grid inside</span><span class="gist">Objects sit on surfaces, one radius, more air above than below.</span></li><li><span>X</span><span class="name">One movement, between surfaces</span><span class="gist">An event surface pins, then steps back. Never two in a row.</span></li><li><span>XI</span><span class="name">Show the rule</span><span class="gist">No swatches, no ramps, no component galleries.</span></li><li><span>XII</span><span class="name">One exception per version</span><span class="gist">Each release may change one parameter of the system.</span></li></ol>
   </section>
 
   <section class="s g58 ev e-blue" style="--tl: --t2;">
-    <p class="label c1-1 kick">02 — Karl Gerstner, Capital, 1962</p>
-    <h2 class="sg" style="--foot: 0em; --fit: 30; --fit-sm: 30">Grid<span class="rp rp--dot">.</span></h2>
+    <h2 class="sg" style="--foot: 0.015em; --fit: 30; --fit-sm: 30">Grid<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t2;">
-    <div class="head label c1-1"><span>02 — The grid</span><span>58 units, 2-unit gutter</span></div>
+    <div class="head label c1-1"><span>02 — The grid</span><span>After Karl Gerstner, Capital, 1962</span></div>
     <p class="lede c3-1">Between margins one measure column wide, 58 units. One, two, three, four, five or six columns land on the same units.</p>
     <p class="text c3-2">Type and spacing are still counted in the measure column, a fourteenth of the screen; only placement is counted in units. Tick “58 units” in the bar to see them behind every surface.</p>
     <div class="lanes c1-1"><p class="label">1 × 58</p><div class="lane"><span style="grid-column: 1 / span 58"></span></div><p class="label">2 × 28</p><div class="lane"><span style="grid-column: 1 / span 28"></span><span style="grid-column: 31 / span 28"></span></div><p class="label">3 × 18</p><div class="lane"><span style="grid-column: 1 / span 18"></span><span style="grid-column: 21 / span 18"></span><span style="grid-column: 41 / span 18"></span></div><p class="label">4 × 13</p><div class="lane"><span style="grid-column: 1 / span 13"></span><span style="grid-column: 16 / span 13"></span><span style="grid-column: 31 / span 13"></span><span style="grid-column: 46 / span 13"></span></div><p class="label">5 × 10</p><div class="lane"><span style="grid-column: 1 / span 10"></span><span style="grid-column: 13 / span 10"></span><span style="grid-column: 25 / span 10"></span><span style="grid-column: 37 / span 10"></span><span style="grid-column: 49 / span 10"></span></div><p class="label">6 × 8</p><div class="lane"><span style="grid-column: 1 / span 8"></span><span style="grid-column: 11 / span 8"></span><span style="grid-column: 21 / span 8"></span><span style="grid-column: 31 / span 8"></span><span style="grid-column: 41 / span 8"></span><span style="grid-column: 51 / span 8"></span></div></div>
   </section>
 
   <section class="s g58 ev e-yellow" style="--tl: --t3;">
-    <p class="label c1-1 kick">03 — The column across, the line down</p>
-    <h2 class="sg" style="--fit: 27; --fit-sm: 27">Space<span class="rp rp--dot">.</span></h2>
+    <h2 class="sg" style="--foot: 0.222em; --fit: 27; --fit-sm: 27">Space<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t3;">
@@ -315,8 +393,7 @@
   </section>
 
   <section class="s g58 ev e-blue" style="--tl: --t4;">
-    <p class="label c1-1 kick">04 — Three faces, three sizes</p>
-    <h2 class="sg" style="--fit: 33; --fit-sm: 33">Type<span class="rp rp--dot">.</span></h2>
+    <h2 class="sg" style="--foot: 0.222em; --fit: 33; --fit-sm: 33">Type<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t4;">
@@ -330,9 +407,8 @@
     </div>
   </section>
 
-  <section class="s g58 ev e-ink" style="--tl: --t5;">
-    <p class="label c1-1 kick">05 — Punctuation, quotes, figures, the name</p>
-    <h2 class="sg" style="--fit: 40; --fit-sm: 40">Rig<span class="rp">,</span></h2>
+  <section class="s g58 ev e-yellow" style="--tl: --t5;">
+    <h2 class="sg" style="--foot: 0.234em; --fit: 40; --fit-sm: 40">Rig<span class="rp">,</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t5;">
@@ -350,7 +426,7 @@
     <p class="text c3-3">Every surface ends on its status, the last sign of its title. The chapter words of this book carry theirs.</p>
   </section>
 
-  <section class="s g58 op op-ink">
+  <section class="s g58 op">
     <div class="head label c1-1"><span>Figures and the name's letters</span><span>Once per object</span></div>
     <p class="lede c3-1">Numbers that count, at figure size, are Rig's halftone digits. Dates and hashes stay mono. One grid of Rig figures per surface.</p>
     <div class="bento">
@@ -363,14 +439,13 @@
   </section>
 
   <section class="s g58 ev e-blue" style="--tl: --t6;">
-    <p class="label c1-1 kick">06 — Four values, one per object</p>
-    <h2 class="sg" style="--foot: 0em; --fit: 25; --fit-sm: 25">Colour<span class="rp rp--dot">.</span></h2>
+    <h2 class="sg" style="--foot: 0.015em; --fit: 25; --fit-sm: 25">Colour<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t6;">
     <div class="head label c1-1"><span>06 — Colour</span><span>Each value once</span></div>
     <p class="lede c3-1">A cold snow ground, ink, an electric blue, a signal yellow. Colour is a surface or an object, never an accent.</p>
-    <p class="text c3-2">One coloured surface per screen. On a surface, one value per object, each once, ink included; the territory fixes it. Blue always takes the ground as ink (ink on blue fails, 2.8); yellow always takes the ink (ground on yellow fails, 1.3).</p>
+    <p class="text c3-2">One coloured surface per screen, and always the ground between two of them: ink is never a surface, only text, a cell or a tile. On a surface, one value per object, each once, ink included; the territory fixes it. Blue always takes the ground as ink (ink on blue fails, 2.8); yellow always takes the ink (ground on yellow fails, 1.3).</p>
     <div class="tile v-blue c5-1 short"><p class="label">Interface</p><p>The rules, the boards.</p></div>
     <div class="tile v-ink c5-2 short"><p class="label">Code</p><p>HTML and CSS, agents.</p></div>
     <div class="tile v-yellow c5-3 short"><p class="label">Story</p><p>Notes in public.</p></div>
@@ -378,9 +453,8 @@
     <div class="tile v-dashed c5-5 short"><p class="label">Thought</p><p>The thread, not a territory.</p></div>
   </section>
 
-  <section class="s g58 ev e-ink" style="--tl: --t7;">
-    <p class="label c1-1 kick">07 — Round everywhere, the grid inside</p>
-    <h2 class="sg" style="--fit: 23; --fit-sm: 24">Objects<span class="rp rp--dot">.</span></h2>
+  <section class="s g58 ev e-yellow" style="--tl: --t7;">
+    <h2 class="sg" style="--foot: 0.222em; --fit: 23; --fit-sm: 24">Objects<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t7;">
@@ -389,28 +463,73 @@
     <p class="text c3-2">Each territory is a folder with a tab, in its own value. The folders pin and pile like an index; the tabs stay readable. Sticky positioning, no script.</p>
     <div class="dividers c1-1">
       <article class="divider v-blue" style="--i: 0"><p class="tab label"><span>Interface</span><span>01</span></p><p class="n label">01</p><h3 class="voice">Interface</h3><p class="note text">Design, type, layout, identity.</p></article>
-      <article class="divider v-ink" style="--i: 1"><p class="tab label"><span>Code</span><span>02</span></p><p class="n label">02</p><h3 class="voice">C<span class="rg">o</span>de</h3><p class="note text">Native front-end, automation, agents.</p></article>
+      <article class="divider v-ground v-line" style="--i: 1"><p class="tab label"><span>Code</span><span>02</span></p><p class="n label">02</p><h3 class="voice">C<span class="rg">o</span>de</h3><p class="note text">Native front-end, automation, agents.</p></article>
       <article class="divider v-yellow" style="--i: 2"><p class="tab label"><span>Story</span><span>03</span></p><p class="n label">03</p><h3 class="voice">St<span class="rg">o</span>ry</h3><p class="note text">Copy, narrative, notes in public.</p></article>
       <article class="divider v-line" style="--i: 3"><p class="tab label"><span>Matter</span><span>04</span></p><p class="n label">04</p><h3 class="voice">Matter</h3><p class="note text">Hardware, electronics, the homelab.</p></article>
       <article class="divider v-dashed" style="--i: 4"><p class="tab label"><span>Thought</span><span>05</span></p><p class="n label">05</p><h3 class="voice">Th<span class="rg">o</span>ught</h3><p class="note text">The thread through the four.</p></article>
     </div>
   </section>
 
-  <section class="s g58 op op-ink">
+  <section class="s g58 op">
     <div class="head label c1-1"><span>Widgets</span><span>On the units</span></div>
     <div class="bento">
-      <article class="tile v-blue w4"><div class="row label"><span>Today</span><span>2026-12-03</span></div><p class="figure">M<span class="rg">o</span>nday</p></article>
-      <article class="tile v-yellow w2"><p class="label">Now</p><p class="figure figure--num"><span class="unit">v</span><span class="rnum">0.8</span></p><p>Rules first, pages next.</p></article>
-      <article class="tile v-ground w3"><div class="row label"><span>Commits</span><span>Since 2026-02</span></div><p class="figure figure--num"><span class="rnum">24</span></p>
-        <ul class="spec"><li><span>1ad49d2</span><span class="msg">v0.7 — brand book v3</span><span>11-06</span></li><li><span>68a5afe</span><span class="msg">v0.6 — published</span><span>03-17</span></li></ul></article>
-      <article class="tile v-line w3"><p class="label">Recruits — 3 on duty</p>
+      <article class="tile v-ink w2 tall player">
+        <div class="row label"><span>On the bench</span><span>Lab</span></div>
+        <div class="screen" aria-hidden="true"><span class="rp rp--sign">&amp;</span></div>
+        <div class="track t1 label"><span>Rules first</span><span>Interface — 01 · 4 of 4 photos</span><a class="slide label" href="lab/the-identity.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="track t2 label"><span>Many hands</span><span>Code — 02 · soon</span></div>
+        <div class="track t3 label"><span>The bench</span><span>Matter — 03 · 1 of 4 photos</span><a class="slide label" href="lab/the-bench.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="controls"><div class="segments label" role="radiogroup" aria-label="Project" style="--n: 3">
+          <input type="radio" name="bp" id="bp1" class="p1" checked><label for="bp1">01</label>
+          <input type="radio" name="bp" id="bp2" class="p2"><label for="bp2">02</label>
+          <input type="radio" name="bp" id="bp3" class="p3"><label for="bp3">03</label>
+        </div></div>
+      </article>
+      <article class="tile v-blue w4">
+        <div class="row label"><span>This week</span><span>2026-12-06</span></div>
+        <p class="figure figure--num"><span class="unit">week</span><span class="rnum">49</span></p>
+        <p class="label">One version a week — v0.8 out today</p>
+      </article>
+      <article class="tile v-yellow w2">
+        <div class="row label"><span>Commits</span><span>Since 2026-02-17</span></div>
+        <p class="figure figure--num"><span class="rnum">25</span></p>
+        <ul class="spec"><li><span>8cdaf88 — v0.8</span><span>12-06</span></li></ul>
+      </article>
+      <article class="tile v-ink w2 tall">
+        <div class="row label"><span>Signs in Rig</span><span>Set</span></div>
+        <ul class="signs label">
+          <li><span class="g"><span class="rp">,</span></span><span>Comma</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--dot">.</span></span><span>Full stop</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--q">?</span></span><span>Question</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--quote">“</span></span><span>Quotes</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--sign">&amp;</span></span><span>Ampersand</span><span class="check on"></span></li>
+          <li><span class="g"><span class="sign spin">*</span></span><span>Asterisk</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp">!</span></span><span>Exclamation</span><span class="check"></span></li>
+          <li><span class="g"><span class="rp">:</span></span><span>Colon</span><span class="check"></span></li>
+        </ul>
+      </article>
+      <article class="tile v-ink w4 filter">
+        <div class="row label"><span>Territories</span><span>Filter the lab</span></div>
+        <div class="segments label" role="radiogroup" aria-label="Territory">
+          <input type="radio" name="bf" id="bf1" class="f1" checked><label for="bf1">Interface</label>
+          <input type="radio" name="bf" id="bf2" class="f2"><label for="bf2">Code</label>
+          <input type="radio" name="bf" id="bf3" class="f3"><label for="bf3">Story</label>
+          <input type="radio" name="bf" id="bf4" class="f4"><label for="bf4">Matter</label>
+          <input type="radio" name="bf" id="bf5" class="f5"><label for="bf5">Thought</label>
+        </div>
+        <p class="lede count c1">1 project — Rules first.</p>
+        <p class="lede count c2">1 note, soon — Many hands.</p>
+        <p class="lede count c3">Nothing yet.</p>
+        <p class="lede count c4">1 project — The bench.</p>
+        <p class="lede count c5">The thread through all of them. Nothing on its own yet.</p>
+      </article>
+      <article class="tile v-line w4"><p class="label">Recruits — 3 on duty</p>
         <ul class="checks"><li class="on">impeccable <span class="ver">4.8.0</span></li><li class="on">emilkowal-animations <span class="ver">cf93c57</span></li><li class="on">chrome-devtools <span class="ver">1.12.0</span></li><li>front-end-dev <span class="ver">to port</span></li></ul></article>
     </div>
   </section>
 
-  <section class="s g58 ev e-yellow" style="--tl: --t8;">
-    <p class="label c1-1 kick">08 — The cells lead, the wordmark signs</p>
-    <h2 class="sg" style="--foot: 0em; --fit: 33; --fit-sm: 38">Mark<span class="rp rp--dot">.</span></h2>
+  <section class="s g58 ev e-blue" style="--tl: --t8;">
+    <h2 class="sg" style="--foot: 0.015em; --fit: 33; --fit-sm: 38">Mark<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t8;">
@@ -422,16 +541,15 @@
     </div>
   </section>
 
-  <section class="s g58 op op-ink">
+  <section class="s g58 op">
     <div class="head label c1-1"><span>At real size, and the favicon</span><span>Reads down to 128</span></div>
     <div class="sizes c1-1"><figure><div class="cells" style="inline-size:256px" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div><figcaption class="label">256</figcaption></figure><figure><div class="cells" style="inline-size:160px" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div><figcaption class="label">160</figcaption></figure><figure><div class="cells" style="inline-size:128px" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div><figcaption class="label">128</figcaption></figure><figure><div class="cells" style="inline-size:96px" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div><figcaption class="label">96</figcaption></figure></div>
     <p class="text c3-1">Under 128 pixels the letters go; the four colours still make a sign. At 16, the cells are redrawn in pixels: 2 × 2 cells of 7, each letter on 5 × 5. This page wears it in its tab.</p>
     <div class="sizes c3-2-3" style="align-self: end"><figure><img class="pixel" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%231e40f9%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3C/svg%3E" width="48" height="48" alt=""><figcaption class="label">48</figcaption></figure><figure><img class="pixel" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%231e40f9%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3C/svg%3E" width="32" height="32" alt=""><figcaption class="label">32</figcaption></figure><figure><img class="pixel" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%231e40f9%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23ffd400%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%227%22%20height%3D%227%22%20fill%3D%22%23eef1f4%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23111111%22/%3E%3C/svg%3E" width="16" height="16" alt=""><figcaption class="label">16</figcaption></figure></div>
   </section>
 
-  <section class="s g58 ev e-blue" style="--tl: --t9;">
-    <p class="label c1-1 kick">09 — One movement, then air</p>
-    <h2 class="sg" style="--fit: 23.5; --fit-sm: 24">Rhythm<span class="rp rp--dot">.</span></h2>
+  <section class="s g58 ev e-yellow" style="--tl: --t9;">
+    <h2 class="sg" style="--foot: 0.222em; --fit: 23.5; --fit-sm: 24">Rhythm<span class="rp rp--dot">.</span></h2>
   </section>
 
   <section class="s g58 op" style="view-timeline-name: --t9;">
@@ -448,7 +566,7 @@
     </div>
   </section>
 
-  <footer class="s g58 op footer op-ink">
+  <footer class="s g58 op footer op-blue">
     <div class="c3-1 colophon-mark"><svg class="mark" viewBox="0 0 728.19 167.19" role="img" aria-label="WOGO" fill="currentColor"><use href="#logo"/></svg></div>
     <dl class="colophon c3-2">
       <dt>Colophon</dt><dd>Display: Rethink Sans 800, self-hosted. Text: the system mono. Halftone: Rig Solid Bold.</dd>

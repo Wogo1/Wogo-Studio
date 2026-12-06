@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planche — des widgets pour faire vivre les surfaces — WOGO</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+  .board-note { grid-column: 2 / 60; max-inline-size: 72ch; display: grid; gap: var(--half); }
+  .board-note b { text-transform: uppercase; letter-spacing: 0.06em; }
+  .bento { grid-auto-flow: dense; }
+  .tall { grid-row: span 2; }
+  .v-line { outline: 1px solid currentColor; outline-offset: -1px; }
+
+  /* Le lecteur : ce qui est sur l'établi, projet par projet, sans script. */
+  .player { justify-content: space-between; }
+  .player .screen { background: var(--ground); color: var(--ink); border-radius: calc(var(--radius) / 2); aspect-ratio: 1; display: grid; place-items: center; overflow: clip; }
+  .player .screen .rp { font-size: min(70cqi, 16rem); line-height: 0; position: static; translate: 0 0.06em; }
+  .player .track-name { display: none; text-align: center; }
+  .player:has(#p1:checked) .t1, .player:has(#p2:checked) .t2, .player:has(#p3:checked) .t3 { display: grid; gap: var(--half); }
+  .player .controls { display: flex; justify-content: center; }
+
+
+  /* Les signes : chaque caractère spécial déjà calé en Rig. */
+  .signs { list-style: none; display: grid; }
+  .signs li { display: grid; grid-template-columns: 2.4rlh 1fr auto; align-items: center; gap: var(--half); padding-block: calc(var(--half) / 2); border-block-start: 1px solid currentColor; }
+  .signs li:last-child { border-block-end: 1px solid currentColor; }
+  .signs .g { font-family: var(--font-rig); font-size: 1.5rlh; line-height: 1; text-align: center; text-transform: none; }
+  .signs .g > * { position: static; inset: auto; translate: none; font-size: 1em; margin: 0; line-height: 1; }
+  .check { inline-size: 1rlh; block-size: 1rlh; border-radius: 50%; outline: 1px solid currentColor; outline-offset: -1px; display: grid; place-items: center; }
+  .check.on { background: currentColor; }
+  .check.on::after { content: ""; inline-size: 0.35rlh; block-size: 0.2rlh; border: solid var(--on, var(--ground)); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -0.05rlh; }
+
+  /* La semaine. */
+
+  /* La palette. */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rlh; }
+  .swatches span { aspect-ratio: 1; border-radius: calc(var(--radius) / 2); outline: 1px solid currentColor; outline-offset: -1px; }
+
+  /* Grille 58 : un interrupteur qui la montre sur la planche. */
+  .grid58 { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 30;
+            background: repeating-linear-gradient(to right, color-mix(in oklch, var(--blue) 14%, transparent) 0 calc(100% / 60 - 1px), transparent 0 calc(100% / 60)); }
+  :root:has(#g58:checked) .grid58 { display: block; }
+
+  /* Le filtre de territoires. */
+  .filter { justify-content: space-between; }
+  .filter .segments { --n: 5; align-self: start; }
+  .filter .count { display: none; }
+  .filter:has(#f1:checked) .c1, .filter:has(#f2:checked) .c2, .filter:has(#f3:checked) .c3, .filter:has(#f4:checked) .c4, .filter:has(#f5:checked) .c5 { display: block; }
+  </style>
+</head>
+<body>
+<div class="grid58" aria-hidden="true"></div>
+<div class="page"><main>
+
+  <section class="s g58 ev e-yellow" style="padding-block-start: 0;">
+    <header class="bar label"><a class="name" href="../index.html">WOGO</a><nav aria-label="Planches"><a href="black-board.html">Noir</a><a href="widgets-live-board.html" aria-current="page">Widgets</a></nav></header>
+    <p class="label c1-1 kick">Planche — 2026-12-06 — des widgets pour faire vivre le sol</p>
+    <h1 class="sg" style="--foot: 0.234em; --fit: 21; --fit-sm: 22">Widgets<span class="rp rp--dot">.</span></h1>
+  </section>
+
+  <section class="s g58 op">
+    <div class="board-note">
+      <p><b>L'idée</b> — le noir quitte le sol (B) ; il revient en objet. Sur une surface blanche, les widgets portent la couleur et les boutons. Chaque widget dit une chose vraie du site : rien d'inventé, tout se met à jour à chaque version.</p>
+      <p><b>La règle</b> — un widget est d'une seule couleur, et son texte prend l'encre ou le blanc selon le fond (2026-12-06). L'encre et le filet peuvent revenir plusieurs fois dans la grille. Plus de widget de progression : pas assez précis pour l'instant.</p>
+    </div>
+
+    <div class="bento">
+
+      <article class="tile v-ink w2 tall player">
+        <div class="row label"><span>On the bench</span><span>Lab</span></div>
+        <div class="screen" aria-hidden="true"><span class="rp rp--sign">&amp;</span></div>
+        <div class="track-name t1 label"><span>Rules first</span><span>Interface — 01 · 4 of 4 photos</span></div>
+        <div class="track-name t2 label"><span>Many hands</span><span>Code — 02 · soon</span></div>
+        <div class="track-name t3 label"><span>The bench</span><span>Matter — 03 · 1 of 4 photos</span></div>
+        <div class="controls"><div class="segments label" role="radiogroup" aria-label="Projet" style="--n: 3">
+          <input type="radio" name="p" id="p1"><label for="p1">01</label>
+          <input type="radio" name="p" id="p2"><label for="p2">02</label>
+          <input type="radio" name="p" id="p3" checked><label for="p3">03</label>
+        </div></div>
+      </article>
+
+      <article class="tile v-blue w4 week">
+        <div class="row label"><span>This week</span><span>2026-12-06</span></div>
+        <p class="figure figure--num"><span class="unit">week</span><span class="rnum">49</span></p>
+        <p class="label">One version a week — v0.8 out today</p>
+      </article>
+
+
+      <article class="tile v-ink w2 tall">
+        <div class="row label"><span>Signs in Rig</span><span>Set</span></div>
+        <ul class="signs label">
+          <li><span class="g"><span class="rp">,</span></span><span>Comma</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--dot">.</span></span><span>Full stop</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--q">?</span></span><span>Question</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--quote">“</span></span><span>Quotes</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp rp--sign">&amp;</span></span><span>Ampersand</span><span class="check on"></span></li>
+          <li><span class="g"><span class="sign">*</span></span><span>Asterisk</span><span class="check on"></span></li>
+          <li><span class="g"><span class="rp">!</span></span><span>Exclamation</span><span class="check"></span></li>
+          <li><span class="g"><span class="rp">:</span></span><span>Colon</span><span class="check"></span></li>
+        </ul>
+      </article>
+
+      <article class="tile v-yellow w2">
+        <div class="row label"><span>Commits</span><span>Since 2026-02-17</span></div>
+        <p class="figure figure--num"><span class="rnum">25</span></p>
+        <ul class="spec label"><li><span>8cdaf88 — v0.8</span><span>12-06</span></li></ul>
+      </article>
+
+      <article class="tile v-line w2">
+        <div class="row label"><span>Grid</span><span>Gerstner</span></div>
+        <p class="figure figure--num"><span class="rnum">58</span><span class="unit">units</span></p>
+        <label class="switch label"><input type="checkbox" id="g58"><span class="track" aria-hidden="true"><span class="knob"><span class="sign">*</span></span></span><span>Show it</span></label>
+      </article>
+
+      <article class="tile v-ink w2">
+        <div class="row label"><span>Palette</span><span>Four values</span></div>
+        <div class="swatches" aria-label="Ground, ink, blue, yellow"><span style="background: var(--ground)"></span><span style="background: var(--ink); outline-color: var(--ground)"></span><span style="background: var(--blue)"></span><span style="background: var(--yellow)"></span></div>
+        <ul class="spec label"><li><span>Ink</span><span>text, cells, tiles — never a surface</span></li></ul>
+      </article>
+
+      <article class="tile v-ink w4 filter">
+        <div class="row label"><span>Territories</span><span>Filter the lab</span></div>
+        <div class="segments label" role="radiogroup" aria-label="Territoire">
+          <input type="radio" name="f" id="f1" checked><label for="f1">Interface</label>
+          <input type="radio" name="f" id="f2"><label for="f2">Code</label>
+          <input type="radio" name="f" id="f3"><label for="f3">Story</label>
+          <input type="radio" name="f" id="f4"><label for="f4">Matter</label>
+          <input type="radio" name="f" id="f5"><label for="f5">Thought</label>
+        </div>
+        <p class="lede count c1">1 project — Rules first.</p>
+        <p class="lede count c2">1 note, soon — Many hands.</p>
+        <p class="lede count c3">Nothing yet.</p>
+        <p class="lede count c4">1 project — The bench.</p>
+        <p class="lede count c5">The thread through all of them. Nothing on its own yet.</p>
+      </article>
+
+    </div>
+  </section>
+
+</main></div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planche — le noir, et le texte blanc sur photo — WOGO</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+  body { background: var(--ground); }
+  .wrap { padding: var(--pair) var(--line) calc(var(--block) * 2); max-inline-size: 1600px; margin-inline: auto; display: grid; gap: var(--pair); font-family: var(--font-mono); font-size: var(--size-text); }
+  .wrap h1, .wrap h2 { font-family: var(--font-display); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .wrap h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+  .wrap h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); margin-block-start: var(--block); }
+  .lede { max-inline-size: 70ch; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--line); align-items: start; }
+  .trio figure { margin: 0; display: grid; gap: var(--half); }
+  .trio img { inline-size: 100%; display: block; border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in oklch, var(--ink) 12%, transparent); }
+  .trio figcaption b { display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+  .scroll { max-block-size: 80vh; overflow: auto; border-radius: 8px; }
+
+  /* Légendes blanches : trois manières de poser du blanc sur n'importe quelle photo. */
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--line); }
+  .shots .col { display: grid; gap: var(--line); align-content: start; }
+  .shot { position: relative; aspect-ratio: 16 / 10; display: grid; overflow: clip; background: var(--ink); margin: 0; }
+  .shot > img { grid-area: 1 / 1; min-inline-size: 0; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .cap { grid-area: 1 / 1; position: relative; z-index: 2; align-self: end; justify-self: center; margin-block-end: var(--line); max-inline-size: calc(100% - 2 * var(--line));
+         font-family: var(--font-mono); font-size: var(--size-text); line-height: 1rlh; color: #fff; text-align: center; }
+  .cap .n { opacity: 0.7; }
+
+  .cw1 .shot::after { content: ""; grid-area: 1 / 1; position: relative; z-index: 1; align-self: end; block-size: 45%; background: linear-gradient(to top, oklch(0 0 0 / 0.55), transparent); }
+  .cw1 .cap { text-shadow: 0 0 1em oklch(0 0 0 / 0.35); }
+
+  .cw2 .cap { padding: calc(var(--half) / 2) var(--half); outline: 1px solid oklch(1 0 0 / 0.8); outline-offset: -1px;
+             background: oklch(0.2 0 0 / 0.35); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); }
+
+  .cw3 .cap { padding: calc(var(--half) / 2) var(--half); background: var(--blue); }
+  .cw3 .sign { font-family: var(--font-rig); font-size: 1.15em; line-height: 0; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p>Planche — 2026-12-06 — studio/black-board.html</p>
+    <h1>Le noir, et le blanc sur photo</h1>
+  </header>
+
+  <p class="lede">Trois états du noir, rejoués sur les vraies pages (accueil en entier, haut de Notes). En B et C, chaque surface noire prend la couleur que ses voisines n'ont pas : jaune d'abord, sinon bleu, sinon le blanc avec un filet. Rien n'est encore changé dans le site.</p>
+
+  <section>
+    <h2>Le noir</h2>
+    <div class="trio">
+      <figure><figcaption><b>A — actuel</b>Le noir est une surface comme les autres : « Now », la chemise Code, le pied de page, le haut de Notes.</figcaption></figure>
+      <figure><figcaption><b>B — le noir quitte le sol</b>Le noir reste pour le texte, la cellule O du logo et les tuiles ; plus jamais une surface pleine page.</figcaption></figure>
+      <figure><figcaption><b>C — le noir sort de la charte</b>B, et l'encre devient un bleu nuit (oklch 0.25 0.10 266). Le texte noir disparaît aussi.</figcaption></figure>
+    </div>
+    <div class="trio" style="margin-block-start: var(--line)">
+      <figure><img src="_shots/black/notes-A.jpeg" alt="Haut de la page Notes, variante A : surface noire."></figure>
+      <figure><img src="_shots/black/notes-B.jpeg" alt="Haut de la page Notes, variante B : surface en couleur."></figure>
+      <figure><img src="_shots/black/notes-C.jpeg" alt="Haut de la page Notes, variante C : surface jaune, texte bleu nuit."></figure>
+    </div>
+    <div class="trio" style="margin-block-start: var(--line)">
+      <figure class="scroll"><img src="_shots/black/index-A.jpeg" alt="Accueil complet, variante A."></figure>
+      <figure class="scroll"><img src="_shots/black/index-B.jpeg" alt="Accueil complet, variante B."></figure>
+      <figure class="scroll"><img src="_shots/black/index-C.jpeg" alt="Accueil complet, variante C."></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Le texte blanc sur photo</h2>
+    <p class="lede">Le cas difficile en haut : le modèle 3D de l'établi, presque blanc. En dessous, une photo chargée et colorée (image d'inspiration, locale, jamais publiée). Le blanc pur ne tient pas seul sur une photo claire : chaque variante dit comment elle le sauve.</p>
+    <div class="trio" style="margin-block-start: var(--line)">
+      <figure><figcaption><b>W1 — blanc nu, ombre portée en bas</b>Un dégradé sombre sur le bas de la photo. Le plus discret ; la photo perd un peu de bas.</figcaption></figure>
+      <figure><figcaption><b>W2 — blanc en encart de verre</b>Filet blanc, flou et voile sombre derrière le texte. L'encart demandé plus tôt, en blanc.</figcaption></figure>
+      <figure><figcaption><b>W3 — blanc sur bande bleue</b>La bande de légende passe du blanc au bleu. Lisible partout, sans toucher la photo.</figcaption></figure>
+    </div>
+    <div class="shots" style="margin-block-start: var(--line)">
+      <div class="col cw1">
+        <figure class="shot"><img src="../Assets/lab/bench/workbench-model.webp" alt=""><figcaption class="cap"><span class="n">[01/04]</span> Model — drawn in 3D before the first cut.</figcaption></figure>
+        <figure class="shot"><img src="_inspi/knobs.webp" alt=""><figcaption class="cap"><span class="n">[02/04]</span> Knobs — a busy, colourful photo.</figcaption></figure>
+      </div>
+      <div class="col cw2">
+        <figure class="shot"><img src="../Assets/lab/bench/workbench-model.webp" alt=""><figcaption class="cap"><span class="n">[01/04]</span> Model — drawn in 3D before the first cut.</figcaption></figure>
+        <figure class="shot"><img src="_inspi/knobs.webp" alt=""><figcaption class="cap"><span class="n">[02/04]</span> Knobs — a busy, colourful photo.</figcaption></figure>
+      </div>
+      <div class="col cw3">
+        <figure class="shot"><img src="../Assets/lab/bench/workbench-model.webp" alt=""><figcaption class="cap"><span class="sign">*</span> <span class="n">[01/04]</span> Model — drawn in 3D before the first cut.</figcaption></figure>
+        <figure class="shot"><img src="_inspi/knobs.webp" alt=""><figcaption class="cap"><span class="sign">*</span> <span class="n">[02/04]</span> Knobs — a busy, colourful photo.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

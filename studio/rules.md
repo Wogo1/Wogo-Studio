@@ -77,11 +77,13 @@ Un vide qui n'est qu'un padding autour d'un contenu centré est interdit.
 
 Le texte obéit à la grille sans exception. **Un seul élément par écran** a le droit d'en sortir : pleine largeur, débord hors marge, mot coupé par le bord.
 Sans grille stricte, la rupture ne se voit pas. Sans rupture, la grille ne se sent pas.
-Le mot d'une surface-événement n'est jamais coupé par le bord (2026-12-05, « je n'aime pas le texte coupé comme ça ») : il pose sur le bord, juste à la limite : son encre la plus basse (jambage, virgule, ou ligne de base s'il n'en a pas) touche le bord sans être rognée (« je préfère qu'il pose sur le bottom juste à la limite »). Le bord, c'est le haut de la surface qui suit (un rayon au-dessus du pied).
+Le mot d'une surface-événement n'est jamais coupé par le bord (2026-12-05, « je n'aime pas le texte coupé comme ça ») : il pose sur le bord, juste à la limite : son encre la plus basse (jambage, virgule, ou ligne de base s'il n'en a pas) touche le bord sans être rognée (« je préfère qu'il pose sur le bottom juste à la limite »). Le bord, c'est le haut de la surface qui suit (un rayon au-dessus du pied). Le pied se calcule, il ne se devine pas (2026-12-06) : l'encre la plus basse du mot, glyphe par glyphe — courbes 0,012 em, point et « ? » Rig 0,013 em, virgule Rig 0,145 em, y et p 0,22 em, g 0,232 em (`studio/tools/foot.py`). Dans un projet, sans recouvrement, le pied ne compte pas le rayon.
 
 ## VI. Le petit texte fait la structure, le grand porte la voix
 
 Légendes, métadonnées, numéros, dates, versions : en mono, dans une colonne de marge dédiée, toujours à la taille Texte.
+
+**Pas de surtitre** (2026-12-06, interdit) : jamais de petite ligne en capitales posée au-dessus d'un titre, d'un énoncé ou d'un mot supergraphic (« A creative lab, in public — v0.8 », « 02 — Karl Gerstner… »). Ce projet est aussi une exploration front-end contre le slop, et ce surtitre est « la pire signature IA possible ». Le titre arrive seul. Ce que disait le surtitre va ailleurs (l'en-tête mono de la section qui suit, un widget) ou disparaît. Les étiquettes de tuile, de widget et d'intercalaire restent : elles nomment l'objet, elles ne coiffent pas un titre.
 Rien entre le petit et le grand. Les chiffres importants sont des objets display, accompagnés d'une seule ligne de légende.
 
 ## VII. La ponctuation a une grammaire
@@ -143,8 +145,13 @@ Aucun glyphe n'a de couleur propre, Rig compris (tranché le 2026-11-30).
 - **Feuille** (pleine largeur) : une feuille colorée par écran, au plus.
 - **Objet** : une couleur par objet, chaque valeur au plus une fois par groupe, l'encre comprise (tranché le 2026-12-02 : « non, une fois ») (pile d'intercalaires, grille de tuiles). La limite d'une surface par écran ne s'applique pas aux objets. Les objets restent séparés par ½ ligne de sol, le premier plomb.
 - **Structure** : toujours à l'encre, jamais colorée.
+- **Widget** (2026-12-06, planche `widgets-live-board.html` ; « j'aimais bien les widgets avec l'encre noire ou blanche suivant le fond ») : une tuile qui montre une donnée vraie du site, avec ses boutons. Monochrome : une seule couleur de fond (bleu, jaune, encre, ou sol avec filet), et tout son texte, chiffres Rig compris, prend l'encre ou le sol selon ce fond. Dans une grille de widgets, l'encre et le filet peuvent revenir plusieurs fois ; le bleu et le jaune restent une fois par groupe. Pas de widget de progression pour l'instant (« pas très précis »).
 
-**Deux surfaces qui se suivent n'ont jamais la même couleur** (2026-12-03, « attention à deux surfaces qui se répètent directement en terme de couleur, ça n'est pas bon »). Vaut pour toute jointure : événement → ouverte, ouverte → événement, et deux surfaces ouvertes à la suite. Une surface ouverte peut donc être sur le sol ou sur l'encre ; quand deux surfaces ouvertes se suivent, elles alternent sol et encre, et la seconde monte sur la première avec ses coins arrondis, sans animation. Sur une surface encre, une tuile ou une case encre prend le sol (ou un filet) : chaque valeur reste visible et une seule fois.
+**Deux surfaces qui se suivent n'ont jamais la même couleur** (2026-12-03, « attention à deux surfaces qui se répètent directement en terme de couleur, ça n'est pas bon »). Vaut pour toute jointure : événement → ouverte, ouverte → événement, et deux surfaces ouvertes à la suite. 
+
+**L'encre n'est jamais une surface** (2026-12-06, planche `black-board.html`, variante B : « je crois que le noir ne doit pas être une couleur de sol… sur les photos je préfère vraiment du texte blanc et les surfaces noires de la charte sont celles que j'aime le moins »). L'encre reste pour le texte, la cellule O, les tuiles et les widgets ; plus jamais une feuille pleine page, ni un intercalaire. Les surfaces colorées sont bleues ou jaunes.
+
+**Toujours le blanc entre deux couleurs** (2026-12-06, « un passage par le blanc entre chaque surface de couleur ») : couleur, sol, couleur, sol. Deux surfaces ouvertes qui se suivent se fondent en une seule feuille de sol, sans couture (`.op + .op`). Le pied de page prend la couleur que la page n'a pas en dernier (`.op-blue`, `.op-yellow`). Ce qui se trouvait sur une surface encre entre deux couleurs passe sur le sol voisin ; une tuile sol y prend un filet.
 
 **Les intercalaires de projets** (2026-12-05) : sur la home et dans le lab, chaque projet est un intercalaire, et sa couleur se choisit pour le projet (« la couleur qui s'applique le mieux à chaque projet »), pas seulement par territoire. C'est l'éditeur (`.claude/skills/wogo-editor`) qui la propose. Contrainte : jamais la même couleur que l'intercalaire voisin. Le tableau ci-dessous reste la valeur par défaut des territoires.
 
@@ -153,7 +160,7 @@ La couleur d'un objet est fixée par son territoire, la même sur toutes les pag
 | Territoire | Couleur |
 |---|---|
 | Interface | bleu |
-| Code | encre |
+| Code | encre (tuile) ; intercalaire sol avec filet, l'encre n'étant plus une surface (2026-12-06) |
 | Story | jaune |
 | Matter | sol, avec un filet |
 | Thought | sol, filet en pointillé (le fil, pas un territoire) |
@@ -188,13 +195,15 @@ Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la r�
 **Le verbe : le recul (passage B).** Une surface-événement reste fixée à l'écran, puis recule sous la surface qui la suit : plus petite (0,9), plus sombre, ses coins s'arrondissent. Elle est pilotée par l'entrée de la surface suivante.
 
 **Le rythme : deux sortes de surfaces qui alternent.** L'enchaînement systématique des passages est trop (« too much ») : il faut au moins une surface fixe entre deux passages animés, pour que le contenu respire.
-- **Surface-événement** — exactement un écran (`100svh`), coupée par ses bords. Elle porte un seul mot supergraphic, entier, posé juste à la limite du bord bas (son encre la plus basse touche le bord) ; jamais coupé par le bord (2026-12-05, « je n'aime pas le texte coupé comme ça »). Couleur pleine (bleu, encre ou jaune ; une par écran, VIII). Elle se fixe, puis recule.
+- **Surface-événement** — exactement un écran (`100svh`), coupée par ses bords. Elle porte un seul mot supergraphic, entier, posé juste à la limite du bord bas (son encre la plus basse touche le bord) ; jamais coupé par le bord (2026-12-05, « je n'aime pas le texte coupé comme ça »). Couleur pleine (bleu ou jaune ; une par écran, VIII ; l'encre n'est plus une surface depuis le 2026-12-06). Elle se fixe, puis recule.
 - **Surface ouverte** — sur le sol, au moins `120svh` sur ordinateur. Elle défile normalement, sans animation, comme du papier. Elle porte le texte et les tuiles.
 - Toujours un défilement simple entre deux passages B : événement → recul → ouverte → défilement → événement → recul → ouverte…
 
 **Le hero** (2026-12-05, d'après `page-rhythm.html`) : la première surface d'une page d'accueil est une surface-événement sur le sol, qui porte les cellules en tête et une intro (énoncé, chapeau) au lieu d'un mot supergraphic. Elle se fixe et recule comme les autres. C'est la seule exception à « une couleur, un mot ».
 
-**Les tuiles vivent seulement sur les surfaces ouvertes.** Jamais sur une surface-événement. La coupe en bas de tuile (un mot dont le jambage est absorbé par le bord de la tuile) reste rare : une fois par page.
+**Les tuiles vivent seulement sur les surfaces ouvertes.** Jamais sur une surface-événement. La coupe en bas de tuile (un mot dont le jambage est absorbé par le bord de la tuile) reste rare : une fois par page. Géométrie exacte (2026-12-06, « typography ne touche pas vraiment le bottom ») : la ligne de base pose sur le bord, tout le jambage disparaît ; jamais une lettre à moitié rognée qui flotte au-dessus.
+
+**Les astérisques tournent** (2026-12-06, « il manque encore des boutons et des astérisques qui tournent ») : seule exception au mouvement entre surfaces. L'astérisque Rig d'un bouton tourne lentement sur lui-même (un tour en 12 s), autour du centre de son encre mesuré (0,228 em, 0,452 em) ; quand le bouton glisse ou bascule, il roule d'un tour. Rien d'autre ne bouge dans une surface.
 
 **Mouvement réduit** (`prefers-reduced-motion`) : rien n'est fixé à l'écran. Chaque surface chevauche la précédente d'un rayon : l'état final du passage, en place, dessiné, pas une désactivation.
 
@@ -242,12 +251,12 @@ Le logo (contour + extrusion halftone) est de la même famille que les lettres R
 
 **Du mono par-dessus l'image, c'est tout** (2026-12-05 : « du hyper simple, du texte mono par-dessus les images et c'est tout ; l'identité de WOGO sur les pages sera déjà assez forte »).
 - Sur une image, le texte est du mono à la taille texte : légende, coordonnée, date, matériau, ligne de commande, version. Jamais de display sur une photo, jamais de signe Rig, jamais de grande taille. L'image porte l'émotion ; le mono la documente, comme un fichier qu'on inspecte.
-- Pas de voile, pas de dégradé, pas d'ombre portée sur le texte. On choisit l'encre du texte (sol ou encre) d'après la photo ; si aucune ne se lit, on recadre ou on change de photo.
+- Sur une photo, le texte est blanc, porté par une ombre (2026-12-06, planche `black-board.html`, W1 : « c'est blanc avec ombre portée ») : un dégradé sombre sur le bas de la photo (45 % de la hauteur, jusqu'à 60 % de noir) et une ombre douce sur la lettre. Remplace « pas de voile, pas de dégradé, pas d'ombre portée ».
 - Le texte se pose sur la grille, au retrait de l'objet : une ligne en haut, une à trois lignes en bas. Plus d'air en haut qu'en bas, comme les tuiles.
 - Une photo est un objet (arrondie au rayon, posée sur une surface ouverte) ou une surface entière (bord à bord, coins supérieurs arrondis comme toute surface ; carrée dans un projet). Jamais deux photos-surfaces à la suite, sauf dans un projet (voir « Le projet »).
 - Sans photo d'atelier, on montre de vraies images du travail : captures de planches, de pages, d'écrans. Jamais d'image d'illustration ou de banque d'images.
 - Exception de lisibilité : une capture d'écran réduite à la largeur d'un téléphone ne peut plus porter de texte ; sur écran étroit, sa légende passe sous l'image (classe `.screen`). Une vraie photo garde son mono par-dessus.
-- Légende recentrée (2026-12-06 : « la typo mono sur les photos est étendue, il faut la recentrer ») : sur une photo pleine page, une seule ligne de mono, centrée en bas, sur un bandeau carré couleur du fond : `[01/04] Quoi — une phrase.` Plus de texte étalé d'un bord à l'autre.
+- Légende recentrée (2026-12-06 : « la typo mono sur les photos est étendue, il faut la recentrer ») : sur une photo pleine page, une seule ligne de mono, centrée en bas, en blanc sur l'ombre portée (plus de bandeau depuis le 2026-12-06) : `[01/04] Quoi — une phrase.` Plus de texte étalé d'un bord à l'autre.
 
 ## Le projet
 
