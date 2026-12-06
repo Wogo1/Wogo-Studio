@@ -188,6 +188,12 @@ Détails de l'objet (planche `widget-board.html`) :
 - Mono en capitales espacées (`.label`) pour les étiquettes techniques : statut, onglets, tickets.
 - **Plus d'air en haut qu'en bas** (2026-12-03, « attention aux grands vides dans le bas des tuiles »). Dans une tuile, l'étiquette tient le haut ; tout le reste est calé vers le bas, et le vide se met entre les deux. Jamais de grand vide sous le contenu. La coupe du jambage par le bord bas d'une tuile (validée, une fois par page) en est le cas extrême. Les intercalaires suivent la même règle : numéro et note de pied en haut, voix et note en bas.
 
+**Le bouton** (2026-12-06, « les éléments s'empilent de trop près, il faut faire respirer tout ça »). Bouton glissant (`.slide`), interrupteur (`.switch`) et sélecteur (`.segments`) sont des objets à part entière, pas du texte : ils ont leurs propres mesures et ne se calent jamais sur la boîte d'une ligne de texte.
+- **Hauteur : 2 lignes** (48px). La pastille (`--knob`) fait 1,5 ligne, posée à ¼ de ligne du contour (`--knob-inset`) ; le rayon est la demi-hauteur, soit 1 ligne.
+- **Dedans** : l'étiquette est à 1 ligne de la pastille et à 1 ligne du bout (le retrait égale le rayon, comme tout objet arrondi). Au survol, pastille et étiquette échangent leurs côtés, les mesures restent les mêmes. Dans un sélecteur, chaque segment a 1 ligne de chaque côté de son texte. Dans un interrupteur, 1 ligne entre le rail et son étiquette.
+- **Autour** : l'air se mesure **au contour** du bouton, jamais à son texte. 1 ligne entre l'encre du texte qui précède et le contour (règle II, légende → objet) ; 1 ligne entre le contour et le bord de la tuile (le retrait). Le paragraphe qui porte un bouton n'est pas rogné (`text-box`) : sinon sa boîte se réduit à la capitale, le bouton déborde, et il ne reste que 8px.
+- Une étiquette de piste au-dessus d'un bouton (lecteur) se rogne à l'encre : ½ ligne entre deux étiquettes, 1 ligne entre la dernière et le bouton.
+
 ## X. Un seul mouvement : le passage entre surfaces
 
 Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la référence `page-rhythm.html`). Le mouvement ne fait pas apparaître les éléments : il se joue **entre deux surfaces**, au défilement, en CSS natif (`animation-timeline`, `view()`), sans script.
