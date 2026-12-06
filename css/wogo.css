@@ -54,6 +54,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 header.bar > :nth-child(1) { grid-column: 2 / 20; font-weight: 700; text-decoration: none; }
 header.bar > :nth-child(2) { grid-column: 22 / 60; display: flex; justify-content: end; gap: var(--pair); text-align: start; }
 .bar nav a { text-decoration: none; }
+.bar .home { align-self: center; justify-self: start; inline-size: 2rlh; }
+.home-cells { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2rlh / 24); }
+.home-cells > * { aspect-ratio: 1; border-radius: 12.5%; display: grid; place-items: center; padding: 12.5%; }
+.home-cells .v-ground { outline: 1px solid var(--ink); outline-offset: -1px; color: var(--ink); }
+.e-yellow .home-cells .v-yellow, .e-blue .home-cells .v-blue { outline: 1px solid currentColor; outline-offset: -1px; }
 .bar nav a[aria-current] { text-decoration: underline; }
 
 /* Hero: the cells lead (Le logo). */
@@ -108,10 +113,11 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .spec .msg { flex: 1; }
 .quote { display: grid; gap: var(--line); margin: 0; }
 
-/* Project dividers: folders pinned and piled like an index; the colour is chosen for the project (VIII). */
+/* Project dividers: folders pinned and piled like an index; the colour is chosen for the project (VIII).
+   Every folder climbs to the same top, its tab beside the others, as soon as it reaches it. */
 .dividers { display: grid; padding-block-start: var(--tab); }
 .divider {
-  position: sticky; inset-block-start: calc(var(--i) * var(--tab) + var(--tab)); min-block-size: 70svh; margin-block-start: var(--tab);
+  position: sticky; inset-block-start: var(--tab); min-block-size: 70svh; margin-block-start: var(--tab);
   container-type: inline-size; background: var(--ground); color: var(--ink); outline: 1px solid currentColor; outline-offset: -1px;
   border-radius: 0 var(--radius) var(--radius) var(--radius); padding: var(--inset);
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto; column-gap: var(--half);
@@ -237,7 +243,7 @@ p:has(> .slide) { display: flex; text-box: none; }
 
 /* Footer: the wordmark signs. */
 .footer { row-gap: var(--pair); }
-.colophon-mark { align-self: end; }
+.colophon-mark { align-self: end; inline-size: 72%; }
 .colophon { line-height: 1rlh; margin: 0; }
 .colophon dt { font-weight: 700; }
 .colophon dd { margin: 0; }
@@ -266,6 +272,7 @@ p:has(> .slide) { display: flex; text-box: none; }
   header.bar { row-gap: var(--half); }
   header.bar > :nth-child(2) { grid-column: 2 / 60; justify-content: flex-start; flex-wrap: wrap; align-content: start; column-gap: var(--line); row-gap: 0; }
   .sg { font-size: calc(var(--fit-sm, var(--fit)) * 1cqi); }
+  .divider { inset-block-start: calc(var(--i) * var(--tab) + var(--tab)); }
   .divider .tab { inline-size: calc(100cqi / 3); inset-inline-start: calc(var(--i) * 100cqi / 6); }
   .divider .voice { --fit: 17; }
   .divider .note, .divider .go { grid-column: 1 / -1; }

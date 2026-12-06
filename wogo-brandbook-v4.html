@@ -185,7 +185,7 @@
 
     /* 07 — dividers: folders, pinned, piled like an index; number on top, voice and note on the foot */
     .dividers { display: grid; padding-block-start: var(--tab); }
-    .divider { position: sticky; inset-block-start: calc(var(--i) * var(--tab) + var(--tab)); min-block-size: 64svh; margin-block-start: var(--tab);
+    .divider { position: sticky; inset-block-start: var(--tab); min-block-size: 64svh; margin-block-start: var(--tab);
       container-type: inline-size; background: var(--ground); color: var(--ink); outline: 1px solid currentColor; outline-offset: -1px;
       border-radius: 0 var(--radius) var(--radius) var(--radius); padding: var(--inset); display: grid; grid-template-rows: auto 1fr auto auto; }
     .divider:first-child { margin-block-start: 0; }
