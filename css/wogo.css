@@ -2,7 +2,7 @@
    Components validated in wogo-brandbook-v4.html and studio/rules.md: surfaces in rhythm (X), objects on them (IX),
    colour by surface and by object (VIII), Gerstner's 58 units (I), mono over photos (Images). */
 
-:root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
+:root { --radius: 1rlh; --inset: 1.5rlh; --tab: 2rlh; }
 html { background: var(--ground); }
 
 .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -84,7 +84,8 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .tile > * { text-box: trim-both cap alphabetic; }
 :is(.tile, .divider) > :is(.row, .meta-row, .tab) > * { text-box: trim-both cap alphabetic; }
 .crop { margin-block-end: calc(-1 * var(--inset)); white-space: nowrap; }
-.tile > :first-child { margin-block-end: auto; }
+.tile > :first-child { margin-block-end: auto; padding-block-end: var(--line); }
+.tile > .label, .player .track > span { text-wrap: balance; }
 .tile .row { display: flex; justify-content: space-between; gap: var(--line); }
 .tile .figure { margin-block: 0; }
 .v-blue   { background: var(--blue);   color: var(--ground); }
@@ -126,7 +127,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 
 /* Buttons: a pill track and a Rig asterisk that slides end to end (2026-12-06, after the « Studio⁹⁹ » slider).
    Le bouton (rules.md IX): its own object. Two lines high, the knob a quarter line inside the outline, the label one line
-   from the knob and one line from the end (inset = radius). Around it, a line of air measured from the outline, never from its text. */
+   from the knob and one line from the end (inset = radius). Around it, air measured from the outline, never from its text: two lines above, the inset below. */
 :root { --knob: 1.5rlh; --knob-inset: 0.25rlh; --control: calc(var(--knob) + 2 * var(--knob-inset)); --ease-slide: cubic-bezier(0.23, 1, 0.32, 1); }
 .sign { font-family: var(--font-rig); font-size: 2.6em; line-height: 0; -webkit-text-stroke: 0.003em currentColor; translate: 0 0.16em; }
 
@@ -142,8 +143,9 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .slide:active { background: currentColor; }
 .slide:active > * { color: var(--on, var(--ground)); }
 p:has(> .slide) { display: flex; text-box: none; }
+.tile > :is(p:has(> .slide), .switch) { margin-block-start: var(--line); }
 .player .track > span { text-box: trim-both cap alphabetic; }
-.player .track > .slide { margin-block-start: var(--half); }
+.player .track > .slide { margin-block-start: calc(var(--pair) - var(--half)); }
 
 .switch { position: relative; display: inline-flex; align-items: center; gap: var(--line); cursor: pointer; }
 .switch input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
@@ -247,7 +249,7 @@ p:has(> .slide) { display: flex; text-box: none; }
   .divider .tab { inline-size: calc(100cqi / 3); inset-inline-start: calc(var(--i) * 100cqi / 6); }
   .divider .voice { --fit: 17; }
   .divider .note, .divider .go { grid-column: 1 / -1; }
-  .divider .go { grid-row: 5; justify-self: start; margin-block-start: var(--line); }
+  .divider .go { grid-row: 5; justify-self: start; margin-block-start: var(--pair); }
   .photo-surface { aspect-ratio: 4 / 5; }
   .photo-object { aspect-ratio: 4 / 3; }
   /* A screen capture shrunk to a phone cannot carry text over it: its caption steps under the picture. */
