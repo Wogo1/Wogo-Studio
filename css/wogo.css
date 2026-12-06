@@ -65,6 +65,15 @@ header.bar > :nth-child(2) { grid-column: 22 / 60; display: flex; justify-conten
 .cells > * { aspect-ratio: 1; border-radius: 12.5%; display: grid; place-items: center; padding: 12.5%; }
 .cells .v-ground { outline: 1px solid var(--ink); outline-offset: -1px; color: var(--ink); }
 
+/* v0.11 — dérogation to X: the hero light (js/hero-light.js). The faces stay the vector letters; at rest, the SVG. */
+.light-pre .hero .cells > *, .light-pre .hero .intro, .light-pre .hero .bar { visibility: hidden; }
+.light-on .hero .cells > * { position: relative; }
+.light-on .hero .cells .mark { position: relative; z-index: 1; opacity: 1; transition: opacity .3s cubic-bezier(.3,.6,.2,1); }
+.light-on .hero .cells canvas { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0s .32s; }
+.light-on .hero .cells > .live .mark { opacity: 0; transition: none; }
+.light-on .hero .cells > .live canvas { opacity: 1; transition: none; }
+.light-on .hero .cells > .v-ground::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ink); pointer-events: none; }
+
 /* Open surfaces: a head line, then text on its columns, then the objects. */
 .head { display: flex; justify-content: space-between; align-items: baseline; }
 .head h2 { font: inherit; letter-spacing: inherit; text-transform: inherit; margin: 0; }

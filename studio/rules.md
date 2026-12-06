@@ -220,6 +220,13 @@ Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la r�
 
 Le mouvement au survol ne joue qu'avec un vrai pointeur (`hover: hover` et `pointer: fine`). Chaque règle passe `studio/tools/motion-audit.js` (les règles d'Emil Kowalski lues sur la feuille de style vivante) avant d'arriver sur une page.
 
+**La lumière du hero** (dérogation v0.11, 2026-12-06, règle XII ; planche `studio/hero-board-c.html`, comparée à `hero-boards.html` : « la C est incroyable »). Le paramètre changé est le verbe du mouvement, sur une seule surface : le hero de l'accueil. Les faces des lettres restent le vecteur du logo ; seule l'extrusion en trame bouge, comme l'ombre d'une lumière (`js/hero-light.js`, Canvas 2D, GSAP + SplitText depuis jsDelivr, versions figées).
+- Intro : les cellules se déplient, le soleil se lève, les extrusions s'allongent, tournent et se posent à l'angle dessiné ; l'énoncé et le chapeau montent ligne à ligne.
+- Le pointeur est la lumière, **seulement au-dessus du bloc des quatre cellules** (« il faut que le logo se stabilise quand on sort le curseur de l'espace des 4 carreaux »). Hors du bloc, les extrusions reviennent à l'angle dessiné et le SVG reprend la place : au repos, le logo est toujours le logo.
+- Au défilement, le soleil se couche (ombres longues) pendant le recul.
+- Écartés pour cette version : le verre en 3D (« le glass effect sur un logo en flat design altère la qualité de la typo »), la trame en particules, la construction suisse (A) et la résolution en pixels (B).
+- Écart assumé avec la stack (« JS seulement si nécessaire ») et avec « rien d'autre ne bouge dans une surface » : limité au hero de l'accueil.
+
 **Mouvement réduit** (`prefers-reduced-motion`) : rien n'est fixé à l'écran. Chaque surface chevauche la précédente d'un rayon : l'état final du passage, en place, dessiné, pas une désactivation.
 
 **Abandonnés** (2026-12-03) : les verbes d'apparition des éléments — la coupe, la levée, la trame (« je préférais le parallax d'une surface à l'autre plutôt que l'apparition des encarts ») ; le glissement par-dessus (A) et le rideau (C) ; l'enchaînement systématique de toutes les surfaces en passage B.

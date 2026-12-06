@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOGO — trois heros</title>
+<link rel="stylesheet" href="system.css">
+<style>
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-mono); font-size: 15px; line-height: 24px; }
+  main { padding: 48px calc(100vw / 14); display: grid; gap: 72px; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 6vw, 88px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; }
+  .board { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 32px; align-items: end; }
+  .frame { position: relative; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; outline: 1px solid var(--ink); outline-offset: -1px; }
+  .frame iframe { position: absolute; inset: 0; inline-size: 1440px; block-size: 900px; border: 0; transform-origin: 0 0; }
+  .label { text-transform: uppercase; letter-spacing: 0.06em; display: flex; justify-content: space-between; border-block-start: 1px solid var(--ink); padding-block-start: 12px; margin: 0 0 12px; }
+  .board p { margin: 0 0 12px; }
+  .acts { display: flex; gap: 12px; margin-block-start: 24px; }
+  .acts a, .acts button { font: inherit; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 24px; padding: 6px 16px; cursor: pointer; text-decoration: none; }
+  .acts a:hover, .acts button:hover { background: var(--ink); color: var(--ground); }
+  @media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trois heros, un logo plat</h1>
+
+  <section class="board">
+    <div class="frame"><iframe src="hero-board-a.html" title="Hero A" loading="lazy"></iframe></div>
+    <div>
+      <p class="label"><span>A — Construction suisse</span><span>GSAP</span></p>
+      <p>La grille de 58 unités se trace, une feuille pliée en quatre se déplie (couleurs dedans, versos blancs), les lettres montent dans leurs cases.</p>
+      <p>Survol : la case s'enfonce comme du papier pressé. Clic : elle se retourne. Défilement : la feuille se replie derrière le W.</p>
+      <div class="acts"><button data-replay>Rejouer</button><a href="hero-board-a.html" target="_blank">Plein écran</a></div>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="frame"><iframe src="hero-board-b.html" title="Hero B" loading="lazy"></iframe></div>
+    <div>
+      <p class="label"><span>B — Résolution</span><span>WebGL2</span></p>
+      <p>Le logo naît du favicon en pixels et gagne en définition par paliers qui s'accélèrent (7 → 28 → 56 → 112 → 224 px), puis passe au vrai vecteur.</p>
+      <p>Survol : une loupe qui repixelise. Clic : un anneau de pixels. Défilement : les pixels tombent en colonnes.</p>
+      <div class="acts"><button data-replay>Rejouer</button><a href="hero-board-b.html" target="_blank">Plein écran</a></div>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="frame"><iframe src="hero-board-c.html" title="Hero C" loading="lazy"></iframe></div>
+    <div>
+      <p class="label"><span>C — La lumière</span><span>Canvas 2D</span></p>
+      <p>Les faces restent plates ; l'extrusion tramée des lettres est recalculée à chaque image. Le soleil se lève, les extrusions s'allongent, tournent et se posent à l'angle dessiné.</p>
+      <p>Survol : le curseur est la lumière, les extrusions partent à l'opposé, comme un cadran solaire. Défilement : le soleil se couche.</p>
+      <div class="acts"><button data-replay>Rejouer</button><a href="hero-board-c.html" target="_blank">Plein écran</a></div>
+    </div>
+  </section>
+</main>
+<script>
+  const fit = () => document.querySelectorAll('.frame').forEach(f => { f.querySelector('iframe').style.transform = `scale(${f.clientWidth / 1440})`; });
+  addEventListener('resize', fit); fit();
+  document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => {
+    const i = b.closest('.board').querySelector('iframe'); i.src = i.src;
+  }));
+</script>
+</body>
+</html>

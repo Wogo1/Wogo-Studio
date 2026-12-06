@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — hero board B, résolution</title>
+  <meta name="description" content="WOGO is Germain Ozer's creative lab, in public: interface, code, story and matter, one version a week, in native HTML and CSS.">
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>try{var c=document.createElement('canvas').getContext('webgl2');if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('hb');setTimeout(function(){if(!d.classList.contains('hb-go'))d.classList.remove('hb')},3500);}}catch(e){}</script>
+<style>/* Hero board B — résolution. The logo climbs from the favicon's pixels to the vector; WebGL lives only while it moves. */
+.hb-gl { position: fixed; inset: 0; inline-size: 100vw; block-size: 100vh; z-index: 40; pointer-events: none; display: block; visibility: hidden; }
+html.hb:not(.hb-rest) .hero .cells > * { opacity: 0; }
+html.hb .hero .intro, html.hb .hero .bar { visibility: hidden; }
+html.hb .hero .cells { cursor: crosshair; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="w-line" d="M41.82,144.2L0,2.77h36.17l25.77,20.51,7.73,30.13L83.25,2.77h41.82l25.67,20.51,8.33,30.72,12.98-51.24h35.58l17.84,21.11-41.72,140.93h-30.23l-20.51-20.51-17.15-58.47-23.19,78.99h-30.23l-20.61-20.61ZM73.34,141.52l31.22-107.03,31.22,107.03h28.64L204.26,6.34h-29.43l-24.98,99.11L123.09,6.34h-37.06l-26.76,99.11L34.19,6.34H4.76l39.94,135.18h28.64ZM67.69,60.55l-8.92-35.28-20.02-16.05,20.71,82.16,8.22-30.82ZM90.48,159.96h-.99v-3.07h1.88l1.19-3.96h-3.17v-3.07h3.17v2.87l.99-3.27h-.69v-3.17h1.59l1.19-3.87h-2.78v-3.27h3.27v1.39l.5-1.58h-.3v-3.37h1.29l.99-3.67h-2.38v-3.47h3.47v-3.47h-3.47v3.47h-3.47v-3.57h3.37v-3.37h-3.37v3.37h-3.57v-3.57h3.37v-3.37h-3.37v3.37h-3.57v-3.47h3.47v-3.37h-3.47v3.37h-1.79l-.99,3.57h2.78v3.37h-3.37v-1.39l-.5,1.58h.2v3.27h-1.09l-1.19,3.87h2.28v3.17h-3.17l-.4,1.39v2.08h-.59l-1.19,4.06h1.69v2.97h-1.59l2.18,2.58v-1.98h2.97v2.97h-2.08l2.58,3.07v-2.58h3.07v2.97h-2.68l7.23,8.62.5-1.49ZM157.28,61.15l-9.71-35.88-19.92-15.96,22,82.06,7.63-30.23ZM181.17,161.25l.59-2.08h-1.88v-2.58h2.58v.3l2.48-8.23h-1.58v-2.77h2.38l2.28-7.73h-1.29v-2.87h2.08l2.28-7.73h-.89v-2.97h1.78l1.19-4.06h-2.97v-2.97h3.07v2.78l.99-3.27h-.59v-3.07h1.49l1.19-3.96h-2.68v-3.17h3.17v1.39l.5-1.69h-.2v-3.27h1.19l1.09-3.77h-2.28v-3.37h3.27l.2-.69v-2.87h.89l.99-3.57h-1.88v-3.47h2.97l.5-1.78v-1.78h.5l1.09-3.57h-1.59v-3.47h-3.57v-3.57h-3.47v-3.57h3.47v-3.47h-3.47v3.47h-3.57v-3.47h-2.58l-.89,3.17v.3h-.1l-1.09,3.57h1.09v3.47h-2.08l-1.09,3.67h3.17v3.37h-3.37v-2.68l-.89,2.87h.69v3.27h-1.59l-1.19,3.77h2.78v3.27h-3.27v-1.49l-.59,1.88h.3v3.07h-1.19l-1.19,3.96h2.28v3.07h-3.07v-.3l-.5,1.68v2.18h-.59l-1.29,4.06h1.88v2.97h-2.77l-.79,2.87v.59h-.2l-1.19,4.16h1.39v2.88h-2.28l-2.28,7.83h.89v2.68h-1.68l-2.38,7.93h.5v2.58h-1.19l2.18,2.48v-1.49h2.58v2.58h-1.68l2.58,3.07v-2.08h2.58v2.58h-2.08l7.73,9.12h.2ZM206.74,74.82l.79-2.87v-.59h-3.47v-3.47h-3.47v3.47h3.47v3.47h2.68Z"/><path id="w-dots" d="M78.79,139.24h3.17v3.07h-3.17v-3.07ZM82.26,128.54h3.27v3.27h-3.27v-3.27ZM82.26,135.68h3.27v3.17h-3.27v-3.17ZM82.36,142.71h3.07v3.17h-3.07v-3.17ZM85.53,114.27v-2.08l-.59,2.08h.59ZM85.73,124.97h3.37v3.37h-3.37v-3.37ZM85.83,132.11h3.27v3.27h-3.27v-3.27ZM85.83,139.14h3.17v3.27h-3.17v-3.27ZM85.92,146.28h3.07v3.07h-3.07v-3.07ZM85.92,153.42h2.97v2.97h-2.97v-2.97ZM88.9,110.6v-3.07h-1.98l-.89,3.07h2.87ZM88.8,103.37v-2.28l-.69,2.28h.69ZM92.47,114.17v-3.17h-3.17v3.17h3.17ZM89.29,128.44h3.37v3.47h-3.37v-3.47ZM89.29,135.58h3.27v3.27h-3.27v-3.27ZM89.39,142.71h3.17v3.17h-3.17v-3.17ZM92.37,106.93v-2.87h-2.87v2.87h2.87ZM92.17,99.7v-2.58h-2.18l-.4,1.19v1.39h2.58ZM92.07,92.56v-2.58l-.79,2.58h.79ZM92.76,132.01h3.47v3.37h-3.47v-3.37ZM96.03,117.64v-3.07h-3.17v3.07h3.17ZM95.83,110.5v-2.87h-2.87v2.87h2.87ZM95.74,103.27v-2.58h-2.58v2.58h2.58ZM95.64,96.13v-2.38h-2.38v2.38h2.38ZM95.44,88.9v-2.08h-2.08v2.08h2.08ZM95.34,81.66v-1.78h-.4l-.5,1.78h.89ZM99.5,121.21v-3.07h-3.07v3.07h3.07ZM99.4,113.97v-2.78h-2.88v2.78h2.88ZM99.3,106.84v-2.58h-2.68v2.58h2.68ZM99.11,99.6v-2.28h-2.28v2.28h2.28ZM99.01,92.47v-2.08h-2.08v2.08h2.08ZM98.91,85.23v-1.78h-1.88v1.78h1.88ZM98.61,78v-1.39h-1.39v1.39h1.39ZM98.41,70.76v-.99h-.5l-.3.99h.79ZM100.79,124.77l.89-3.17h-1.78v3.17h.89ZM102.87,117.54v-2.87h-2.78v2.87h2.78ZM102.77,110.3v-2.58h-2.58v2.58h2.58ZM102.67,103.17v-2.38h-2.38v2.38h2.38ZM102.57,95.93v-2.08h-2.08v2.08h2.08ZM102.38,88.8v-1.88h-1.78v1.88h1.78ZM102.18,81.56v-1.49h-1.49v1.49h1.49ZM101.88,74.33v-.99h-.99v.99h.99ZM103.96,113.87l.69-2.58h-.89v2.58h.2ZM106.04,106.64l.2-.69v-1.58h-2.38v2.28h2.18ZM106.04,99.5v-2.08h-2.08v2.08h2.08ZM105.94,92.27v-1.78h-1.78v1.78h1.78ZM105.75,85.13v-1.49h-1.49v1.49h1.49ZM105.45,77.8v-.99h-.99v.99h.99ZM107.73,100.79h-.4v.99l.4-.99ZM109.21,95.83l.2-.79v-.99h-1.78v1.78h1.58ZM109.21,88.6v-1.39h-1.39v1.39h1.39ZM108.92,81.37v-.99h-.99v.99h.99ZM112.49,84.93v-.99h-.99v.99h.99ZM169.17,138.85h2.68v2.68h-2.68v-2.68ZM172.64,128.24h2.78v2.78h-2.78v-2.78ZM172.74,135.28h2.68v2.77h-2.68v-2.77ZM172.74,142.42h2.68v2.68h-2.68v-2.68ZM176.11,117.54h2.97v2.97h-2.97v-2.97ZM176.21,124.67h2.78v2.87h-2.78v-2.87ZM176.21,131.71h2.78v2.87h-2.78v-2.87ZM176.21,138.85h2.78v2.68h-2.78v-2.68ZM176.31,145.98h2.58v2.58h-2.58v-2.58ZM176.31,153.02h2.58v2.58h-2.58v-2.58ZM179.58,106.93h3.07v2.97h-3.07v-2.97ZM179.68,113.97h2.97v2.97h-2.97v-2.97ZM179.68,121.11h2.87v2.88h-2.87v-2.88ZM179.68,128.24h2.87v2.78h-2.87v-2.78ZM179.68,135.28h2.87v2.77h-2.87v-2.77ZM179.78,142.42h2.68v2.68h-2.68v-2.68ZM179.78,149.45h2.68v2.68h-2.68v-2.68ZM183.05,96.23h3.17v3.17h-3.17v-3.17ZM183.05,103.37h3.17v3.07h-3.17v-3.07ZM183.15,110.4h2.97v3.07h-2.97v-3.07ZM183.15,117.54h2.97v2.97h-2.97v-2.97ZM183.15,124.58h2.97v2.97h-2.97v-2.97ZM183.25,131.71h2.87v2.87h-2.87v-2.87ZM183.25,138.85h2.77v2.78h-2.77v-2.78ZM186.52,85.63h3.27v3.27h-3.27v-3.27ZM186.52,92.66h3.27v3.27h-3.27v-3.27ZM186.62,99.8h3.17v3.17h-3.17v-3.17ZM186.62,106.84h3.17v3.17h-3.17v-3.17ZM186.72,113.97h2.97v3.07h-2.97v-3.07ZM186.72,121.11h2.97v2.97h-2.97v-2.97ZM186.72,128.14h2.97v2.97h-2.97v-2.97ZM189.99,67.79h3.47v3.57h-3.47v-3.57ZM189.99,74.92h3.47v3.47h-3.47v-3.47ZM189.99,82.06h3.47v3.37h-3.47v-3.37ZM190.08,89.1h3.27v3.37h-3.27v-3.37ZM190.08,96.23h3.27v3.27h-3.27v-3.27ZM190.18,103.27h3.07v3.17h-3.07v-3.17ZM190.18,110.4h3.07v3.07h-3.07v-3.07ZM193.45,60.75v-3.47h-.5l-.99,3.47h1.49ZM196.92,64.22v-3.37h-3.47v3.37h3.47ZM193.45,71.36h3.57v3.47h-3.57v-3.47ZM196.92,57.18v-3.37h-2.87l-.5,1.58v1.78h3.37ZM193.55,78.49h3.37v3.37h-3.37v-3.37ZM193.55,85.53h3.37v3.37h-3.37v-3.37ZM193.55,92.66h3.37v3.27h-3.37v-3.27ZM193.65,99.7h3.17v3.27h-3.17v-3.27ZM196.92,50.05v-3.27h-.79l-.99,3.27h1.78ZM197.02,74.92h3.47v3.47h-3.47v-3.47ZM197.02,81.96h3.47v3.47h-3.47v-3.47ZM200.39,46.48v-3.27h-3.27v3.27h3.27ZM200.39,53.62v-3.37h-3.27v3.37h3.27ZM200.49,60.65v-3.37h-3.37v3.37h3.37ZM197.12,89.1h3.37v3.37h-3.37v-3.37ZM200.39,39.44v-3.27h-1.19l-.89,3.27h2.08ZM203.96,57.08v-3.27h-3.37v3.27h3.37ZM203.96,64.22v-3.37h-3.37v3.37h3.37ZM200.59,78.39h3.47v3.57h-3.47v-3.57ZM203.86,42.91v-3.17h-3.17v3.17h3.17ZM203.96,50.05v-3.27h-3.27v3.27h3.27ZM203.86,35.88v-3.17h-3.07v3.17h3.07ZM203.86,28.74v-3.07h-1.49l-.89,3.07h2.38ZM203.96,21.8v-1.49l-.5,1.49h.5ZM207.43,53.52v-3.17h-3.27v3.17h3.27ZM207.53,60.65v-3.27h-3.37v3.27h3.37ZM207.53,67.79v-3.47h-3.37v3.47h3.37ZM207.33,32.31v-3.07h-3.07v3.07h3.07ZM207.43,39.34v-3.07h-3.17v3.07h3.17ZM207.43,46.48v-3.17h-3.17v3.17h3.17ZM207.33,25.17v-2.97h-2.97v2.97h2.97ZM207.33,18.04v-2.87h-1.88l-.79,2.87h2.68ZM207.33,11v-2.18l-.59,2.18h.59ZM207.73,71.26l.99-3.37h-1.09v3.37h.1ZM211,49.95v-3.17h-3.27v3.17h3.27ZM211,57.08v-3.27h-3.27v3.27h3.27ZM209.81,64.22l.99-3.37h-3.07v3.37h2.08ZM210.9,28.74v-3.07h-3.07v3.07h3.07ZM210.9,35.78v-3.07h-3.07v3.07h3.07ZM210.9,42.91v-3.17h-3.07v3.17h3.07ZM210.8,14.47v-2.38l-.3-.4h-2.58v2.77h2.87ZM210.8,21.6v-2.87h-2.87v2.87h2.87ZM214.46,46.38v-3.07h-3.17v3.07h3.17ZM212.98,53.52l.99-3.17h-2.68v3.17h1.68ZM211.89,57.38h-.59v1.88l.59-1.88ZM214.37,25.17v-2.97h-2.97v2.97h2.97ZM214.37,32.21v-2.97h-2.97v2.97h2.97ZM214.46,39.34v-3.07h-3.07v3.07h3.07ZM214.37,18.04v-1.78l-.99-1.09h-1.88v2.87h2.88ZM216.15,42.91l.89-3.07h-2.18v3.07h1.29ZM217.83,21.6v-1.29l-1.39-1.59h-1.49v2.87h2.88ZM217.83,28.64v-2.87h-2.88v2.87h2.88ZM217.93,35.78v-2.97h-2.97v2.97h2.97ZM221.4,25.07v-.5l-1.98-2.38h-.89v2.87h2.87ZM219.32,32.21l.79-2.97h-1.59v2.97h.79Z"/>
+<path id="o1-line" d="M263.61,141.32l-13.18-13.08c-14.07-13.87-23.09-32.51-23.09-54.11C227.34,33.1,260.64,0,301.67,0c21.31,0,40.24,9.22,54.21,23.19l16.25,16.35c15.16,15.16,22.6,33.1,22.6,54.31,0,40.34-33.5,73.34-74.33,73.34-22.4,0-37.86-7.14-56.79-25.87ZM372.43,74.13c-.4-39.84-32.01-70.56-70.76-70.56s-70.76,31.52-70.76,70.56,30.92,70.17,70.76,70.76c39.15,0,70.76-31.52,70.76-70.76ZM259.25,74.13c0-24.48,18.63-43.8,42.42-43.8,24.28.2,42.42,19.52,42.42,43.8s-18.63,44-42.42,44-42.22-19.13-42.42-44ZM276.99,90.88c0-4.56.59-8.92,1.78-12.98h-.5v-1.68h1.09c.99-2.97,2.28-5.75,3.77-8.33h-1.78v-2.48h2.48v1.39c.5-.79.99-1.59,1.49-2.28h-.69v-2.87h2.97l.3-.3v-3.37h3.27v-3.47h-3.37v3.27h-3.37v-3.27h3.27v-3.47h-3.47v3.27h-3.27v-3.37h3.27v-3.37h-3.47v3.27h-3.27v-3.37h3.27v-3.47h-3.47v3.27h-3.37l-.1-1.59-1.69,1.98h1.39v2.87h-2.87v-.99l-1.29,1.88h.5v2.48h-1.98c-1.39,2.58-2.58,5.35-3.37,8.33h1.49v1.68h-1.68v-1.09c-.99,3.57-1.49,7.33-1.49,11.3,0,14.37,6.44,26.86,17.44,34.19-2.08-4.86-3.27-10.31-3.27-17.44ZM340.51,74.13c0-6.54-1.29-12.49-3.67-17.74-5.05-3.96-10.61-5.75-17.44-5.75-21.8,0-38.85,17.54-38.85,40.24,0,9.42,1.69,15.36,5.65,20.61,4.66,1.98,9.81,3.07,15.46,3.07,21.71,0,38.85-17.74,38.85-40.44ZM367.97,142.61v-3.37h3.47v2.78l2.68-2.87h-2.58v-3.17h3.17v2.48l2.28-2.87h-1.78v-2.97h2.87v1.49l1.49-2.18h-.79v-2.58h2.48l1.09-1.88v-1.49h.79c1.39-2.68,2.68-5.35,3.77-8.23h-.89v-1.88h1.49c.99-2.87,1.78-5.75,2.38-8.72h-.1v-1.39h.4c.3-1.88.5-3.77.69-5.65h-.99v-1.19h1.09c.1-1.68.2-3.37.2-5.05,0-22.1-7.73-38.65-24.38-54.9,5.75,10.7,9.22,22.7,9.22,35.08,0,7.33-1.09,14.47-3.07,21.21h1.09v1.68h-1.59c-.89,2.87-2.08,5.75-3.27,8.42h1.59v2.18h-2.08v-1.19l-1.19,2.38v2.38h-1.29c-1.49,2.68-4.86,7.73-7.73,11h2.48v3.17h-3.17v-2.38l-2.28,2.58h2.08v3.37h-3.27v3.37h3.37v-3.27h3.37v3.37h-3.27v3.37h3.37v-3.27h3.37v3.37h-3.37v3.37h3.37v-3.27h3.47v3.37h-3.37v3.37h3.37Z"/><path id="o1-dots" d="M264.5,69.47h1.29v1.29h-1.29v-1.29ZM264.6,76.61h.99v.99h-.99v-.99ZM267.57,58.57h2.08v2.08h-2.08v-2.08ZM267.77,65.81h1.69v1.68h-1.69v-1.68ZM267.97,72.94h1.29v1.29h-1.29v-1.29ZM268.07,80.08h.99v.99h-.99v-.99ZM270.84,54.9h2.48v2.48h-2.48v-2.48ZM271.04,62.14h2.08v1.98h-2.08v-1.98ZM271.24,69.27h1.69v1.68h-1.69v-1.68ZM271.44,76.41h1.29v1.39h-1.29v-1.39ZM271.64,83.55h.99v.99h-.99v-.99ZM274.11,51.24h2.97v2.87h-2.97v-2.87ZM274.41,58.37h2.38v2.48h-2.38v-2.48ZM274.61,65.61h1.98v1.98h-1.98v-1.98ZM274.81,72.74h1.59v1.68h-1.59v-1.68ZM274.91,79.88h1.39v1.39h-1.39v-1.39ZM275.1,87.11h.99v.99h-.99v-.99ZM277.19,44v-1.39l-1.59,1.39h1.59ZM277.68,54.71h2.87v2.87h-2.87v-2.87ZM277.88,61.84h2.48v2.48h-2.48v-2.48ZM278.08,69.08h2.08v2.08h-2.08v-2.08ZM283.92,43.8v-2.97h-2.97v2.97h2.97ZM281.15,58.17h2.87v2.87h-2.87v-2.87ZM287.49,47.27v-2.97h-2.97v2.97h2.97ZM287.2,40.04v-2.48h-2.08l-.4.2v2.28h2.48ZM290.96,50.74v-2.97h-2.97v2.97h2.97ZM290.67,43.51v-2.48h-2.48v2.48h2.48ZM290.47,36.27v-.79l-1.98.69v.1h1.98ZM294.43,54.21v-2.97h-2.97v2.97h2.97ZM294.23,46.98v-2.48h-2.58v2.48h2.58ZM293.93,39.84v-2.08h-1.98v2.08h1.98ZM297.7,50.54v-2.58h-2.48v2.58h2.48ZM297.5,43.31v-2.08h-2.08v2.08h2.08ZM297.21,36.07v-1.59h-1.49v1.59h1.49ZM300.48,51.53h-1.78v.99l1.78-.99ZM300.97,46.78v-1.98h-2.08v1.98h2.08ZM300.67,39.54v-1.49h-1.49v1.49h1.49ZM303.25,50.25l1.19-.5v-1.49h-1.98v1.98h.79ZM304.24,43.01v-1.49h-1.59v1.49h1.59ZM303.94,35.78v-.99h-.99v.99h.99ZM307.71,46.58v-1.59h-1.59v1.59h1.59ZM307.41,39.34v-1.09h-.99v1.09h.99ZM308.01,151.73v-.89h-.89v.89h.89ZM310.88,42.81v-.99h-.99v.99h.99ZM311.58,148.36v-.59l-1.09.2v.4h1.09ZM311.48,155.2v-.89h-.89v.89h.89ZM314.45,46.28v-.99h-1.09v.99h1.09ZM315.04,151.83v-1.09h-1.09v1.09h1.09ZM314.85,158.67v-.89h-.79v.89h.79ZM318.61,148.56v-1.39h-1.39v1.39h1.39ZM318.51,155.3v-1.09h-1.19v1.09h1.19ZM318.32,162.14v-.89h-.79v.89h.79ZM322.08,151.93v-1.29h-1.39v1.29h1.39ZM321.88,158.77v-1.09h-1.09v1.09h1.09ZM325.65,148.66v-1.59h-1.59v1.59h1.59ZM325.55,155.4v-1.29h-1.39v1.29h1.39ZM325.35,162.24v-1.09h-1.09v1.09h1.09ZM329.22,145.29v-1.78h-.79c-.4.1-.69.3-1.09.4v1.39h1.88ZM329.12,152.13v-1.59h-1.59v1.59h1.59ZM328.92,158.87v-1.29h-1.29v1.29h1.29ZM332.69,148.76v-1.88h-1.88v1.88h1.88ZM332.59,155.6v-1.68h-1.69v1.68h1.69ZM332.39,162.33v-1.39h-1.29v1.39h1.29ZM332.98,142.22v-.69l-1.49.69h1.49ZM336.25,145.39v-2.08h-2.08v2.08h2.08ZM336.15,152.23v-1.88h-1.88v1.88h1.88ZM336.06,158.97v-1.59h-1.69v1.59h1.69ZM339.82,142.12v-2.38h-2.38v2.38h2.38ZM339.72,148.86v-2.08h-2.08v2.08h2.08ZM339.62,155.7v-1.88h-1.88v1.88h1.88ZM339.42,161.05v-.2h-1.59v.59l1.59-.4ZM343.39,138.75v-2.58h-.79l-1.79,1.19v1.39h2.58ZM343.29,145.59v-2.38h-2.38v2.38h2.38ZM343.19,152.33v-2.08h-2.08v2.08h2.08ZM343.09,159.16v-1.88h-1.88v1.88h1.88ZM347.06,135.48v-2.48l-2.87,2.08v.4h2.87ZM346.86,142.22v-2.58h-2.58v2.58h2.58ZM346.76,149.05v-2.38h-2.38v2.38h2.38ZM346.66,155.79v-2.08h-2.18v2.08h2.18ZM350.42,138.95v-2.87h-2.87v2.87h2.87ZM350.33,145.69v-2.58h-2.58v2.58h2.58ZM350.23,152.52v-2.38h-2.38v2.38h2.38ZM349.93,157.18h-1.98v.89l1.98-.89ZM350.62,132.11v-1.98l-2.48,1.98h2.48ZM353.99,135.58v-3.07h-3.07v3.07h3.07ZM353.89,142.32v-2.77h-2.87v2.77h2.87ZM353.79,149.15v-2.58h-2.58v2.58h2.58ZM352.61,155.89l1.09-.59v-1.69h-2.38v2.28h1.29ZM354.19,128.74v-1.98l-2.08,1.98h2.08ZM357.46,139.04v-3.17h-3.07v3.17h3.07ZM357.36,145.78v-2.87h-2.87v2.87h2.87ZM357.26,152.62v-2.68h-2.58v2.68h2.58ZM360.93,142.51v-3.17h-3.07v3.17h3.07ZM360.83,149.25v-2.87h-2.87v2.87h2.87ZM361.23,125.57h3.17v3.17h-3.17v-3.17ZM361.33,118.83h2.87v2.87h-2.87v-2.87ZM364.4,145.98v-3.17h-3.07v3.17h3.07ZM362.42,149.85h-.99v.69l.99-.69ZM364.7,129.04h3.17v3.17h-3.17v-3.17ZM364.8,122.3h2.87v2.87h-2.87v-2.87ZM366.88,146.28h-2.08v1.78l2.08-1.78ZM364.9,115.46h2.68v2.68h-2.68v-2.68ZM368.07,132.5h3.27v3.17h-3.27v-3.17ZM370.74,142.71h-2.68v2.58l2.68-2.58ZM368.26,125.67h2.87v2.97h-2.87v-2.97ZM368.36,118.93h2.68v2.68h-2.68v-2.68ZM368.46,112.09h2.48v2.48h-2.48v-2.48ZM371.73,129.13h2.87v2.97h-2.87v-2.97ZM371.83,122.4h2.68v2.68h-2.68v-2.68ZM371.93,115.56h2.48v2.48h-2.48v-2.48ZM372.13,108.82h2.08v2.18h-2.08v-2.18ZM372.23,101.98h1.88v1.98h-1.88v-1.98ZM375.3,125.86h2.68v2.68h-2.68v-2.68ZM375.4,119.03h2.38v2.48h-2.38v-2.48ZM375.5,112.29h2.18v2.18h-2.18v-2.18ZM375.7,105.45h1.88v1.98h-1.88v-1.98ZM375.8,98.71h1.69v1.68h-1.69v-1.68ZM375.9,91.87h1.39v1.39h-1.39v-1.39ZM376,85.13h1.19v1.09h-1.19v-1.09ZM376.19,78.29h.89v.89h-.89v-.89ZM378.87,122.49h2.38v2.38h-2.38v-2.38ZM378.97,115.75h2.18v2.08h-2.18v-2.08ZM379.07,108.92h1.98v1.88h-1.98v-1.88ZM379.26,102.18h1.69v1.59h-1.69v-1.59ZM379.36,95.34h1.39v1.39h-1.39v-1.39ZM379.46,88.6h1.19v1.09h-1.19v-1.09ZM379.66,81.76h.89v.89h-.89v-.89ZM382.44,119.22h2.18v2.08h-2.18v-2.08ZM382.54,112.39h1.98v1.88h-1.98v-1.88ZM382.73,105.65h1.59v1.59h-1.59v-1.59ZM382.83,98.81h1.39v1.39h-1.39v-1.39ZM382.93,92.07h1.19v1.09h-1.19v-1.09ZM383.13,85.23h.89v.89h-.89v-.89ZM386.2,109.02h1.59v1.69h-1.59v-1.69ZM386.3,102.28h1.39v1.39h-1.39v-1.39ZM386.4,95.44h1.19v1.19h-1.19v-1.19ZM386.5,88.7h.89v.89h-.89v-.89ZM389.97,92.17h.89v.89h-.89v-.89Z"/>
+<path id="g-line" d="M439.41,145.09l-16.06-15.66c-14.37-13.97-23.19-32.71-23.19-55.3C400.16,31.32,432.77,0,477.27,0c12.29,0,30.23,2.48,43.31,8.32l20.61,20.61v34.59c-8.92-6.04-27.35-13.08-41.62-13.08-27.55,0-45.99,16.35-45.99,40.83,0,8.03,1.68,14.17,5.15,19.23,6.24,2.77,13.58,4.26,21.71,4.26,5.15,0,10.11-.59,14.47-1.69v-2.77l-3.67-.2-19.72-19.82v-29.24h56.59l21.8,20.71v73.64c-11.6,6.64-35.08,11.79-53.91,11.79-22.79,0-41.72-7.63-56.59-22.1ZM525.63,133.59v-68.98h-50.54v23.19h23.39v27.95c-5.35,1.69-11.5,2.58-18.04,2.58-28.74,0-47.97-17.44-48.17-43.8,0-26.46,20.12-44.4,49.55-44.4,12.69,0,26.46,3.17,36.07,8.23V11.1c-12.49-5.35-29.04-7.53-40.63-7.53-42.52,0-73.54,29.73-73.54,70.56s30.23,70.37,72.55,70.76c16.95,0,37.96-4.86,49.35-11.3ZM450.01,91.28c0-.79,0-1.69.1-2.48h-.59v-.99h.59c.4-5.85,1.88-11.3,4.16-16.15h-1.78v-2.08h2.08v1.58c.5-.89.89-1.78,1.49-2.68h-.3v-2.68h1.98l1.39-1.78v-1.88h1.59l1.78-1.78v-1.98h2.18l1.09-.89v-2.68h-3.47v-3.47h-3.57v-3.57h-3.57v-3.57h-3.47v-1.78l-2.38,1.78h2.38v3.37h-3.37v-2.48c-.99.89-1.98,1.88-2.87,2.87h2.48v2.87h-2.87v-2.38c-.89.99-1.78,2.08-2.58,3.27h1.68v2.48h-2.48v-1.19c-.5.79-.99,1.58-1.39,2.38h.2v2.18h-1.29c-2.08,4.76-3.27,10.21-3.37,16.05h.59v.99h-.59c0,13.88,5.75,25.17,17.14,32.8-1.98-4.56-2.97-9.91-2.97-16.15ZM537.62,30.33l-16.15-16.15v27.06l16.15,16.15v-27.06ZM546.35,83.35h-3.07v-2.97l-.69-.59h-2.87v-2.78l-.79-.79h-2.68v-2.48l-.99-.99h-2.58v-2.48l-1.19-1.09h-2.28v66.4l17.15,17.25v-69.47Z"/><path id="g-dots" d="M438.52,62.73h1.78v1.68h-1.78v-1.68ZM438.72,69.97h1.39v1.29h-1.39v-1.29ZM438.92,77.2h.99v.99h-.99v-.99ZM441.89,58.97h2.08v2.08h-2.08v-2.08ZM442.09,66.2h1.78v1.78h-1.78v-1.78ZM442.28,73.44h1.39v1.39h-1.39v-1.39ZM442.48,80.67h.99v1.09h-.99v-1.09ZM445.26,55.2h2.48v2.58h-2.48v-2.58ZM445.46,62.54h2.08v2.08h-2.08v-2.08ZM445.65,69.77h1.69v1.68h-1.69v-1.68ZM445.85,77h1.29v1.39h-1.29v-1.39ZM445.95,84.24h.99v.99h-.99v-.99ZM448.53,51.53h2.97v2.88h-2.97v-2.88ZM448.73,58.77h2.58v2.48h-2.58v-2.48ZM448.92,66h2.18v2.18h-2.18v-2.18ZM449.12,73.24h1.78v1.78h-1.78v-1.78ZM449.32,80.57h1.39v1.29h-1.39v-1.29ZM451.9,47.77h3.27v3.37h-3.27v-3.37ZM452.1,55h2.87v2.97h-2.87v-2.97ZM452.29,62.34h2.48v2.48h-2.48v-2.48ZM458.54,44v-3.07h-3.07v3.07h3.07ZM455.47,51.34h3.27v3.27h-3.27v-3.27ZM455.66,58.57h2.88v2.87h-2.88v-2.87ZM462.11,47.57v-3.17h-3.17v3.17h3.17ZM458.93,54.8h3.37v3.37h-3.37v-3.37ZM461.81,40.34v-2.78h-1.29l-1.39.59v2.18h2.68ZM465.57,51.04v-3.07h-3.07v3.07h3.07ZM465.38,43.8v-2.68h-2.68v2.68h2.68ZM465.08,36.57v-.59l-1.88.59h1.88ZM469.14,54.61v-3.07h-3.07v3.07h3.07ZM468.94,47.37v-2.68h-2.68v2.68h2.68ZM468.65,40.04v-2.18h-2.18v2.18h2.18ZM472.41,50.84v-2.68h-2.68v2.68h2.68ZM472.21,43.61v-2.28h-2.28v2.28h2.28ZM472.02,36.27v-1.78h-.3l-1.49.3v1.49h1.79ZM475.29,51.73h-1.98v.99l1.98-.99ZM475.78,47.17v-2.28h-2.28v2.28h2.28ZM475.48,39.84v-1.78h-1.78v1.78h1.78ZM477.86,50.64l1.39-.5v-1.69h-2.18v2.18h.79ZM479.05,43.41v-1.78h-1.78v1.78h1.78ZM478.85,36.07v-1.39h-1.39v1.39h1.39ZM482.62,46.88v-1.78h-1.78v1.78h1.78ZM482.42,39.64v-1.39h-1.39v1.39h1.39ZM485.1,150.24v-.79h-.89v.89l.89-.1ZM485.89,43.11v-1.29h-1.29v1.29h1.29ZM485.69,35.88v-.89h-.89v.89h.89ZM488.57,153.71v-.89h-.89v.89h.89ZM489.46,46.68v-1.39h-1.39v1.39h1.39ZM489.16,39.44v-.99h-.89v.99h.89ZM492.13,150.44v-1.19h-1.19v1.19h1.19ZM491.94,157.08v-.89h-.89v.89h.89ZM492.73,42.91v-.89h-.89v.89h.89ZM495.7,147.17v-.4l-1.39.2v.2h1.39ZM495.5,153.81v-1.09h-1.09v1.09h1.09ZM495.41,160.55v-.89h-.89v.89h.89ZM496.3,46.48v-.89h-.89v.89h.89ZM499.07,150.54v-1.39h-1.39v1.39h1.39ZM498.97,157.28v-1.19h-1.19v1.19h1.19ZM498.77,163.62v-.59h-.89v.59h.89ZM502.64,147.27v-1.68h-.79l-.89.2v1.49h1.69ZM502.54,153.91v-1.39h-1.39v1.39h1.39ZM502.34,160.65v-1.09h-1.09v1.09h1.09ZM506.11,150.64v-1.68h-1.69v1.68h1.69ZM505.91,157.38v-1.39h-1.39v1.39h1.39ZM505.81,163.23v-.4h-1.19v.5l1.19-.1ZM509.68,147.37v-1.98h-1.98v1.98h1.98ZM509.48,154.11v-1.68h-1.68v1.68h1.68ZM509.38,160.75v-1.39h-1.39v1.39h1.39ZM513.24,144v-1.39l-2.18.69v.69h2.18ZM513.05,150.74v-1.88h-1.88v1.88h1.88ZM512.95,157.48v-1.68h-1.68v1.68h1.68ZM516.61,147.47v-2.18h-2.18v2.18h2.18ZM516.51,154.21v-1.98h-1.98v1.98h1.98ZM516.32,160.95v-1.68h-1.68v1.68h1.68ZM520.18,144.1v-2.38h-2.38l-.1,2.48,2.48-.1ZM520.08,150.84v-2.18h-2.18v2.18h2.18ZM519.88,157.58v-1.88h-1.88v1.88h1.88ZM523.75,140.83v-2.28l-2.68,1.19v1.09h2.68ZM523.65,147.57v-2.48h-2.48v2.48h2.48ZM523.45,154.31v-2.18h-2.18v2.18h2.18ZM523.35,160.65v-1.59h-1.98v1.98l1.98-.4ZM527.22,144.3v-2.78h-2.77v2.78h2.77ZM527.02,150.94v-2.38h-2.38l-.1,2.48,2.48-.1ZM526.92,157.68v-2.18h-2.18v2.18h2.18ZM527.32,137.56v-.89l-1.59.89h1.59ZM530.79,140.93v-2.97h-2.97v2.97h2.97ZM530.59,147.67v-2.68h-2.68v2.68h2.68ZM530.49,154.41v-2.48h-2.48v2.48h2.48ZM530.29,158.97h-2.18v.59l2.18-.59ZM529.5,73.54h2.58v2.48h-2.58v-2.48ZM529.7,80.77h2.18v2.18h-2.18v-2.18ZM529.79,88.01h1.78v1.78h-1.78v-1.78ZM529.89,95.24h1.39v1.39h-1.39v-1.39ZM530.09,102.57h.99v.99h-.99v-.99ZM534.16,144.4v-2.97h-2.97v2.97h2.97ZM534.06,151.14v-2.77h-2.77v2.77h2.77ZM533.86,157.78v-2.38h-2.38l-.1,2.48,2.48-.1ZM532.97,77h2.58v2.58h-2.58v-2.58ZM533.16,84.34h2.18v2.08h-2.18v-2.08ZM533.36,91.57h1.78v1.78h-1.78v-1.78ZM533.46,98.81h1.39v1.39h-1.39v-1.39ZM533.66,106.04h.99v.99h-.99v-.99ZM537.62,147.77v-2.97h-2.97v2.97h2.97ZM537.43,154.51v-2.68h-2.68v2.68h2.68ZM536.43,80.57h2.48v2.58h-2.48v-2.58ZM536.63,87.81h2.08v2.18h-2.08v-2.18ZM536.83,95.04h1.68v1.78h-1.68v-1.78ZM536.93,102.38h1.49v1.39h-1.49v-1.39ZM537.13,109.61h1.09v.99h-1.09v-.99ZM540.99,151.24v-2.97h-2.97v2.97h2.97ZM540.89,155.6v-.4h-2.78v1.49l2.78-1.09ZM539.9,84.14h2.58v2.48h-2.58v-2.48ZM540.1,91.38h2.18v2.18h-2.18v-2.18ZM540.3,98.61h1.78v1.78h-1.78v-1.78ZM540.5,105.84h1.39v1.39h-1.39v-1.39ZM540.7,113.18h.99v.99h-.99v-.99ZM543.37,154.6l1.09-.5v-2.48h-2.97v2.97h1.88ZM543.47,87.61h2.58v2.58h-2.58v-2.58ZM543.67,94.84h2.18v2.18h-2.18v-2.18ZM543.87,102.18h1.78v1.78h-1.78v-1.78ZM544.07,109.41h1.39v1.39h-1.39v-1.39ZM544.26,116.65h.99v.99h-.99v-.99Z"/>
+<path id="o2-line" d="M597.08,141.32l-13.18-13.08c-14.07-13.87-23.09-32.51-23.09-54.11,0-41.03,33.3-74.13,74.33-74.13,21.31,0,40.24,9.22,54.21,23.19l16.25,16.35c15.16,15.16,22.6,33.1,22.6,54.31,0,40.34-33.5,73.34-74.33,73.34-22.4,0-37.86-7.14-56.79-25.87ZM705.89,74.13c-.4-39.84-32.01-70.56-70.76-70.56s-70.76,31.52-70.76,70.56,30.92,70.17,70.76,70.76c39.15,0,70.76-31.52,70.76-70.76ZM592.72,74.13c0-24.48,18.63-43.8,42.42-43.8,24.28.2,42.42,19.52,42.42,43.8s-18.63,44-42.42,44-42.22-19.13-42.42-44ZM610.46,90.88c0-4.56.59-8.92,1.78-12.98h-.5v-1.68h1.09c.99-2.97,2.28-5.75,3.77-8.33h-1.78v-2.48h2.48v1.39c.5-.79.99-1.59,1.49-2.28h-.69v-2.87h2.97l.3-.3v-3.37h3.27v-3.47h-3.37v3.27h-3.37v-3.27h3.27v-3.47h-3.47v3.27h-3.27v-3.37h3.27v-3.37h-3.47v3.27h-3.27v-3.37h3.27v-3.47h-3.47v3.27h-3.37l-.1-1.59-1.68,1.98h1.39v2.87h-2.87v-.99l-1.29,1.88h.5v2.48h-1.98c-1.39,2.58-2.58,5.35-3.37,8.33h1.49v1.68h-1.68v-1.09c-.99,3.57-1.49,7.33-1.49,11.3,0,14.37,6.44,26.86,17.44,34.19-2.08-4.86-3.27-10.31-3.27-17.44ZM673.98,74.13c0-6.54-1.29-12.49-3.67-17.74-5.05-3.96-10.6-5.75-17.44-5.75-21.8,0-38.85,17.54-38.85,40.24,0,9.42,1.68,15.36,5.65,20.61,4.66,1.98,9.81,3.07,15.46,3.07,21.7,0,38.85-17.74,38.85-40.44ZM701.43,142.61v-3.37h3.47v2.78l2.68-2.87h-2.58v-3.17h3.17v2.48l2.28-2.87h-1.78v-2.97h2.87v1.49l1.49-2.18h-.79v-2.58h2.48l1.09-1.88v-1.49h.79c1.39-2.68,2.68-5.35,3.77-8.23h-.89v-1.88h1.49c.99-2.87,1.78-5.75,2.38-8.72h-.1v-1.39h.4c.3-1.88.5-3.77.69-5.65h-.99v-1.19h1.09c.1-1.68.2-3.37.2-5.05,0-22.1-7.73-38.65-24.38-54.9,5.75,10.7,9.22,22.7,9.22,35.08,0,7.33-1.09,14.47-3.07,21.21h1.09v1.68h-1.59c-.89,2.87-2.08,5.75-3.27,8.42h1.59v2.18h-2.08v-1.19l-1.19,2.38v2.38h-1.29c-1.49,2.68-4.86,7.73-7.73,11h2.48v3.17h-3.17v-2.38l-2.28,2.58h2.08v3.37h-3.27v3.37h3.37v-3.27h3.37v3.37h-3.27v3.37h3.37v-3.27h3.37v3.37h-3.37v3.37h3.37v-3.27h3.47v3.37h-3.37v3.37h3.37Z"/><path id="o2-dots" d="M597.97,69.47h1.29v1.29h-1.29v-1.29ZM598.07,76.61h.99v.99h-.99v-.99ZM601.04,58.57h2.08v2.08h-2.08v-2.08ZM601.24,65.81h1.68v1.68h-1.68v-1.68ZM601.44,72.94h1.29v1.29h-1.29v-1.29ZM601.54,80.08h.99v.99h-.99v-.99ZM604.31,54.9h2.48v2.48h-2.48v-2.48ZM604.51,62.14h2.08v1.98h-2.08v-1.98ZM604.71,69.27h1.68v1.68h-1.68v-1.68ZM604.91,76.41h1.29v1.39h-1.29v-1.39ZM605.1,83.55h.99v.99h-.99v-.99ZM607.58,51.24h2.97v2.87h-2.97v-2.87ZM607.88,58.37h2.38v2.48h-2.38v-2.48ZM608.08,65.61h1.98v1.98h-1.98v-1.98ZM608.28,72.74h1.59v1.68h-1.59v-1.68ZM608.38,79.88h1.39v1.39h-1.39v-1.39ZM608.57,87.11h.99v.99h-.99v-.99ZM610.65,44v-1.39l-1.59,1.39h1.59ZM611.15,54.71h2.87v2.87h-2.87v-2.87ZM611.35,61.84h2.48v2.48h-2.48v-2.48ZM611.55,69.08h2.08v2.08h-2.08v-2.08ZM617.39,43.8v-2.97h-2.97v2.97h2.97ZM614.62,58.17h2.87v2.87h-2.87v-2.87ZM620.96,47.27v-2.97h-2.97v2.97h2.97ZM620.66,40.04v-2.48h-2.08l-.4.2v2.28h2.48ZM624.43,50.74v-2.97h-2.97v2.97h2.97ZM624.13,43.51v-2.48h-2.48v2.48h2.48ZM623.93,36.27v-.79l-1.98.69v.1h1.98ZM627.9,54.21v-2.97h-2.97v2.97h2.97ZM627.7,46.98v-2.48h-2.58v2.48h2.58ZM627.4,39.84v-2.08h-1.98v2.08h1.98ZM631.17,50.54v-2.58h-2.48v2.58h2.48ZM630.97,43.31v-2.08h-2.08v2.08h2.08ZM630.67,36.07v-1.59h-1.49v1.59h1.49ZM633.94,51.53h-1.78v.99l1.78-.99ZM634.44,46.78v-1.98h-2.08v1.98h2.08ZM634.14,39.54v-1.49h-1.49v1.49h1.49ZM636.72,50.25l1.19-.5v-1.49h-1.98v1.98h.79ZM637.71,43.01v-1.49h-1.59v1.49h1.59ZM637.41,35.78v-.99h-.99v.99h.99ZM641.18,46.58v-1.59h-1.59v1.59h1.59ZM640.88,39.34v-1.09h-.99v1.09h.99ZM641.48,151.73v-.89h-.89v.89h.89ZM644.35,42.81v-.99h-.99v.99h.99ZM645.04,148.36v-.59l-1.09.2v.4h1.09ZM644.94,155.2v-.89h-.89v.89h.89ZM647.92,46.28v-.99h-1.09v.99h1.09ZM648.51,151.83v-1.09h-1.09v1.09h1.09ZM648.31,158.67v-.89h-.79v.89h.79ZM652.08,148.56v-1.39h-1.39v1.39h1.39ZM651.98,155.3v-1.09h-1.19v1.09h1.19ZM651.78,162.14v-.89h-.79v.89h.79ZM655.55,151.93v-1.29h-1.39v1.29h1.39ZM655.35,158.77v-1.09h-1.09v1.09h1.09ZM659.12,148.66v-1.59h-1.59v1.59h1.59ZM659.02,155.4v-1.29h-1.39v1.29h1.39ZM658.82,162.24v-1.09h-1.09v1.09h1.09ZM662.68,145.29v-1.78h-.79c-.4.1-.69.3-1.09.4v1.39h1.88ZM662.59,152.13v-1.59h-1.59v1.59h1.59ZM662.39,158.87v-1.29h-1.29v1.29h1.29ZM666.15,148.76v-1.88h-1.88v1.88h1.88ZM666.05,155.6v-1.68h-1.69v1.68h1.69ZM665.86,162.33v-1.39h-1.29v1.39h1.29ZM666.45,142.22v-.69l-1.49.69h1.49ZM669.72,145.39v-2.08h-2.08v2.08h2.08ZM669.62,152.23v-1.88h-1.88v1.88h1.88ZM669.52,158.97v-1.59h-1.68v1.59h1.68ZM673.29,142.12v-2.38h-2.38v2.38h2.38ZM673.19,148.86v-2.08h-2.08v2.08h2.08ZM673.09,155.7v-1.88h-1.88v1.88h1.88ZM672.89,161.05v-.2h-1.59v.59l1.59-.4ZM676.86,138.75v-2.58h-.79l-1.78,1.19v1.39h2.58ZM676.76,145.59v-2.38h-2.38v2.38h2.38ZM676.66,152.33v-2.08h-2.08v2.08h2.08ZM676.56,159.16v-1.88h-1.88v1.88h1.88ZM680.52,135.48v-2.48l-2.87,2.08v.4h2.87ZM680.33,142.22v-2.58h-2.58v2.58h2.58ZM680.23,149.05v-2.38h-2.38v2.38h2.38ZM680.13,155.79v-2.08h-2.18v2.08h2.18ZM683.89,138.95v-2.87h-2.87v2.87h2.87ZM683.79,145.69v-2.58h-2.58v2.58h2.58ZM683.7,152.52v-2.38h-2.38v2.38h2.38ZM683.4,157.18h-1.98v.89l1.98-.89ZM684.09,132.11v-1.98l-2.48,1.98h2.48ZM687.46,135.58v-3.07h-3.07v3.07h3.07ZM687.36,142.32v-2.77h-2.87v2.77h2.87ZM687.26,149.15v-2.58h-2.58v2.58h2.58ZM686.07,155.89l1.09-.59v-1.69h-2.38v2.28h1.29ZM687.66,128.74v-1.98l-2.08,1.98h2.08ZM690.93,139.04v-3.17h-3.07v3.17h3.07ZM690.83,145.78v-2.87h-2.87v2.87h2.87ZM690.73,152.62v-2.68h-2.58v2.68h2.58ZM694.4,142.51v-3.17h-3.07v3.17h3.07ZM694.3,149.25v-2.87h-2.87v2.87h2.87ZM694.7,125.57h3.17v3.17h-3.17v-3.17ZM694.79,118.83h2.87v2.87h-2.87v-2.87ZM697.87,145.98v-3.17h-3.07v3.17h3.07ZM695.88,149.85h-.99v.69l.99-.69ZM698.16,129.04h3.17v3.17h-3.17v-3.17ZM698.26,122.3h2.87v2.87h-2.87v-2.87ZM700.34,146.28h-2.08v1.78l2.08-1.78ZM698.36,115.46h2.68v2.68h-2.68v-2.68ZM701.53,132.5h3.27v3.17h-3.27v-3.17ZM704.21,142.71h-2.68v2.58l2.68-2.58ZM701.73,125.67h2.87v2.97h-2.87v-2.97ZM701.83,118.93h2.68v2.68h-2.68v-2.68ZM701.93,112.09h2.48v2.48h-2.48v-2.48ZM705.2,129.13h2.87v2.97h-2.87v-2.97ZM705.3,122.4h2.68v2.68h-2.68v-2.68ZM705.4,115.56h2.48v2.48h-2.48v-2.48ZM705.6,108.82h2.08v2.18h-2.08v-2.18ZM705.7,101.98h1.88v1.98h-1.88v-1.98ZM708.77,125.86h2.68v2.68h-2.68v-2.68ZM708.87,119.03h2.38v2.48h-2.38v-2.48ZM708.97,112.29h2.18v2.18h-2.18v-2.18ZM709.17,105.45h1.88v1.98h-1.88v-1.98ZM709.26,98.71h1.68v1.68h-1.68v-1.68ZM709.36,91.87h1.39v1.39h-1.39v-1.39ZM709.46,85.13h1.19v1.09h-1.19v-1.09ZM709.66,78.29h.89v.89h-.89v-.89ZM712.34,122.49h2.38v2.38h-2.38v-2.38ZM712.44,115.75h2.18v2.08h-2.18v-2.08ZM712.54,108.92h1.98v1.88h-1.98v-1.88ZM712.73,102.18h1.68v1.59h-1.68v-1.59ZM712.83,95.34h1.39v1.39h-1.39v-1.39ZM712.93,88.6h1.19v1.09h-1.19v-1.09ZM713.13,81.76h.89v.89h-.89v-.89ZM715.9,119.22h2.18v2.08h-2.18v-2.08ZM716,112.39h1.98v1.88h-1.98v-1.88ZM716.2,105.65h1.58v1.59h-1.58v-1.59ZM716.3,98.81h1.39v1.39h-1.39v-1.39ZM716.4,92.07h1.19v1.09h-1.19v-1.09ZM716.6,85.23h.89v.89h-.89v-.89ZM719.67,109.02h1.58v1.69h-1.58v-1.69ZM719.77,102.28h1.39v1.39h-1.39v-1.39ZM719.87,95.44h1.19v1.19h-1.19v-1.19ZM719.97,88.7h.89v.89h-.89v-.89ZM723.44,92.17h.89v.89h-.89v-.89Z"/>
+    <g id="logo-line"><use href="#w-line"/><use href="#o1-line"/><use href="#g-line"/><use href="#o2-line"/></g>
+    <g id="logo"><use href="#logo-line"/><use href="#w-dots"/><use href="#o1-dots"/><use href="#g-dots"/><use href="#o2-dots"/></g>
+    <g id="L-w"><use href="#w-line"/><use href="#w-dots"/></g>
+    <g id="L-o1"><use href="#o1-line"/><use href="#o1-dots"/></g>
+    <g id="L-g"><use href="#g-line"/><use href="#g-dots"/></g>
+    <g id="L-o2"><use href="#o2-line"/><use href="#o2-dots"/></g>
+  </defs>
+</svg>
+
+<div class="page"><main style="timeline-scope: --t1, --t2;">
+
+  <section class="s g58 ev e-ground hero" style="--tl: --t1;" aria-labelledby="baseline">
+    <header class="bar label">
+      <a class="name" href="../index.html">WOGO</a>
+      <nav aria-label="Main"><a href="../lab.html">Lab</a><a href="../notes.html">Notes</a><a href="../manifesto.html">Manifesto</a><a href="../wogo-brandbook-v4.html">Brand book</a></nav>
+    </header>
+    <div class="cells lead" role="img" aria-label="WOGO"><div class="v-blue"><svg class="mark" viewBox="-17.2 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-w"/></svg></div><div class="v-ink"><svg class="mark" viewBox="181.0 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o1"/></svg></div><div class="v-yellow"><svg class="mark" viewBox="345.1 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-g"/></svg></div><div class="v-ground"><svg class="mark" viewBox="514.5 -46.4 260 260" aria-hidden="true" fill="currentColor"><use href="#L-o2"/></svg></div></div>
+    <div class="intro">
+      <h1 class="statement" id="baseline">From somewhere high tech <span class="rp rp--sign">&amp;</span> analog<span class="rp rp--dot">.</span></h1>
+      <p class="lede">I design, write, code and build things with my hands, and I show how. One version a week, in native HTML and CSS, with a small crew of agents.</p>
+    </div>
+  </section>
+
+  <section class="s g58 op" style="view-timeline-name: --t1;" aria-labelledby="now">
+    <div class="head label c1-1"><h2 id="now">Now</h2><span>On the bench this week</span></div>
+    <p class="lede c3-1">This week the site puts on its identity: three weeks of rules, written down before any page, now worn by this page and the first project. The other pages follow.</p>
+    <div class="bento">
+      <article class="tile v-ink w2 tall player">
+        <div class="row label"><span>On the bench</span><span>Lab</span></div>
+        <div class="screen" aria-hidden="true"><span class="rp rp--sign">&amp;</span></div>
+        <div class="track t1 label"><span>Rules first</span><span>Interface — 01 · <span data-w="photos-the-identity">4 of 4 photos</span></span><a class="slide label" href="../lab/the-identity.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="track t2 label"><span>Many hands</span><span>Code — 02 · soon</span></div>
+        <div class="track t3 label"><span>The bench</span><span>Matter — 03 · <span data-w="photos-the-bench">1 of 4 photos</span></span><a class="slide label" href="../lab/the-bench.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="controls"><div class="segments label" role="radiogroup" aria-label="Project" style="--n: 3">
+          <input type="radio" name="hp" id="hp1" class="p1" checked><label for="hp1">01</label>
+          <input type="radio" name="hp" id="hp2" class="p2"><label for="hp2">02</label>
+          <input type="radio" name="hp" id="hp3" class="p3"><label for="hp3">03</label>
+        </div></div>
+      </article>
+      <article class="tile v-blue w2">
+        <div class="row label"><span>This week</span><span data-w="today">2026-12-06</span></div>
+        <p class="figure figure--num"><span class="unit">week</span><span class="rnum" data-w="week">49</span></p>
+        <p class="label">One version a week — <span data-w="release">v0.9 out today</span></p>
+        <p><a class="slide label" href="../wogo-brandbook-v4.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The brand book</span></a></p>
+      </article>
+      <article class="tile v-line w2">
+        <div class="row label"><span>Grid</span><span>Gerstner</span></div>
+        <p class="figure figure--num"><span class="rnum">58</span><span class="unit">units</span></p>
+        <label class="switch label"><input type="checkbox" id="show-grid"><span class="track" aria-hidden="true"><span class="knob"><span class="sign">*</span></span></span><span>Show the grid</span></label>
+      </article>
+      <article class="tile v-yellow w2">
+        <div class="row label"><span>Commits</span><span>Since <span data-w="since">2026-02-17</span></span></div>
+        <p class="figure figure--num"><span class="rnum" data-w="commits">26</span></p>
+        <ul class="spec"><li><span data-w="last">065e538 — v0.9</span><span data-w="last-date">12-06</span></li></ul>
+        <p><a class="slide label" href="https://github.com/Wogo1/Wogo-Studio/commits/main"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The log</span></a></p>
+      </article>
+      <article class="tile v-ink w2">
+        <div class="row label"><span>Boards</span><span>studio/</span></div>
+        <p class="figure figure--num"><span class="rnum" data-w="boards">18</span></p>
+        <p>Drawn to test a rule before it reaches a page.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="s g58 ev e-blue" style="--tl: --t2;">
+    <h2 class="sg" style="--foot: 0.147em; --fit: 40; --fit-sm: 44">Lab<span class="rp">,</span></h2>
+  </section>
+
+  <section class="s g58 op" style="view-timeline-name: --t2;" aria-labelledby="lab">
+    <div class="head label c1-1"><h2 id="lab">The lab</h2><span>One idea per entry</span></div>
+    <p class="lede c3-1">Each entry is a folder in its own colour. Scroll: they pile up like the tabs of an index.</p>
+    <div class="dividers c1-1">
+      <article class="divider v-blue" style="--i: 0">
+        <p class="tab label"><span>Interface</span><span>01</span></p>
+        <p class="meta-row label"><span>Project</span><span>2026-11-06 → 2026-12-06</span></p>
+        <h3 class="voice">Rules first<span class="rp">,</span></h3>
+        <p class="note">Three weeks writing a constitution before drawing a page: twelve rules, a grid of 58 units, a mark in four cells, a typeface for every special character.</p>
+        <p class="go"><a class="slide label" href="../lab/the-identity.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></p>
+      </article>
+      <article class="divider v-ground v-line" style="--i: 1">
+        <p class="tab label"><span>Code</span><span>02</span></p>
+        <p class="meta-row label"><span>Note</span><span>Agents, sessions</span></p>
+        <h3 class="voice">Many hands<span class="rp">,</span></h3>
+        <p class="note">The identity was not drawn alone. Several Claude sessions worked side by side (art direction, the brand book, the logo, the alignments) and handed decisions to each other. The process is the product.</p>
+        <p class="go label">Soon</p>
+      </article>
+      <article class="divider v-yellow" style="--i: 2">
+        <p class="tab label"><span>Matter</span><span>03</span></p>
+        <p class="meta-row label"><span>Project</span><span>Workshop</span></p>
+        <h3 class="voice">The bench<span class="rp">,</span></h3>
+        <p class="note">A mobile workbench, drawn in 3D before it was built: a perforated top, shelves sized for the tool cases, castors. The build photos are next.</p>
+        <p class="go"><a class="slide label" href="../lab/the-bench.html"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></p>
+      </article>
+    </div>
+  </section>
+
+
+
+</main>
+  <footer class="s g58 op op-blue footer">
+    <div class="c3-1 colophon-mark"><svg class="mark" viewBox="0 0 728.19 167.19" role="img" aria-label="WOGO" fill="currentColor"><use href="#logo"/></svg></div>
+    <dl class="colophon c3-2">
+      <dt>Colophon</dt><dd>Display: Rethink Sans 800, self-hosted. Text: the system mono. Signs: Rig Solid halftone.</dd>
+      <dt>Grid</dt><dd>58 units after Karl Gerstner, one measure column for margins.</dd>
+      <dt>Build</dt><dd>Native HTML and CSS, no framework, no script. One version a week.</dd>
+    </dl>
+    <ul class="links label c3-3">
+      <li><a href="../lab.html">Lab</a></li><li><a href="../notes.html">Notes</a></li><li><a href="../manifesto.html">Manifesto</a></li><li><a href="../wogo-brandbook-v4.html">Brand book</a></li><li><a href="https://github.com/Wogo1/Wogo-Studio">GitHub</a></li>
+    </ul>
+    <p class="fine label c1-1"><span>WOGO — From somewhere high tech &amp; analog</span><span>v0.8</span></p>
+  </footer>
+</div>
+<script type="module">
+const { gsap, SplitText } = window;
+const root = document.documentElement;
+const q = new URLSearchParams(location.search);
+const FREEZE = parseFloat(q.get('t'));
+const FORCED = parseFloat(q.get('s'));
+const DEBUG = q.has('debug');
+
+const PAL = { ground: '#fdfdfd', ink: '#111111', blue: '#1e40f9', yellow: '#ffd400' };
+const TILES = [
+  { bg: PAL.blue, fg: PAL.ground, use: 'L-w' },
+  { bg: PAL.ink, fg: PAL.ground, use: 'L-o1' },
+  { bg: PAL.yellow, fg: PAL.ink, use: 'L-g' },
+  { bg: PAL.ground, fg: PAL.ink, use: 'L-o2', line: true },
+];
+const FAV = {
+  w: ['.......', '.x...x.', '.x...x.', '.x.x.x.', '.x.x.x.', '..x.x..', '.......'],
+  o: ['.......', '..xxx..', '.x...x.', '.x...x.', '.x...x.', '..xxx..', '.......'],
+  g: ['.......', '..xxx..', '.x.....', '.x.xxx.', '.x...x.', '..xxx..', '.......'],
+};
+const FAV_OF = [FAV.w, FAV.o, FAV.g, FAV.o];
+
+const VS_QUAD = `#version 300 es
+void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+
+const COMMON = `
+precision highp float;
+uniform sampler2D uTex, uFav;
+uniform vec2 uView, uLay, uTexSize;
+uniform vec3 uRect;
+uniform float uTexScale;
+const vec3 GROUND = vec3(0.992157), INK = vec3(0.066667), BLUE = vec3(0.117647, 0.250980, 0.976471), YELLOW = vec3(1.0, 0.831373, 0.0);
+const vec3 BG[4] = vec3[4](BLUE, INK, YELLOW, GROUND);
+const vec3 FG[4] = vec3[4](GROUND, GROUND, INK, INK);
+vec4 sampleBlock(int tile, vec2 org, vec2 bi, float nn, int L){
+  if (L == 0) return texelFetch(uFav, ivec2(int(bi.x) + tile * 7, int(bi.y)), 0);
+  float bt = uLay.x * uTexScale / nn;
+  float lod = max(log2(bt / 5.0), 0.0);
+  vec4 s = vec4(0.0);
+  for (int j = 0; j < 5; j++) for (int i = 0; i < 5; i++) {
+    vec2 tp = (org + (bi + (vec2(i, j) + 0.5) / 5.0) / nn * uLay.x) * uTexScale;
+    s += textureLod(uTex, tp / uTexSize, lod);
+  }
+  s /= 25.0;
+  if (s.a < 0.5) return vec4(0.0);
+  vec3 ax = FG[tile] - BG[tile];
+  float cov = dot(s.rgb / s.a - BG[tile], ax) / dot(ax, ax);
+  vec3 c = cov > mix(0.2, 0.45, float(L - 1) / 4.0) ? FG[tile] : BG[tile];
+  if (tile == 3 && L >= 3 && (bi.x == 0.0 || bi.y == 0.0 || bi.x == nn - 1.0 || bi.y == nn - 1.0)) c = INK;
+  return tile == 3 && c == GROUND ? vec4(0.0) : vec4(c, 1.0);
+}
+float hair(vec2 f, float size){
+  if (size < 8.0) return 1.0;
+  float g = max(1.0, size * 0.05) * smoothstep(8.0, 11.0, size);
+  vec2 e = min(f, size - f) - g * 0.5;
+  return clamp(min(e.x, e.y) + 0.5, 0.0, 1.0);
+}`;
+
+const FS_RES = `#version 300 es
+${COMMON}
+uniform vec3 uStep, uLens;
+uniform vec4 uPulse;
+uniform float uLensR, uDeg;
+out vec4 o;
+float desired(vec2 p){
+  float d = p.y < uStep.z ? uStep.y : uStep.x;
+  d = min(d, uDeg);
+  float r = length(p - uLens.xy) / uLensR;
+  float lens = uLens.z * smoothstep(1.0, 0.15, r);
+  d = min(d, 6.0 - 4.0 * lens);
+  float band = exp(-pow((length(p - uPulse.xy) - uPulse.z) / (uLay.x * 0.16), 2.0));
+  d = min(d, 6.0 - 4.0 * uPulse.w * band);
+  return d;
+}
+void main(){
+  vec2 fc = vec2(gl_FragCoord.x, uView.y - gl_FragCoord.y);
+  vec2 p = (fc - uRect.xy) / uRect.z;
+  float T = uLay.x, G = uLay.y;
+  vec2 ti = vec2(p.x > T + G * 0.5 ? 1.0 : 0.0, p.y > T + G * 0.5 ? 1.0 : 0.0);
+  vec2 org = ti * (T + G);
+  vec2 u = (p - org) / T;
+  if (any(lessThan(u, vec2(0.0))) || any(greaterThan(u, vec2(1.0)))) { o = vec4(0.0); return; }
+  int tile = int(ti.x + ti.y * 2.0);
+  int L = 0; float nn = 7.0; float dsr = 0.0;
+  for (L = 0; L < 6; L++) {
+    nn = 7.0 * exp2(float(L));
+    dsr = desired(org + (floor(u * nn) + 0.5) / nn * T);
+    if (dsr < float(L) + 1.0) break;
+  }
+  if (L == 6) { o = textureLod(uTex, p * uTexScale / uTexSize, max(log2(uTexScale / uRect.z), 0.0)); return; }
+  if (dsr < 0.0) { o = vec4(0.0); return; }
+  vec2 bi = floor(u * nn);
+  vec4 c = sampleBlock(tile, org, bi, nn, L);
+  float size = T * uRect.z / nn;
+  float a = c.a * hair(fract(u * nn) * size, size);
+  o = vec4(c.rgb * a, a);
+}`;
+
+const VS_POUR = `#version 300 es
+${COMMON}
+uniform float uFall;
+out vec3 vCol; out vec2 vF; out float vSize;
+float h(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
+void main(){
+  int id = gl_InstanceID, tile = id / 784, k = id % 784;
+  vec2 bi = vec2(float(k % 28), float(k / 28));
+  vec2 ti = vec2(float(tile % 2), float(tile / 2));
+  vec2 org = ti * (uLay.x + uLay.y);
+  vec4 c = sampleBlock(tile, org, bi, 28.0, 2);
+  vec2 corner = vec2(float((0x1A >> gl_VertexID) & 1), float((0x34 >> gl_VertexID) & 1));
+  if (c.a < 0.5 || (tile == 3 && c.rgb == GROUND)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  float fi = float(id);
+  float row = ti.y * 28.0 + bi.y, col = ti.x * 28.0 + bi.x;
+  float delay = 0.32 * (1.0 - row / 55.0) + 0.18 * h(col + 0.5) + 0.08 * h(fi);
+  float t = clamp((uFall - delay) / 0.5, 0.0, 1.0);
+  float size = uLay.x * uRect.z / 28.0;
+  vec2 corner0 = uRect.xy + (org + bi / 28.0 * uLay.x) * uRect.z;
+  if (t >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  float dy = floor(t * t * max(uView.y - corner0.y + size, size) / size) * size;
+  vec2 pos = corner0 + corner * size + vec2(0.0, dy);
+  gl_Position = vec4(pos.x / uView.x * 2.0 - 1.0, 1.0 - pos.y / uView.y * 2.0, 0.0, 1.0);
+  vCol = c.rgb; vF = corner * size; vSize = size;
+}`;
+
+const FS_POUR = `#version 300 es
+${COMMON}
+in vec3 vCol; in vec2 vF; in float vSize;
+out vec4 o;
+void main(){ float a = hair(vF, vSize); o = vec4(vCol * a, a); }`;
+
+function program(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {};
+  for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+    const name = gl.getActiveUniform(p, i).name;
+    u[name] = gl.getUniformLocation(p, name);
+  }
+  return { p, u };
+}
+
+async function rasterise(lead, T, G, ts) {
+  const W = 2 * T + G;
+  const defs = document.querySelector('body > svg defs').innerHTML;
+  const body = TILES.map((t, i) => {
+    const x = (i % 2) * (T + G), y = Math.floor(i / 2) * (T + G);
+    const vb = lead.children[i].querySelector('svg').getAttribute('viewBox');
+    const line = t.line ? `<rect x="${x + 0.5}" y="${y + 0.5}" width="${T - 1}" height="${T - 1}" rx="${T * 0.125 - 0.5}" fill="none" stroke="${PAL.ink}" stroke-width="1"/>` : '';
+    return `<rect x="${x}" y="${y}" width="${T}" height="${T}" rx="${T * 0.125}" fill="${t.bg}"/>${line}` +
+      `<svg x="${x + T * 0.125}" y="${y + T * 0.125}" width="${T * 0.75}" height="${T * 0.75}" viewBox="${vb}" overflow="visible"><g fill="${t.fg}"><use href="#${t.use}"/></g></svg>`;
+  }).join('');
+  const w = Math.round(W * ts);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${w}" viewBox="0 0 ${W} ${W}"><defs>${defs}</defs>${body}</svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = c.height = w;
+  c.getContext('2d').drawImage(img, 0, 0, w, w);
+  return c;
+}
+
+function favData() {
+  const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const d = new Uint8Array(28 * 7 * 4);
+  TILES.forEach((t, i) => FAV_OF[i].forEach((row, y) => [...row].forEach((ch, x) => {
+    const c = hex(ch === 'x' ? t.fg : t.bg), o = (y * 28 + i * 7 + x) * 4;
+    d.set([...c, 255], o);
+  })));
+  return d;
+}
+
+async function main() {
+  const hero = document.querySelector('.hero');
+  const lead = hero.querySelector('.cells.lead');
+  if (!root.classList.contains('hb') || !lead || lead.children.length !== 4 || !gsap || !SplitText) throw new Error('static');
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hb-gl';
+  canvas.setAttribute('aria-hidden', 'true');
+  const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: DEBUG });
+  if (!gl) throw new Error('no webgl2');
+  document.body.append(canvas);
+
+  const res = program(gl, VS_QUAD, FS_RES);
+  const pour = program(gl, VS_POUR, FS_POUR);
+  gl.bindVertexArray(gl.createVertexArray());
+
+  const tex = gl.createTexture(), fav = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, fav);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 28, 7, 0, gl.RGBA, gl.UNSIGNED_BYTE, favData());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const lay = { W: 1, T: 1, G: 0, ts: dpr, size: 1 };
+  async function build() {
+    lay.T = lead.children[0].offsetWidth;
+    lay.G = parseFloat(getComputedStyle(lead).columnGap) || 0;
+    lay.W = 2 * lay.T + lay.G;
+    const src = await rasterise(lead, lay.T, lay.G, lay.ts);
+    lay.size = src.width;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  function sizeCanvas() {
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  }
+  await document.fonts.ready;
+  await build();
+  sizeCanvas();
+  if (!root.classList.contains('hb')) throw new Error('static');
+  root.classList.add('hb-go');
+  addEventListener('resize', sizeCanvas);
+  let lastW = lead.offsetWidth, pending = null;
+  new ResizeObserver(() => {
+    if (lead.offsetWidth === lastW) return;
+    lastW = lead.offsetWidth;
+    clearTimeout(pending);
+    pending = setTimeout(build, 120);
+  }).observe(lead);
+
+  // The cascade: the favicon's 7 pixels a side, then 28 → 56 → 112 → 224, then the vector. Each step loads top to bottom, faster each time.
+  const st = { from: -1, to: -1, sweep: 0 };
+  const STEPS = [[-1, 0, 0.30, 0.26], [0, 2, 0.95, 0.15], [2, 3, 1.40, 0.12], [3, 4, 1.72, 0.1], [4, 5, 1.96, 0.08], [5, 6, 2.14, 0.06]];
+  const tl = gsap.timeline({ paused: true });
+  STEPS.forEach(([a, b, at, d]) => {
+    tl.set(st, { from: a, to: b, sweep: 0 }, at);
+    tl.to(st, { sweep: 1, duration: d, ease: 'none' }, at);
+  });
+
+  const bar = hero.querySelectorAll('.bar > *, .bar nav a');
+  const statement = SplitText.create(hero.querySelector('.statement'), { type: 'lines', mask: 'lines' });
+  const lede = SplitText.create(hero.querySelector('.lede'), { type: 'lines', mask: 'lines' });
+  gsap.set([hero.querySelector('.intro'), hero.querySelector('.bar')], { autoAlpha: 1 });
+  tl.from(bar, { yPercent: -100, autoAlpha: 0, duration: 0.7, ease: 'expo.out', stagger: 0.04 }, 2.05);
+  tl.from(statement.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 2.14);
+  tl.from(lede.lines, { yPercent: 110, duration: 1.0, ease: 'expo.out', stagger: 0.04 }, 2.34);
+  tl.call(() => { statement.revert(); lede.revert(); }, null, 3.6);
+
+  const skip = !isNaN(FORCED);
+  if (!isNaN(FREEZE)) tl.seek(FREEZE, false);
+  else if (skip) tl.progress(1);
+  else tl.play();
+
+  if (skip) setTimeout(() => scrollTo({ top: FORCED * innerHeight, behavior: 'instant' }), 300);
+
+  // Pointer: a lens that lowers the resolution under it; a press sends a ring of pixels outward.
+  const ptr = { x: 0, y: 0, in: false };
+  const lens = { x: 0, y: 0, k: 0 };
+  const pulse = { x: 0, y: 0, t0: -10 };
+  const toLead = (cx, cy) => {
+    const r = lead.getBoundingClientRect(), k = r.width / lay.W;
+    return [(cx - r.left) / k, (cy - r.top) / k];
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    [ptr.x, ptr.y] = toLead(e.clientX, e.clientY);
+    const m = lay.T * 0.15;
+    ptr.in = ptr.x > -m && ptr.y > -m && ptr.x < lay.W + m && ptr.y < lay.W + m;
+    if (ptr.in && lens.k < 0.01) { lens.x = ptr.x; lens.y = ptr.y; }
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { ptr.in = false; });
+  lead.addEventListener('pointerdown', e => {
+    [pulse.x, pulse.y] = toLead(e.clientX, e.clientY);
+    pulse.t0 = performance.now() / 1000;
+  });
+  const qp = q.get('lens');
+  if (qp) { const [a, b, c] = qp.split(',').map(Number); Object.assign(lens, { x: a * lay.W, y: b * lay.W, k: c ?? 1 }); ptr.in = 'pin'; }
+
+  const pp = q.get('pulse');
+  const pulseAge = pp ? (([a, b, c]) => { pulse.x = a * lay.W; pulse.y = b * lay.W; return c; })(pp.split(',').map(Number)) : null;
+  const damp = (a, b, l, dt) => a + (b - a) * (1 - Math.exp(-l * dt));
+  let last = performance.now(), live = null;
+  function setLive(on) {
+    if (on === live) return;
+    live = on;
+    canvas.style.visibility = on ? 'visible' : 'hidden';
+    root.classList.toggle('hb-rest', !on);
+  }
+
+  function frame() {
+    const now = performance.now(), dt = Math.min((now - last) / 1000, 1 / 20); last = now;
+    if (ptr.in !== 'pin') {
+      lens.x = damp(lens.x, ptr.x, 16, dt); lens.y = damp(lens.y, ptr.y, 16, dt);
+      lens.k = damp(lens.k, ptr.in ? 1 : 0, ptr.in ? 7 : 3.2, dt);
+      if (lens.k < 0.004) lens.k = 0;
+    }
+    const age = pulseAge ?? now / 1000 - pulse.t0;
+    const pAmp = age < 1.3 ? Math.pow(1 - age / 1.3, 1.4) : 0;
+    const s = Math.max(0, scrollY / innerHeight);
+    const deg = s < 0.03 ? 6 : Math.max(2, 6 - Math.ceil((s - 0.03) / 0.22 * 4));
+    const fall = (s - 0.25) / 0.5 * 1.08;
+    const intro = !(st.from === 6 || (st.to === 6 && st.sweep >= 1));
+    const on = intro || lens.k > 0 || pAmp > 0 || s > 0.03;
+    if (s > 1.3) { setLive(false); root.classList.remove('hb-rest'); return; }
+    setLive(on);
+    if (!on) return;
+
+    const r = lead.getBoundingClientRect(), k = r.width / lay.W;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const P = fall > 0 ? pour : res;
+    gl.useProgram(P.p);
+    const u = P.u;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.uTex, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fav); gl.uniform1i(u.uFav, 1);
+    gl.uniform2f(u.uView, canvas.width, canvas.height);
+    gl.uniform2f(u.uLay, lay.T, lay.G);
+    gl.uniform2f(u.uTexSize, lay.size, lay.size);
+    gl.uniform1f(u.uTexScale, lay.size / lay.W);
+    gl.uniform3f(u.uRect, r.left * dpr, r.top * dpr, k * dpr);
+    if (P === res) {
+      gl.disable(gl.BLEND);
+      gl.uniform3f(u.uStep, st.from, st.to, st.sweep >= 1 ? 1e9 : st.sweep * lay.W);
+      gl.uniform3f(u.uLens, lens.x, lens.y, lens.k);
+      gl.uniform1f(u.uLensR, lay.T * 0.62);
+      gl.uniform4f(u.uPulse, pulse.x, pulse.y, age * lay.T * 1.9, pAmp);
+      gl.uniform1f(u.uDeg, deg);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } else {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(u.uFall, fall);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 4 * 784);
+    }
+  }
+  gsap.ticker.add(frame);
+  window.__hb = { tl, st, lens, pulse };
+}
+
+main().catch(e => {
+  if (e.message !== 'static') console.warn('hero board B:', e);
+  root.classList.remove('hb');
+  document.querySelector('.hb-gl')?.remove();
+});
+</script>
+</body>
+</html>
