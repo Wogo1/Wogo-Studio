@@ -2,7 +2,7 @@
    Components validated in wogo-brandbook-v4.html and studio/rules.md: surfaces in rhythm (X), objects on them (IX),
    colour by surface and by object (VIII), Gerstner's 58 units (I), mono over photos (Images). */
 
-:root { --radius: 1rlh; --inset: 1rlh; --tab: 2rlh; }
+:root { --radius: 1rlh; --inset: 1.5rlh; --tab: 2rlh; }
 html { background: var(--ground); }
 
 .label { font-size: var(--size-text); line-height: 1rlh; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -83,7 +83,8 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .tile > * { text-box: trim-both cap alphabetic; }
 :is(.tile, .divider) > :is(.row, .meta-row, .tab) > * { text-box: trim-both cap alphabetic; }
 .crop { margin-block-end: calc(-1 * var(--inset)); white-space: nowrap; }
-.tile > :first-child { margin-block-end: auto; }
+.tile > :first-child { margin-block-end: auto; padding-block-end: var(--line); }
+.tile > .label, .player .track > span { text-wrap: balance; }
 .tile .row { display: flex; justify-content: space-between; gap: var(--line); }
 .tile .figure { margin-block: 0; }
 .v-blue   { background: var(--blue);   color: var(--ground); }
@@ -123,46 +124,53 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .divider.v-yellow { background: var(--yellow); color: var(--ink);    outline: 0; }
 .divider.v-dashed { outline-style: dashed; }
 
-/* Buttons: a pill track and a Rig asterisk that slides end to end (2026-12-06, after the « Studio⁹⁹ » slider). */
-:root { --knob: 1.5rlh; --ease-slide: cubic-bezier(0.23, 1, 0.32, 1); }
+/* Buttons: a pill track and a Rig asterisk that slides end to end (2026-12-06, after the « Studio⁹⁹ » slider).
+   Le bouton (rules.md IX): its own object. Two lines high, the knob a quarter line inside the outline, the label one line
+   from the knob and one line from the end (inset = radius). Around it, air measured from the outline, never from its text: two lines above, the inset below. */
+:root { --knob: 1.5rlh; --knob-inset: 0.25rlh; --control: calc(var(--knob) + 2 * var(--knob-inset)); --ease-slide: cubic-bezier(0.23, 1, 0.32, 1); }
 .sign { font-family: var(--font-rig); font-size: 2.6em; line-height: 0; -webkit-text-stroke: 0.003em currentColor; translate: 0 0.16em; }
 
 .slide {
-  position: relative; display: inline-flex; align-items: center; block-size: calc(var(--knob) + 0.25rlh);
-  padding-inline: calc(var(--knob) + var(--half)) var(--line); border-radius: 999px;
+  position: relative; display: inline-flex; align-items: center; block-size: var(--control);
+  padding-inline: calc(var(--knob-inset) + var(--knob) + var(--line)) var(--line); border-radius: 999px;
   outline: 1px solid currentColor; outline-offset: -1px; text-decoration: none; white-space: nowrap;
   transition: background-color 0.2s var(--ease-slide), color 0.2s var(--ease-slide), scale 0.12s var(--ease-slide);
 }
 /* 2026-12-06 — « une translation horizontale en ligne droite vers l'arrière du mot » : the asterisk keeps its slow turn
-   and only travels, straight, to the end of the word. Transforms only: the knob is a track as wide as the pill, the
-   asterisk sits at its start and the track moves by (100% − knob); the label moves back by (line − knob − half).
-   The pill never relayouts (Kowalski, props-transform-opacity). */
-.slide .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: calc(100% - 0.25rlh); display: grid; grid-template-columns: var(--knob); place-items: center; justify-content: start; transition: translate 0.3s var(--ease-slide); }
+   and only travels, straight, to the end of the word. Transforms only: the knob is a track as wide as the pill (less the
+   knob inset on each side), the asterisk sits at its start and the track moves by (100% − knob); the label moves back by
+   (knob inset + knob), from one line after the knob to one line from the start. Same measures on both sides, the pill
+   never relayouts (Kowalski, props-transform-opacity). */
+.slide .knob { position: absolute; inset-block: 0; inset-inline-start: var(--knob-inset); inline-size: calc(100% - 2 * var(--knob-inset)); display: grid; grid-template-columns: var(--knob); place-items: center; justify-content: start; transition: translate 0.3s var(--ease-slide); }
 .slide > span:last-child { display: inline-block; transition: translate 0.3s var(--ease-slide); }
 .slide:focus-visible { text-decoration: none; }
 .slide:focus-visible .knob { translate: calc(100% - var(--knob)) 0; }
-.slide:focus-visible > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+.slide:focus-visible > span:last-child { translate: calc(-1 * (var(--knob-inset) + var(--knob))) 0; }
 @media (hover: hover) and (pointer: fine) {
   .slide:hover { text-decoration: none; }
   .slide:hover .knob { translate: calc(100% - var(--knob)) 0; }
-  .slide:hover > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+  .slide:hover > span:last-child { translate: calc(-1 * (var(--knob-inset) + var(--knob))) 0; }
 }
 .slide:active { scale: 0.97; }
 .slide:active { background: currentColor; }
 .slide:active > * { color: var(--on, var(--ground)); }
+p:has(> .slide) { display: flex; text-box: none; }
+.tile > :is(p:has(> .slide), .switch) { margin-block-start: var(--line); }
+.player .track > span { text-box: trim-both cap alphabetic; }
+.player .track > .slide { margin-block-start: calc(var(--pair) - var(--half)); }
 
-.switch { position: relative; display: inline-flex; align-items: center; gap: var(--half); cursor: pointer; }
+.switch { position: relative; display: inline-flex; align-items: center; gap: var(--line); cursor: pointer; }
 .switch input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
-.switch .track { position: relative; inline-size: calc(var(--knob) * 2.4); block-size: calc(var(--knob) + 0.25rlh); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; transition: background-color 0.25s; }
-.switch .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide), color 0.25s; }
+.switch .track { position: relative; inline-size: calc(2 * var(--knob) + 2 * var(--knob-inset)); block-size: var(--control); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; transition: background-color 0.25s; }
+.switch .knob { position: absolute; inset-block: 0; inset-inline-start: var(--knob-inset); inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide), color 0.25s; }
 .switch input:checked + .track { background: currentColor; }
-.switch input:checked + .track .knob { inset-inline-start: calc(100% - var(--knob) - 0.125rlh); color: var(--on, var(--ground)); }
+.switch input:checked + .track .knob { inset-inline-start: calc(100% - var(--knob) - var(--knob-inset)); color: var(--on, var(--ground)); }
 .switch input:focus-visible + .track { outline-width: 2px; }
 
-.segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; padding: 0.125rlh; --n: 4; --k: 0; }
+.segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; padding: var(--knob-inset); --n: 4; --k: 0; }
 .segments input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
 .segments label { position: relative; z-index: 1; block-size: var(--knob); display: grid; place-items: center; padding-inline: var(--line); cursor: pointer; transition: color 0.25s; }
-.segments::before { content: ""; position: absolute; inset-block: 0.125rlh; inset-inline-start: 0.125rlh; inline-size: calc((100% - 0.25rlh) / var(--n)); border-radius: 999px; background: currentColor; translate: calc(var(--k) * 100%) 0; transition: translate 0.5s var(--ease-slide); }
+.segments::before { content: ""; position: absolute; inset-block: var(--knob-inset); inset-inline-start: var(--knob-inset); inline-size: calc((100% - 2 * var(--knob-inset)) / var(--n)); border-radius: 999px; background: currentColor; translate: calc(var(--k) * 100%) 0; transition: translate 0.5s var(--ease-slide); }
 .segments input:checked + label { color: var(--on, var(--ground)); }
 .segments input:focus-visible + label { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 999px; }
 .segments:has(> :nth-child(3):checked) { --k: 1; }
@@ -253,7 +261,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   .divider .tab { inline-size: calc(100cqi / 3); inset-inline-start: calc(var(--i) * 100cqi / 6); }
   .divider .voice { --fit: 17; }
   .divider .note, .divider .go { grid-column: 1 / -1; }
-  .divider .go { grid-row: 5; justify-self: start; margin-block-start: var(--line); }
+  .divider .go { grid-row: 5; justify-self: start; margin-block-start: var(--pair); }
   .photo-surface { aspect-ratio: 4 / 5; }
   .photo-object { aspect-ratio: 4 / 3; }
   /* A screen capture shrunk to a phone cannot carry text over it: its caption steps under the picture. */
@@ -291,15 +299,17 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .filter .count { display: none; }
 .filter:has(.f1:checked) .c1, .filter:has(.f2:checked) .c2, .filter:has(.f3:checked) .c3, .filter:has(.f4:checked) .c4, .filter:has(.f5:checked) .c5 { display: block; }
 @container (inline-size < 36rem) {
-  .filter .segments { grid-auto-flow: row; grid-auto-rows: var(--knob); border-radius: calc(var(--knob) / 2 + 0.125rlh); align-self: stretch; }
-  .filter .segments::before { inset-block: 0.125rlh auto; block-size: var(--knob); inline-size: calc(100% - 0.25rlh); translate: 0 calc(var(--k) * 100%); }
+  .filter .segments { grid-auto-flow: row; grid-auto-rows: var(--knob); border-radius: calc(var(--knob) / 2 + var(--knob-inset)); align-self: stretch; }
+  .filter .segments::before { inset-block: var(--knob-inset) auto; block-size: var(--knob); inline-size: calc(100% - 2 * var(--knob-inset)); translate: 0 calc(var(--k) * 100%); }
 }
 
 /* Asterisks that turn (2026-12-06, « des astérisques qui tournent »). Measured on Rig: the ink centre of * sits at
-   0.228 em across and 0.452 em down a normal line box; the knob spins slowly. Measured in the pill (2026-12-06), the ink
-   sat 4.1 px low and 0.9 px left of the pill's centre: the sign is lifted by 0.105 em and moved right by 0.022 em. */
+   0.228 em across and 0.452 em down a normal line box; the knob spins slowly. Rig's line box (1.3 em) is taller than
+   the knob: the knob centres its row even when it overflows (align-content), or the sign hangs from the top and drifts
+   with the button's height. Measured in the pill (2026-12-06): the ink sat 0.9 px left, moved right by 0.022 em. */
 @keyframes turn { to { rotate: 1turn; } }
-.knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.024em 0.088em; transform-origin: 0.228em 0.452em; }
+.knob { align-content: center; }
+.knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.024em 0.193em; transform-origin: 0.228em 0.452em; }
 .signs .spin { translate: none; }
 .switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
 .switch input:checked + .track .knob { rotate: 1turn; }
