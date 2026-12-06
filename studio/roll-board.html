@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Signs that roll</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+    /* 2026-12-06 — « plus d'animation » : the asterisk should travel sideways, links need motion, the arrow cursor
+       becomes a sign, and the page needs more life. One verb proposed for all of it: the signs roll.
+       Read against Emil Kowalski's rules (.claude/skills/emilkowal-animations), audited by studio/tools/motion-audit.js.
+       `--motion: show` marks a rule that claims the marketing exception (an entrance, a scroll story). */
+
+    :root { --roll: cubic-bezier(0.77, 0, 0.175, 1); --out: cubic-bezier(0.23, 1, 0.32, 1); }
+    body { background: var(--ground); color: var(--ink); }
+    .wrap { padding: var(--line) calc(var(--line) * 2) calc(var(--block) * 2); display: grid; gap: var(--block); }
+    .top { display: flex; justify-content: space-between; }
+    .top a { text-decoration: none; }
+    .intro { display: grid; gap: var(--line); max-inline-size: 60rem; }
+    .intro .statement { --size-statement: clamp(2.4rem, 6vw, 5.5rem); }
+    .lede { max-inline-size: 62ch; }
+    .q { display: grid; gap: var(--line); }
+    .q > header { display: grid; grid-template-columns: 4rlh 1fr; gap: var(--line); align-items: baseline; border-block-start: 1px solid currentColor; padding-block-start: var(--half); }
+    .q h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: var(--line); }
+    .card { display: grid; gap: var(--line); align-content: start; padding: var(--line); border-radius: var(--radius); outline: 1px solid currentColor; outline-offset: -1px; }
+    .card > .label:first-child { display: flex; justify-content: space-between; }
+    .card p:not(.label) { max-inline-size: 48ch; }
+    .on-blue { background: var(--blue); color: var(--ground); outline: 0; --on: var(--blue); }
+    .on-yellow { background: var(--yellow); color: var(--ink); outline: 0; --on: var(--yellow); }
+    .strip { display: grid; gap: var(--half); padding: var(--line); border-radius: calc(var(--radius) / 2); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--line); align-items: center; }
+    .verdict { font-size: var(--size-text); }
+
+    /* ---------- A · the asterisk travels sideways ----------
+       Shared by A1–A3: the button rebuilt on transforms only. The knob is a track as wide as the pill; the asterisk sits
+       at its start and the track translates by (100% − knob), so the pill never relayouts. The label shifts by
+       (line − knob − half) = −1 line. 280 ms instead of 500 ms (timing-300ms-max), press at 0.97 (transform-scale-097). */
+    .t { transition: background-color 0.2s var(--out), color 0.2s var(--out), scale 0.12s var(--out); }
+    .slide.t { padding-inline: calc(var(--knob) + var(--half)) var(--line); }
+    .slide.t .knob { inset-inline-start: 0.125rlh; inline-size: calc(100% - 0.25rlh); grid-template-columns: var(--knob); justify-content: start; rotate: none; transition: translate 0.28s var(--out); }
+    .t > span:last-child { display: inline-block; transition: translate 0.28s var(--out); }
+    .t .sign { transition: transform 0.28s var(--out); }
+    .t:focus-visible .knob { translate: calc(100% - var(--knob)) 0; }
+    .t:focus-visible > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+    .t:focus-visible .sign { transform: rotate(1turn); }
+    .t:active { scale: 0.97; }
+    @media (hover: hover) and (pointer: fine) {
+      .t:hover .knob { translate: calc(100% - var(--knob)) 0; }
+      .t:hover > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+      .t:hover .sign { transform: rotate(1turn); }
+    }
+
+    /* A1 — Sway: at rest the asterisk rolls a few pixels right and back in its seat, on the ground, like a marble that
+       never quite stops. Rolling, not sliding: 0.34 em of travel on a 1.41 em circumference = 0.24 turn. */
+    @keyframes sway {
+      from { translate: calc(0.002em - 0.12em) 0.193em; rotate: -0.085turn; }
+      to   { translate: calc(0.002em + 0.22em) 0.193em; rotate: 0.155turn; }
+    }
+
+    /* A2 — Shuttle: every eight seconds the button plays its own hover: it rolls across, waits, rolls back.
+       Buttons are out of phase (--i), so the page never moves all at once. */
+    @keyframes shuttle-knob  { 0%, 62% { translate: 0 0; } 66%, 90% { translate: calc(100% - var(--knob)) 0; } 94%, 100% { translate: 0 0; } }
+    @keyframes shuttle-label { 0%, 62% { translate: 0 0; } 66%, 90% { translate: calc(var(--line) - var(--knob) - var(--half)) 0; } 94%, 100% { translate: 0 0; } }
+    @keyframes shuttle-sign  { 0%, 62% { transform: rotate(0turn); } 66%, 90% { transform: rotate(1turn); } 94%, 100% { transform: rotate(0turn); } }
+
+    /* A3 — Rolls into place: tied to the scroll, like the surfaces. A button enters the screen with its asterisk at the
+       far end and rolls back to its seat by the time it reaches the reading line. Read once, then still. */
+    @keyframes home-knob  { from { translate: calc(100% - var(--knob)) 0; } to { translate: 0 0; } }
+    @keyframes home-label { from { translate: calc(var(--line) - var(--knob) - var(--half)) 0; } to { translate: 0 0; } }
+    @keyframes home-sign  { from { transform: rotate(1turn); } to { transform: rotate(0turn); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .a1 .sign { --motion: show; animation: sway 2.6s var(--roll) infinite alternate; }
+      .a2 .knob  { --motion: show; animation: shuttle-knob 8s var(--roll) infinite; animation-delay: calc(var(--i, 0) * -2.7s); }
+      .a2 > span:last-child { --motion: show; animation: shuttle-label 8s var(--roll) infinite; animation-delay: calc(var(--i, 0) * -2.7s); }
+      .a2 .sign  { --motion: show; animation: shuttle-sign 8s var(--roll) infinite; animation-delay: calc(var(--i, 0) * -2.7s); }
+      .a3 .knob  { --motion: show; animation: home-knob linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      .a3 > span:last-child { --motion: show; animation: home-label linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      .a3 .sign  { --motion: show; animation: home-sign linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      .a2:is(:hover, :focus-visible) :is(.knob, .sign), .a2:is(:hover, :focus-visible) > span:last-child,
+      .a3:is(:hover, :focus-visible) :is(.knob, .sign), .a3:is(:hover, :focus-visible) > span:last-child { animation: none; }
+    }
+
+    /* ---------- B · links ---------- */
+    .nav { display: flex; flex-wrap: wrap; gap: var(--pair); }
+    .nav a, .foot a { text-decoration: none; }
+    .foot { list-style: none; display: grid; }
+    .foot li { padding-block: calc(var(--half) / 2); border-block-start: 1px solid currentColor; }
+    .foot li:last-child { border-block-end: 1px solid currentColor; }
+
+    /* B1 — Draw: the rule is drawn from the left on the way in and leaves by the right on the way out (origin-aware).
+       In running text the link keeps its rule at rest (a link must read as a link) and the rule wipes through once. */
+    .b1 :is(.nav, .foot) a { background: linear-gradient(currentColor 0 0) no-repeat 100% 100% / 0 1px; padding-block-end: 1px; transition: background-size 0.25s var(--out); }
+    .b1 .prose a { text-decoration: none; background: linear-gradient(currentColor 0 0) no-repeat 0 100% / 100% 1px; padding-block-end: 1px; }
+    @keyframes wipe { 0% { background-size: 100% 1px; background-position: 100% 100%; } 45% { background-size: 0 1px; background-position: 100% 100%; } 55% { background-size: 0 1px; background-position: 0 100%; } 100% { background-size: 100% 1px; background-position: 0 100%; } }
+    @media (hover: hover) and (pointer: fine) {
+      .b1 :is(.nav, .foot) a:hover { background-position: 0 100%; background-size: 100% 1px; }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .b1 .prose a:hover { animation: wipe 0.45s var(--roll); }
+    }
+
+    /* B2 — Roll: the word rolls up and its double rises from below (a text-shadow one line down, clipped).
+       Running text: the rule lifts closer and thickens, no movement of the words. */
+    .b2 :is(.nav, .foot) a { display: inline-block; overflow: clip; vertical-align: top; }
+    .b2 :is(.nav, .foot) a > span { display: inline-block; text-shadow: 0 1lh currentColor; transition: translate 0.22s var(--out); }
+    .b2 .prose a { text-underline-offset: 0.3em; transition: text-underline-offset 0.2s var(--out), text-decoration-thickness 0.2s var(--out); }
+    .b2 .prose a:hover { text-underline-offset: 0.12em; text-decoration-thickness: 2px; }
+    @media (hover: hover) and (pointer: fine) {
+      .b2 :is(.nav, .foot) a:hover > span { translate: 0 -1lh; }
+    }
+
+    /* B3 — Sign: a Rig asterisk rolls in before the word, the one from the buttons. Running text: the link is selected,
+       ink sweeps behind it like ::selection on this site. */
+    .b3 :is(.nav, .foot) a { position: relative; }
+    .b3 :is(.nav, .foot) a::before {
+      content: "*"; position: absolute; inset-inline-end: calc(100% + 0.15em); inset-block-start: 50%;
+      font-family: var(--font-rig); font-size: 1.9em; line-height: 0; -webkit-text-stroke: 0.003em currentColor;
+      transform-origin: 0.228em 0.452em; translate: 0 -0.07em; opacity: 0; transform: translateX(-0.4em) rotate(-0.5turn);
+      transition: opacity 0.18s var(--out), transform 0.26s var(--out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .b3 :is(.nav, .foot) a:hover::before { opacity: 1; transform: translateX(0) rotate(0turn); }
+    }
+    .b3 .foot a { margin-inline-start: 1.2em; }
+    .b3 .prose a { background: linear-gradient(currentColor 0 0) no-repeat 100% 0 / 0 100%; transition: background-size 0.25s var(--out), color 0.12s var(--out); }
+    .b3 .prose a:hover { background-position: 0 0; background-size: 100% 100%; color: var(--on, var(--ground)); text-decoration-color: transparent; }
+
+    /* ---------- C · the cursor becomes a sign ----------
+       A cursor image is drawn without the page's fonts, so each sign is drawn as a path, ink on a white halo so it
+       reads on ground, blue, yellow and photos. Over a link, the same sign turns and goes blue: it rolls, like the knob. */
+    .c1 { cursor: var(--c1) 14 14, auto; }
+    .c1 :is(a, label, .t) { cursor: var(--c1-on) 14 14, pointer; }
+    .c2 { cursor: var(--c2) 12 12, crosshair; }
+    .c2 :is(a, label, .t) { cursor: var(--c2-on) 12 12, pointer; }
+    .c3 { cursor: var(--c3) 1 1, auto; }
+    .c3 :is(a, label, .t) { cursor: var(--c3-on) 1 1, pointer; }
+    :root {
+      --c1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath stroke='white' stroke-width='6' d='M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11'/%3E%3Cpath stroke='%23111' stroke-width='2.6' d='M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11'/%3E%3C/g%3E%3C/svg%3E");
+      --c1-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath stroke='white' stroke-width='6' d='M3 14h22M8.5 4.5l11 19M8.5 23.5l11-19'/%3E%3Cpath stroke='%231e40f9' stroke-width='3' d='M3 14h22M8.5 4.5l11 19M8.5 23.5l11-19'/%3E%3C/g%3E%3C/svg%3E");
+      --c2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none'%3E%3Cpath stroke='white' stroke-width='4' d='M12 1v22M1 12h22'/%3E%3Cpath stroke='%23111' stroke-width='1.5' d='M12 1v22M1 12h22'/%3E%3C/g%3E%3C/svg%3E");
+      --c2-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none'%3E%3Cpath stroke='white' stroke-width='5' d='M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2'/%3E%3Cpath stroke='%231e40f9' stroke-width='2.4' d='M4.2 4.2l15.6 15.6M4.2 19.8L19.8 4.2'/%3E%3C/g%3E%3C/svg%3E");
+      --c3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M1 1H3V3H5V5H7V7H9V9H11V11H13V13H7V15H5V17H3V19H1Z' fill='%23111' stroke='white' stroke-width='2' paint-order='stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+      --c3-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M1 1H3V3H5V5H7V7H9V9H11V11H13V13H7V15H5V17H3V19H1Z' fill='%231e40f9' stroke='white' stroke-width='2' paint-order='stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+    }
+    .cursor-zone { min-block-size: 9rlh; }
+    .specimen { display: flex; gap: var(--line); align-items: center; }
+    .specimen i { inline-size: 56px; block-size: 56px; background: no-repeat center / contain; }
+    .c1 .specimen i:first-of-type { background-image: var(--c1); } .c1 .specimen i:last-of-type { background-image: var(--c1-on); }
+    .c2 .specimen i:first-of-type { background-image: var(--c2); } .c2 .specimen i:last-of-type { background-image: var(--c2-on); }
+    .c3 .specimen i:first-of-type { background-image: var(--c3); } .c3 .specimen i:last-of-type { background-image: var(--c3-on); }
+
+    /* ---------- D · the page comes alive ---------- */
+    /* D1 — Entrance: the four cells rise one after the other out of their own frame (clip-path, no layout), then the
+       statement settles out of a short blur (polish-blur-bridge). Once per visit. */
+    .cells-demo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rlh; }
+    .cells-demo span { aspect-ratio: 1; display: grid; place-items: center; border-radius: calc(var(--radius) / 2); font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem); }
+    .cells-demo span:nth-child(1) { background: var(--blue); color: var(--ground); }
+    .cells-demo span:nth-child(2) { background: var(--ink); color: var(--ground); }
+    .cells-demo span:nth-child(3) { background: var(--yellow); }
+    .cells-demo span:nth-child(4) { outline: 1px solid currentColor; outline-offset: -1px; }
+    .d1 .statement { --size-statement: 1.9rem; }
+    @keyframes rise-a { from { clip-path: inset(100% 0 0 0 round 0.5rlh); } to { clip-path: inset(0 0 0 0 round 0.5rlh); } }
+    @keyframes rise-b { from { clip-path: inset(100% 0 0 0 round 0.5rlh); } to { clip-path: inset(0 0 0 0 round 0.5rlh); } }
+    @keyframes settle-a { from { opacity: 0; translate: 0 0.3em; filter: blur(4px); } }
+    @keyframes settle-b { from { opacity: 0; translate: 0 0.3em; filter: blur(4px); } }
+
+    /* D2 — Count: the widget figures count up from zero as their tile enters, on the scroll, through a registered
+       integer (@property). The real number stays in the text for screen readers; the counter only draws it. */
+    @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+    .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--half); }
+    .counts > div { display: grid; gap: var(--half); padding: var(--half); border-radius: calc(var(--radius) / 2); outline: 1px solid currentColor; outline-offset: -1px; }
+    .count { --n: var(--to); counter-reset: n var(--n); font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .count::after { content: counter(n); }
+    .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @keyframes count { from { --n: 0; } to { --n: var(--to); } }
+
+    /* D3 — Punctuation rolls in: the Rig sign at the end of a display word arrives last, rolling from the right into its
+       place as the word enters the screen. Same verb as the asterisk: travel and turn together. */
+    .words { display: grid; gap: var(--line); }
+    .words .voice { --fit: 14; font-size: clamp(3rem, 9vw, 7rem); }
+    .words .rp { display: inline-block; transform-origin: 50% 70%; }
+    @keyframes roll-in { from { transform: translateX(1.1em) rotate(0.6turn); opacity: 0; } 40% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .d1 .cells-demo span { --motion: show; animation: rise-a 0.7s var(--out) both; animation-delay: calc(var(--k) * 80ms); }
+      .d1 .statement { --motion: show; animation: settle-a 0.5s var(--out) 0.42s both; }
+      .d1:has(.replay:checked) .cells-demo span { animation-name: rise-b; }
+      .d1:has(.replay:checked) .statement { animation-name: settle-b; }
+      .count { --motion: show; animation: count linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      .words .rp { --motion: show; animation: roll-in linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top label"><a href="../index.html">WOGO</a><span>Studio · roll-board · 2026-12-06</span></header>
+
+  <section class="intro">
+    <h1 class="statement">Every sign on the page rolls<span class="rp rp--dot">.</span></h1>
+    <p class="lede">Four questions, three answers each. One verb for all of them: a Rig sign that travels and turns at the same time, like a wheel on the ground. The buttons, the links, the cursor and the titles borrow it. Hover, scroll, compare.</p>
+  </section>
+
+  <section class="q" aria-labelledby="qa">
+    <header><p class="label">A</p><h2 id="qa">The asterisk travels sideways</h2></header>
+    <p class="lede">Today it spins in place, twelve seconds a turn, and slides on hover. Below, the button is rebuilt on transforms only, 280 ms instead of 500, pressed at 0.97. Hover each to compare the slide.</p>
+    <div class="cards">
+      <article class="card">
+        <p class="label"><span>A0 · Today</span><span>Spin 12 s</span></p>
+        <p>The v0.9 button, untouched, for reference.</p>
+        <div class="row"><a class="slide label" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="strip on-blue row"><a class="slide label" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The brand book</span></a></div>
+      </article>
+      <article class="card">
+        <p class="label"><span>A1 · Sway</span><span>Always, small</span></p>
+        <p>At rest it rolls a few pixels right and back in its seat. Alive, never going anywhere.</p>
+        <div class="row"><a class="slide label t a1" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="strip on-blue row"><a class="slide label t a1" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The brand book</span></a></div>
+      </article>
+      <article class="card">
+        <p class="label"><span>A2 · Shuttle</span><span>Every 8 s</span></p>
+        <p>Now and then the button plays its own hover: rolls across, waits, rolls back. Buttons are out of phase.</p>
+        <div class="row"><a class="slide label t a2" href="#" style="--i: 0"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="strip on-blue row"><a class="slide label t a2" href="#" style="--i: 1"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The brand book</span></a></div>
+      </article>
+      <article class="card">
+        <p class="label"><span>A3 · Rolls into place</span><span>On scroll</span></p>
+        <p>Tied to the scroll like the surfaces: the asterisk enters at the far end and rolls home as the button reaches the reading line.</p>
+        <div class="row"><a class="slide label t a3" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read the project</span></a></div>
+        <div class="strip on-blue row"><a class="slide label t a3" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>The brand book</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="q" aria-labelledby="qb">
+    <header><p class="label">B</p><h2 id="qb">Links that answer the hand</h2></header>
+    <p class="lede">Three families: the bar, a link in running text, the footer list. Touch screens get no hover movement (it would stick after the tap).</p>
+    <div class="cards">
+      <article class="card b1">
+        <p class="label"><span>B1 · Draw</span><span>250 ms</span></p>
+        <nav class="nav label"><a href="#">Lab</a><a href="#">Notes</a><a href="#">Manifesto</a><a href="#">Brand book</a></nav>
+        <p class="prose">Each entry is a folder in its own colour; the <a href="#">identity project</a> shows how.</p>
+        <div class="strip on-blue"><ul class="foot label"><li><a href="#">Lab</a></li><li><a href="#">GitHub</a></li></ul></div>
+      </article>
+      <article class="card b2">
+        <p class="label"><span>B2 · Roll</span><span>220 ms</span></p>
+        <nav class="nav label"><a href="#"><span>Lab</span></a><a href="#"><span>Notes</span></a><a href="#"><span>Manifesto</span></a><a href="#"><span>Brand book</span></a></nav>
+        <p class="prose">Each entry is a folder in its own colour; the <a href="#">identity project</a> shows how.</p>
+        <div class="strip on-blue"><ul class="foot label"><li><a href="#"><span>Lab</span></a></li><li><a href="#"><span>GitHub</span></a></li></ul></div>
+      </article>
+      <article class="card b3">
+        <p class="label"><span>B3 · Sign</span><span>260 ms</span></p>
+        <nav class="nav label"><a href="#">Lab</a><a href="#">Notes</a><a href="#">Manifesto</a><a href="#">Brand book</a></nav>
+        <p class="prose">Each entry is a folder in its own colour; the <a href="#">identity project</a> shows how.</p>
+        <div class="strip on-blue"><ul class="foot label"><li><a href="#">Lab</a></li><li><a href="#">GitHub</a></li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="q" aria-labelledby="qc">
+    <header><p class="label">C</p><h2 id="qc">The cursor becomes a sign</h2></header>
+    <p class="lede">CSS only, no script: a drawn image per state. Move over each card, then over its link and button. A cursor cannot animate, so the turn happens between states: the sign turns when it meets something clickable.</p>
+    <div class="cards">
+      <article class="card c1 cursor-zone">
+        <p class="label"><span>C1 · Asterisk</span><span>Turns blue on links</span></p>
+        <p class="specimen label" aria-hidden="true"><i></i><span>Rest</span><i></i><span>Link</span></p>
+        <p>The knob's sign, drawn in six strokes. Over a <a href="#">link</a> it turns a twelfth and goes blue.</p>
+        <div class="strip on-blue row"><span>On blue</span><a class="slide label t" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read</span></a></div>
+        <div class="strip on-yellow row"><span>On yellow</span><a href="#">A link</a></div>
+      </article>
+      <article class="card c2 cursor-zone">
+        <p class="label"><span>C2 · Cross</span><span>Turns to ×</span></p>
+        <p class="specimen label" aria-hidden="true"><i></i><span>Rest</span><i></i><span>Link</span></p>
+        <p>A thin plus, the drafting table's crosshair. Over a <a href="#">link</a> it turns an eighth into a blue ×.</p>
+        <div class="strip on-blue row"><span>On blue</span><a class="slide label t" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read</span></a></div>
+        <div class="strip on-yellow row"><span>On yellow</span><a href="#">A link</a></div>
+      </article>
+      <article class="card c3 cursor-zone">
+        <p class="label"><span>C3 · Pixel arrow</span><span>Goes blue</span></p>
+        <p class="specimen label" aria-hidden="true"><i></i><span>Rest</span><i></i><span>Link</span></p>
+        <p>The arrow kept, but drawn in the favicon's square cells. Over a <a href="#">link</a> it fills blue.</p>
+        <div class="strip on-blue row"><span>On blue</span><a class="slide label t" href="#"><span class="knob" aria-hidden="true"><span class="sign">*</span></span><span>Read</span></a></div>
+        <div class="strip on-yellow row"><span>On yellow</span><a href="#">A link</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="q" aria-labelledby="qd">
+    <header><p class="label">D</p><h2 id="qd">The page comes alive</h2></header>
+    <p class="lede">Three candidates, not exclusive. Each one moves once and then holds still: the page lives at the moment you arrive somewhere, not all the time.</p>
+    <div class="cards">
+      <article class="card d1">
+        <p class="label"><span>D1 · Entrance</span><span>Once, on load</span></p>
+        <div class="cells-demo" aria-hidden="true"><span style="--k: 0">W</span><span style="--k: 1">O</span><span style="--k: 2">G</span><span style="--k: 3">O</span></div>
+        <p class="statement">From somewhere high tech <span class="rp rp--sign">&amp;</span> analog<span class="rp rp--dot">.</span></p>
+        <label class="switch label"><input type="checkbox" class="replay"><span class="track" aria-hidden="true"><span class="knob"><span class="sign">*</span></span></span><span>Replay</span></label>
+      </article>
+      <article class="card d2">
+        <p class="label"><span>D2 · Count</span><span>On scroll</span></p>
+        <p>The widget figures count up from zero as their tile comes in. Scroll back up and down to see it again.</p>
+        <div class="counts">
+          <div class="on-blue"><span class="label">Week</span><span class="count" style="--to: 49"><span class="sr">49</span></span></div>
+          <div class="on-yellow"><span class="label">Commits</span><span class="count" style="--to: 26"><span class="sr">26</span></span></div>
+          <div><span class="label">Boards</span><span class="count" style="--to: 19"><span class="sr">19</span></span></div>
+        </div>
+      </article>
+      <article class="card d3">
+        <p class="label"><span>D3 · Punctuation rolls in</span><span>On scroll</span></p>
+        <p>The Rig sign after a big word arrives last, rolling into its place.</p>
+        <div class="words">
+          <p class="voice">Lab<span class="rp">,</span></p>
+          <p class="voice">Notes<span class="rp rp--dot">.</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="q" aria-labelledby="qv">
+    <header><p class="label">✓</p><h2 id="qv">How it was checked</h2></header>
+    <p class="lede verdict">Each variant was run through <code>studio/tools/motion-audit.js</code>, a reading of Kowalski's rules against the live stylesheet: hover movement gated to real pointers, every animation behind <code>prefers-reduced-motion</code>, no transition over 300 ms outside the marketing exception, only transforms, opacity and paint animated, no default <code>ease</code>. The v0.9 stylesheet gives 18 findings (500 ms slides, padding and inset animated, hover movement on touch screens); the variants on this board give none.</p>
+  </section>
+</div>
+</body>
+</html>

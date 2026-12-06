@@ -205,6 +205,14 @@ Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la r�
 
 **Les astérisques tournent** (2026-12-06, « il manque encore des boutons et des astérisques qui tournent ») : seule exception au mouvement entre surfaces. L'astérisque Rig d'un bouton tourne lentement sur lui-même (un tour en 12 s), autour du centre de son encre mesuré (0,228 em, 0,452 em) ; quand le bouton glisse ou bascule, il roule d'un tour. Rien d'autre ne bouge dans une surface.
 
+**Les signes et la main** (2026-12-06, « plus d'animation », planche `roll-board.html`, choix A · B1 · C3 · D3). Le mouvement entre surfaces reste la règle ; trois exceptions s'ajoutent aux astérisques, toutes en CSS natif, sans script :
+- **Le bouton** : au survol, l'astérisque garde sa rotation de 12 s et file en ligne droite vers l'arrière du mot, le libellé recule d'une ligne. Transforms seulement (la pilule ne se recalcule pas), 300 ms, pression à 0,97. Le centre de l'encre est calé sur le centre de la pilule (mesuré au pixel : il tombait 4,1 px trop bas).
+- **Les liens** : dans la barre et le pied, le trait se dessine depuis la gauche et repart par la droite ; dans le texte, le lien garde son trait au repos et le trait passe une fois.
+- **Le curseur** : la flèche, dessinée dans les cellules carrées du favicon, encre sur halo blanc ; elle passe au bleu sur tout ce qui se clique.
+- **La ponctuation** : le signe Rig d'un mot display arrive en dernier, en roulant depuis la droite, quand le mot entre à l'écran.
+
+Le mouvement au survol ne joue qu'avec un vrai pointeur (`hover: hover` et `pointer: fine`). Chaque règle passe `studio/tools/motion-audit.js` (les règles d'Emil Kowalski lues sur la feuille de style vivante) avant d'arriver sur une page.
+
 **Mouvement réduit** (`prefers-reduced-motion`) : rien n'est fixé à l'écran. Chaque surface chevauche la précédente d'un rayon : l'état final du passage, en place, dessiné, pas une désactivation.
 
 **Abandonnés** (2026-12-03) : les verbes d'apparition des éléments — la coupe, la levée, la trame (« je préférais le parallax d'une surface à l'autre plutôt que l'apparition des encarts ») ; le glissement par-dessus (A) et le rideau (C) ; l'enchaînement systématique de toutes les surfaces en passage B.

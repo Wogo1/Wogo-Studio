@@ -9,7 +9,6 @@ html { background: var(--ground); }
 .lede { font-size: var(--size-text); line-height: 1rlh; }
 .mark { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* I — Gerstner's columns (studio/tools/g58_classes.py) */
@@ -132,11 +131,23 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   position: relative; display: inline-flex; align-items: center; block-size: calc(var(--knob) + 0.25rlh);
   padding-inline: calc(var(--knob) + var(--half)) var(--line); border-radius: 999px;
   outline: 1px solid currentColor; outline-offset: -1px; text-decoration: none; white-space: nowrap;
-  transition: padding 0.5s var(--ease-slide), background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s var(--ease-slide), color 0.2s var(--ease-slide), scale 0.12s var(--ease-slide);
 }
-.slide .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide); }
-.slide:hover, .slide:focus-visible { padding-inline: var(--line) calc(var(--knob) + var(--half)); text-decoration: none; }
-.slide:hover .knob, .slide:focus-visible .knob { inset-inline-start: calc(100% - var(--knob) - 0.125rlh); }
+/* 2026-12-06 — « une translation horizontale en ligne droite vers l'arrière du mot » : the asterisk keeps its slow turn
+   and only travels, straight, to the end of the word. Transforms only: the knob is a track as wide as the pill, the
+   asterisk sits at its start and the track moves by (100% − knob); the label moves back by (line − knob − half).
+   The pill never relayouts (Kowalski, props-transform-opacity). */
+.slide .knob { position: absolute; inset-block: 0; inset-inline-start: 0.125rlh; inline-size: calc(100% - 0.25rlh); display: grid; grid-template-columns: var(--knob); place-items: center; justify-content: start; transition: translate 0.3s var(--ease-slide); }
+.slide > span:last-child { display: inline-block; transition: translate 0.3s var(--ease-slide); }
+.slide:focus-visible { text-decoration: none; }
+.slide:focus-visible .knob { translate: calc(100% - var(--knob)) 0; }
+.slide:focus-visible > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+@media (hover: hover) and (pointer: fine) {
+  .slide:hover { text-decoration: none; }
+  .slide:hover .knob { translate: calc(100% - var(--knob)) 0; }
+  .slide:hover > span:last-child { translate: calc(var(--line) - var(--knob) - var(--half)) 0; }
+}
+.slide:active { scale: 0.97; }
 .slide:active { background: currentColor; }
 .slide:active > * { color: var(--on, var(--ground)); }
 
@@ -159,7 +170,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .segments:has(> :nth-child(7):checked) { --k: 3; }
 .segments:has(> :nth-child(9):checked) { --k: 4; }
 
-@media (prefers-reduced-motion: reduce) { .slide, .slide .knob, .switch .knob, .switch .track, .segments::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .slide, .slide .knob, .slide > span:last-child, .switch .knob, .switch .track, .segments::before { transition: none; } }
 .v-ink, .e-blue, .v-blue { --on: var(--ink); }
 .e-blue, .v-blue { --on: var(--blue); }
 .e-yellow, .v-yellow { --on: var(--yellow); }
@@ -285,12 +296,50 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 }
 
 /* Asterisks that turn (2026-12-06, « des astérisques qui tournent »). Measured on Rig: the ink centre of * sits at
-   0.228 em across and 0.452 em down a normal line box; the knob spins slowly, and rolls one turn as it slides. */
+   0.228 em across and 0.452 em down a normal line box; the knob spins slowly. Measured in the pill (2026-12-06), the ink
+   sat 4.1 px low and 0.9 px left of the pill's centre: the sign is lifted by 0.105 em and moved right by 0.022 em. */
 @keyframes turn { to { rotate: 1turn; } }
-.knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.002em 0.193em; transform-origin: 0.228em 0.452em; }
+.knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.024em 0.088em; transform-origin: 0.228em 0.452em; }
 .signs .spin { translate: none; }
-.slide .knob, .switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
-.slide:hover .knob, .slide:focus-visible .knob, .switch input:checked + .track .knob { rotate: 1turn; }
+.switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
+.switch input:checked + .track .knob { rotate: 1turn; }
 @media (prefers-reduced-motion: no-preference) {
   .knob .sign, .signs .spin { animation: turn 12s linear infinite; }
+}
+
+/* Links that answer the hand (2026-12-06, studio/roll-board.html B1). The rule is drawn from the left on the way in and
+   leaves by the right on the way out. In running text a link keeps its rule at rest and the rule wipes through once. */
+.bar nav a, .links a { text-decoration: none; background: linear-gradient(currentColor 0 0) no-repeat 100% 100% / 0 1px; padding-block-end: 1px; transition: background-size 0.25s var(--ease-slide); }
+.bar nav a[aria-current] { text-decoration: none; background-size: 100% 1px; }
+:where(p, dd, li, h1, h2, h3) > a:not([class]) { text-decoration: none; background: linear-gradient(currentColor 0 0) no-repeat 0 100% / 100% 1px; padding-block-end: 1px; }
+.links a { background-size: 0 1px; }
+@keyframes wipe {
+  0%   { background-size: 100% 1px; background-position: 100% 100%; }
+  45%  { background-size: 0 1px;    background-position: 100% 100%; }
+  55%  { background-size: 0 1px;    background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar nav a:hover, .links a:hover { background-position: 0 100%; background-size: 100% 1px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(p, dd, li, h1, h2, h3) > a:not([class]):hover { animation: wipe 0.45s cubic-bezier(0.77, 0, 0.175, 1); }
+  .bar nav a[aria-current]:hover { animation: wipe 0.45s cubic-bezier(0.77, 0, 0.175, 1); }
+}
+
+/* The cursor is a sign (roll-board C3): the arrow kept, drawn in the favicon's square cells, ink on a white halo so it
+   reads on every surface and photo. Over anything clickable it fills blue. Drawn as a path: a cursor image has no
+   access to the page's fonts. */
+:root {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M1 1H3V3H5V5H7V7H9V9H11V11H13V13H7V15H5V17H3V19H1Z' fill='%23111' stroke='white' stroke-width='2' paint-order='stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --cursor-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M1 1H3V3H5V5H7V7H9V9H11V11H13V13H7V15H5V17H3V19H1Z' fill='%231e40f9' stroke='white' stroke-width='2' paint-order='stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+html { cursor: var(--cursor) 1 1, auto; }
+:is(a, label, button, summary, select, [role="button"]), :is(a, label) * { cursor: var(--cursor-on) 1 1, pointer; }
+
+/* Punctuation rolls in (roll-board D3): the Rig sign after a display word arrives last, rolling from the right into
+   its place as the word enters the screen. The asterisk's verb: travel and turn together. */
+@keyframes roll-in { from { transform: translateX(1.1em) rotate(0.6turn); opacity: 0; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sg, .voice) .rp { display: inline-block; transform-origin: 50% 70%; animation: roll-in linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; }
 }
