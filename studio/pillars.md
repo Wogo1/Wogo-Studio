@@ -8,6 +8,8 @@
 
 Plutôt que des piliers abstraits (« excellence », « créativité »), WOGO opère selon **4 territoires concrets** où des choses se font, plus **1 fil rouge intellectuel** qui informe les 4. Les territoires structurent la production ; le fil rouge donne l'angle.
 
+**Mise à jour 2026-12-08** (`vision.md`) : pas de client pour l'instant, le côté Studio est en veille ; c'est le côté World qui porte le lab. Le fil Pensée s'élargit à la fenêtre sur le futur (outils maison, open source, modules urbains, objets drôles) et à la curiosité sur notre super-humanité : ce que les nouveaux pouvoirs font de nous. Le code reste dans l'ADN même s'il s'écrit moins à la main.
+
 Chaque territoire se décline côté Studio (livraison, démonstration de compétence) et côté World (exploration, prototypage). Le pont entre les deux est ce qui rend WOGO singulier.
 
 ---
@@ -28,7 +30,7 @@ Chaque territoire se décline côté Studio (livraison, démonstration de compé
 
 ## 2. Code
 
-**Domaine** — front-end natif, automation, agents IA, solutions web complètes.
+**Domaine** — front-end natif, développement agentique, outils maison (skills, agents, scripts), open source, automation.
 
 **Côté Studio** — sites livrés (HTML/CSS natif, JS minimal), workflows automatisés pour clients (n8n, Make, agents IA via Claude/OpenAI), micro-applications, intégrations.
 
@@ -56,7 +58,7 @@ Chaque territoire se décline côté Studio (livraison, démonstration de compé
 
 ## 4. Matière
 
-**Domaine** — électronique, hardware, objets fabriqués, prototypage physique.
+**Domaine** — électronique, hardware, impression 3D, objets et expériences fabriqués, modules urbains simples, prototypage physique. C'est ici que le numérique poussé loin rencontre l'objet : la guinguette transportable (pièces modélisées par agents, imprimées en 3D) et le compteur de fortune en sont les premières pistes.
 
 **Côté Studio** *(à terme — embryonnaire pour l'instant)* — installations pour marques, objets connectés livrés, ponts physique-digital, scénographies éphémères.
 
@@ -72,7 +74,7 @@ Chaque territoire se décline côté Studio (livraison, démonstration de compé
 
 **Statut** — pas un cinquième territoire (ce n'est pas un domaine de production), mais le **terreau intellectuel** qui informe les 4 autres.
 
-**Domaine** — réflexion sur les futurs d'internet, sobriété numérique, création post-fossil, histoire du design éditorial (figures, écoles, tournants), penseurs du web post-bulle.
+**Domaine** — la fenêtre sur le futur, à hauteur de main : l'humain augmenté avec humilité, la débrouillardise et la transmission retrouvées grâce à l'IA, l'open source, le lien social par l'objet. Puis les fondations : sobriété numérique, création post-fossil, histoire du design éditorial, penseurs du web post-bulle.
 
 **Quelques figures de référence** *(à enrichir au fil du temps)* :
 - Design éditorial : Massimo Vignelli, Wim Crouwel, Jonathan Hoefler, Bruno Munari, Edward Tufte, Tomás Maldonado.
