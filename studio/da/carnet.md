@@ -146,3 +146,8 @@ Observation du DA : une phrase courte change tout. « High tech & analog. » en 
 **Fait.** Le brand book passe en V1 : Grid. (grille + espace) · Type. (tailles + Rig) · Colour. · Objects, (intercalaires, widgets, boutons, le mouvement) · Mark. Les douze règles quittent leur chapitre et suivent la couverture. Les surfaces-événements alternent bleu, jaune, bleu, jaune, bleu ; le pied passe au jaune. Le texte dit désormais le passage entre pages et la clé en couleur. En passant : la couverture avait hérité de la légende mono de la v0.17 avec des signes Rig, interdits dans le mono ; retirés. Le nom de fichier reste `wogo-brandbook-v4.html` pour ne casser aucun lien.
 **Reste ouvert.** Aligner la voix (62svh sur le site, 64svh sur les planches) ; l'interrupteur et le sélecteur restent en contour, à côté des boutons pleins.
 
+
+## 2026-12-11 — L'interrupteur et le sélecteur
+
+**Question.** « Passe l'interrupteur et le sélecteur en plein. »
+**Fait.** Comme les boutons : rail plein dans la couleur du texte ; le disque de l'interrupteur (avec l'astérisque) et la pastille du sélecteur dans la couleur de la surface. Plus aucun contrôle en contour. Règle IX complétée. Vérifié sur l'accueil à 1440 px : la grille s'affiche, le lecteur passe de 01 à 02.

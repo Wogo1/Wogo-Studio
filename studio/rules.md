@@ -135,6 +135,7 @@ Calages (mesurés, pas à l'œil ; détail dans `rules-history.md`) :
 
 **Le bouton** (`.slide`), l'interrupteur (`.switch`), le sélecteur (`.segments`) sont des objets, pas du texte : ils ne se calent jamais sur la boîte d'une ligne.
 - **Plein** : la pilule prend la couleur du texte, l'étiquette celle de la surface ; l'astérisque tourne dans un disque de la couleur de la surface, comme une touche. La clé (VIII) prend l'autre couleur.
+- L'interrupteur et le sélecteur sont pleins eux aussi : le rail dans la couleur du texte ; le disque de l'interrupteur et la pastille du sélecteur dans la couleur de la surface. L'état se lit à la position.
 - Hauteur 2 lignes ; disque (`--knob`) 1,5 ligne, à ¼ de ligne du bord ; rayon = demi-hauteur.
 - Dedans : 1 ligne entre le disque et l'étiquette, 1 ligne jusqu'au bout. Dans un sélecteur, 1 ligne de chaque côté du texte d'un segment ; dans un interrupteur, 1 ligne entre le rail et son étiquette.
 - Autour : l'air se mesure au contour du bouton, jamais à son texte. 1 ligne entre le texte qui précède et le bouton (2 dans le lecteur), le retrait de l'objet jusqu'au bord de la tuile. Le paragraphe qui porte un bouton n'est pas rogné (`text-box`).

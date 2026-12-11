@@ -169,7 +169,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   .slide:hover > span:last-child { translate: calc(-1 * (var(--knob-inset) + var(--knob))) 0; }
 }
 .slide:active { scale: 0.97; }
-/* v0.18 — the charter V1 (studio/button-board.html, « B partout et C une fois par page »). B: the pill is filled with the
+/* v0.18–v0.20 — the charter V1 (the switch and the selector follow in v0.20, full as well) (studio/button-board.html, « B partout et C une fois par page »). B: the pill is filled with the
    text colour, the label takes the surface colour, the asterisk sits in a disc of the surface colour, like a key.
    C, .slide--key: once per page, the main action takes the other colour of the system (rule VIII): blue on the ground and
    on yellow, yellow on blue. */
@@ -187,17 +187,16 @@ p:has(> .slide) { display: flex; text-box: none; }
 
 .switch { position: relative; display: inline-flex; align-items: center; gap: var(--line); cursor: pointer; }
 .switch input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
-.switch .track { position: relative; inline-size: calc(2 * var(--knob) + 2 * var(--knob-inset)); block-size: var(--control); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; transition: background-color 0.25s; }
-.switch .knob { position: absolute; inset-block: 0; inset-inline-start: var(--knob-inset); inline-size: var(--knob); display: grid; place-items: center; transition: inset-inline-start 0.5s var(--ease-slide), color 0.25s; }
-.switch input:checked + .track { background: currentColor; }
-.switch input:checked + .track .knob { inset-inline-start: calc(100% - var(--knob) - var(--knob-inset)); color: var(--on, var(--ground)); }
-.switch input:focus-visible + .track { outline-width: 2px; }
+.switch .track { position: relative; inline-size: calc(2 * var(--knob) + 2 * var(--knob-inset)); block-size: var(--control); border-radius: 999px; background: currentColor; }
+.switch .knob { position: absolute; inset-block: var(--knob-inset); inset-inline-start: var(--knob-inset); inline-size: var(--knob); display: grid; place-items: center; border-radius: 50%; background: var(--on, var(--ground)); transition: inset-inline-start 0.5s var(--ease-slide); }
+.switch input:checked + .track .knob { inset-inline-start: calc(100% - var(--knob) - var(--knob-inset)); }
+.switch input:focus-visible + .track { outline: 2px solid currentColor; outline-offset: 2px; }
 
-.segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 999px; outline: 1px solid currentColor; outline-offset: -1px; padding: var(--knob-inset); --n: 4; --k: 0; }
+.segments { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: 999px; background: currentColor; padding: var(--knob-inset); --n: 4; --k: 0; }
 .segments input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
-.segments label { position: relative; z-index: 1; block-size: var(--knob); display: grid; place-items: center; padding-inline: var(--line); cursor: pointer; transition: color 0.25s; }
-.segments::before { content: ""; position: absolute; inset-block: var(--knob-inset); inset-inline-start: var(--knob-inset); inline-size: calc((100% - 2 * var(--knob-inset)) / var(--n)); border-radius: 999px; background: currentColor; translate: calc(var(--k) * 100%) 0; transition: translate 0.5s var(--ease-slide); }
-.segments input:checked + label { color: var(--on, var(--ground)); }
+.segments label { position: relative; z-index: 1; block-size: var(--knob); display: grid; place-items: center; padding-inline: var(--line); cursor: pointer; color: var(--on, var(--ground)); transition: color 0.25s; }
+.segments::before { content: ""; position: absolute; inset-block: var(--knob-inset); inset-inline-start: var(--knob-inset); inline-size: calc((100% - 2 * var(--knob-inset)) / var(--n)); border-radius: 999px; background: var(--on, var(--ground)); translate: calc(var(--k) * 100%) 0; transition: translate 0.5s var(--ease-slide); }
+.segments input:checked + label { color: inherit; }
 .segments input:focus-visible + label { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 999px; }
 .segments:has(> :nth-child(3):checked) { --k: 1; }
 .segments:has(> :nth-child(5):checked) { --k: 2; }
@@ -339,7 +338,7 @@ p:has(> .slide) { display: flex; text-box: none; }
 .knob { align-content: center; }
 .knob .sign, .signs .spin { display: inline-block; line-height: normal; translate: 0.024em 0.193em; transform-origin: 0.228em 0.452em; }
 .signs .spin { translate: none; }
-.switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide), color 0.25s; }
+.switch .knob { transition: inset-inline-start 0.5s var(--ease-slide), rotate 0.5s var(--ease-slide); }
 .switch input:checked + .track .knob { rotate: 1turn; }
 @media (prefers-reduced-motion: no-preference) {
   .knob .sign, .signs .spin { animation: turn 12s linear infinite; }
