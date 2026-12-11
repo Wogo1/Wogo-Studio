@@ -34,7 +34,7 @@ def next_folder(pr, nx):
         <p class="meta-row label"><span>Project</span><span>{nx["meta"]}</span></p>
         <h3 class="voice">{nx["title"]}</h3>
         <p class="note">{nx["note"]}</p>
-        <p class="go"><a class="slide label" href="{nx["slug"]}.html">{KNOB}<span>Read the project</span></a></p>
+        <p class="go"><a class="slide slide--key label" href="{nx["slug"]}.html">{KNOB}<span>Read the project</span></a></p>
       </article>
     </div>
     <p class="back c1-1"><a class="slide label" href="../lab.html#{pr["slug"]}">{KNOB}<span>Back to the lab</span></a></p>

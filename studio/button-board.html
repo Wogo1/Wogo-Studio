@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — The button, one step further</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+    /* 2026-12-11 — the DA's board for the V1 charter (studio/da/carnet.md). « Des boutons avec l'étoile un peu plus visible,
+       car ils sont super cool. Je me demande si on testerait pas de mettre les boutons en couleur. »
+       The real .slide button from css/wogo.css, hover included; each row changes only who carries the colour. */
+
+    body { background: var(--ground); color: var(--ink); }
+    .wrap { padding: var(--line) calc(var(--line) * 2) calc(var(--block) * 2); display: grid; gap: var(--block); }
+    .top { display: flex; justify-content: space-between; gap: var(--line); align-items: baseline; }
+    .top a { text-decoration: none; }
+    .intro-b { display: grid; gap: var(--line); max-inline-size: 62rem; }
+    .intro-b .statement { --size-statement: clamp(2.4rem, 6vw, 5.5rem); }
+    .lede { max-inline-size: 70ch; }
+    .size { display: flex; gap: var(--half); align-items: center; flex-wrap: wrap; }
+    .size button { font: inherit; color: inherit; background: none; border: 0; outline: 1px solid currentColor; outline-offset: -1px; border-radius: 999px; padding: 0.35em 1.1em; cursor: pointer; }
+    .size button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+
+    .rows { display: grid; gap: var(--block); }
+    .row { display: grid; grid-template-columns: 16rem repeat(3, minmax(0, 1fr)); gap: var(--half); align-items: stretch; }
+    .row > header { display: grid; align-content: start; gap: var(--half); border-block-start: 1px solid currentColor; padding-block-start: var(--half); }
+    .row h2 { text-transform: none; letter-spacing: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1.05; margin: 0; }
+    .row header p { margin: 0; }
+    .cell { border-radius: calc(var(--radius) / 2); padding: var(--line); min-block-size: 11rlh; display: grid; align-content: space-between; gap: var(--line); }
+    .cell.on-ground { outline: 1px solid var(--ink); outline-offset: -1px; }
+    .cell p.label { margin: 0; }
+
+    /* The board's knob size: the site is 1.5 lines. */
+    .rows { --knob: var(--k, 1.5rlh); --control: calc(var(--knob) + 2 * var(--knob-inset)); }
+    .rows .slide .sign { font-size: calc(2.6em * var(--k-scale, 1)); }
+
+    /* Who is who on each surface: --fg the text, --sf the surface, --c the button colour, --c-ink the text on it.
+       The colour is always the other one (rule VIII: never two of the same colour in a row). */
+    .on-ground { --fg: var(--ink); --sf: var(--ground); --c: var(--blue); --c-ink: var(--ground); background: var(--ground); color: var(--ink); }
+    .on-blue   { --fg: var(--ground); --sf: var(--blue); --c: var(--yellow); --c-ink: var(--ink); background: var(--blue); color: var(--ground); }
+    .on-yellow { --fg: var(--ink); --sf: var(--yellow); --c: var(--blue); --c-ink: var(--ground); background: var(--yellow); color: var(--ink); }
+
+    .slide { isolation: isolate; }
+    .slide .knob::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 50%; translate: 0 -50%; inline-size: var(--knob); block-size: var(--knob); border-radius: 50%; background: var(--disc, transparent); z-index: -1; }
+    .slide .sign { color: var(--star, currentColor); }
+
+    /* Now (v0.17): the outline pill, the asterisk bare. Kept as it was, since v0.18 makes B the site's default. */
+    .now .slide { background: none; outline: 1px solid currentColor; outline-offset: -1px; --disc: transparent; }
+    .now .slide > span:last-child { color: inherit; }
+    .v-a .slide > span:last-child, .v-d .slide > span:last-child { color: inherit; }
+    .v-b .slide > span:last-child, .v-c .slide > span:last-child { color: inherit; }
+    .slide .knob::before { background: var(--disc, transparent); }
+    .v-a .slide, .v-d .slide { background: none; outline: 1px solid currentColor; outline-offset: -1px; }
+    /* A — the disc: the asterisk gets its own round, like a key. */
+    .v-a .slide { --disc: var(--fg); --star: var(--sf); }
+    /* B — full: the pill is filled with the text colour. */
+    .v-b .slide { background: var(--fg); color: var(--sf); outline: 0; --disc: var(--sf); --star: var(--fg); }
+    /* C — colour: the pill takes the other colour of the system. */
+    .v-c .slide { background: var(--c); color: var(--c-ink); outline: 0; --disc: var(--c-ink); --star: var(--c); }
+    /* D — the colour in the key only: the outline stays, the disc takes the colour. */
+    .v-d .slide { --disc: var(--c); --star: var(--c-ink); }
+    .v-b .slide:active, .v-c .slide:active { background: var(--fg); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top label"><a href="../index.html">WOGO</a><span>Board · 2026-12-11 · the DA · charter V1</span></header>
+
+  <section class="intro-b">
+    <h1 class="statement">The button<span class="rp rp--dot">.</span></h1>
+    <p class="lede">The real button of the site, hover included: the asterisk turns, slides to the end of the word. Each row changes only who carries the colour. The button colour is always the other one of the surface it sits on: blue on the ground and on yellow, yellow on blue.</p>
+    <div class="size label"><span>Asterisk</span>
+      <button type="button" data-k="1.5rlh" data-s="1" aria-pressed="true">1.5 lines, the site</button>
+      <button type="button" data-k="2rlh" data-s="1.33">2 lines</button>
+      <button type="button" data-k="2.5rlh" data-s="1.66">2.5 lines</button>
+    </div>
+  </section>
+
+  <div class="rows" id="rows"></div>
+
+</div>
+
+<script>
+  const KNOB = '<span class="knob" aria-hidden="true"><span class="sign">*</span></span>';
+  const ROWS = [
+    ['now', 'v0.17', 'An outline pill, the asterisk bare. Light, but the asterisk is the size of a letter.'],
+    ['v-a', 'A · The disc', 'The asterisk gets its own round, in the text colour, like a key. It reads before the word.'],
+    ['v-b', 'B · Full', 'The pill filled with the text colour, the disc in the surface colour. No new colour, more weight.'],
+    ['v-c', 'C · Colour', 'The pill in the other colour of the system, the asterisk in a disc. The reference you sent, in WOGO colours.'],
+    ['v-d', 'D · The colour in the key', 'The outline stays; only the disc takes the colour. The colour is a point, not a surface.'],
+  ];
+  const SURFACES = [['on-ground', 'On the ground', 'Read the project'], ['on-blue', 'On blue', 'The brand book'], ['on-yellow', 'On yellow', 'Back to the lab']];
+  document.getElementById('rows').innerHTML = ROWS.map(([cls, name, why]) => `
+    <article class="row ${cls}">
+      <header class="label"><h2>${name}</h2><p>${why}</p></header>
+      ${SURFACES.map(([s, where, label]) => `
+        <div class="cell ${s}">
+          <p class="label">${where}</p>
+          <p><a class="slide label" href="#">${KNOB}<span>${label}</span></a></p>
+        </div>`).join('')}
+    </article>`).join('');
+
+  document.querySelectorAll('.rows a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  const rows = document.getElementById('rows');
+  document.querySelectorAll('.size button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.size button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    rows.style.setProperty('--k', b.dataset.k);
+    rows.style.setProperty('--k-scale', b.dataset.s);
+  }));
+</script>
+</body>
+</html>

@@ -113,3 +113,21 @@ Observation du DA : une phrase courte change tout. « High tech & analog. » en 
 **Fait.** Le hero passe en légende sur le site (`index.html`, `css/wogo.css`), et la règle X dans `rules.md` est amendée. Les cellules sont le seul display ; la baseline et le chapeau sont en mono, à la taille du texte, en bas à droite, face au logo. La lumière et l'intro ligne à ligne ne changent pas. Vérifié à 1440 px et en largeur étroite.
 **Reste ouvert.** La baseline elle-même, « perfectible » selon l'utilisateur : la prochaine viendra de lui.
 
+
+---
+
+## 2026-12-11 — La charte V1
+
+**Question.** « Est-ce que le DA peut m'aider à finaliser la charte graphique pour passer en V1 ? Des décisions ont été prises qui pourraient simplifier le brand book. » Ce qui reste : les surfaces, le logo, les caractères spéciaux, les widgets, l'étoile qui tourne. Aller un cran plus loin, par exemple « des boutons avec l'étoile un peu plus visible, car ils sont super cool », et tester des boutons en couleur (référence envoyée : pilule orange, flèche dans un rond).
+
+**Fait.** `studio/button-board.html` : le vrai bouton du site, survol compris, sur les trois surfaces (sol, bleu, jaune), en cinq lignes : maintenant, A le disque (l'astérisque dans un rond), B plein, C couleur (la pilule dans l'autre couleur du système), D la couleur dans la clé (seul le disque est en couleur). La couleur du bouton est toujours l'autre que celle de la surface (VIII). Taille de l'astérisque réglable : 1,5 ligne (le site), 2 ou 2,5.
+
+**Inventaire.** `rules.md` fait 303 lignes, dont 53 amendements datés : la règle et son histoire sont mêlées. Le brand book a neuf chapitres très inégaux (Objects 77 lignes, Rules 10, Grid 12).
+
+**Avis du DA.** Le disque est le cran qui manquait : l'astérisque devient un objet, pas une lettre. C sur le sol et sur le jaune ; sur le bleu, le jaune plein est le plus fort. Pour la V1, séparer la règle de son histoire, et passer de neuf chapitres à cinq.
+
+**Verdict.** Entre B et C, « j'hésite ». Le DA rappelle que C contredit la règle VIII (« jamais en pastille ») et propose la hiérarchie de la référence : un seul bouton en couleur. Verdict : « B partout et C une fois par page. »
+
+**Fait (v0.18).** `css/wogo.css` : tous les boutons sont pleins (B), l'astérisque tourne dans un disque de la couleur de la surface. `.slide--key` : l'action principale prend l'autre couleur du système, une fois par page (accueil : le premier intercalaire ; Lab : le premier projet ; entrées : le dossier suivant, via `build_projects.py` ; brand book : « The lab »). Règles VIII et IX amendées. Vérifié à 1440 px sur l'accueil et une entrée.
+**Suite.** La simplification de la charte V1 : `rules.md` sans son histoire, le brand book en cinq chapitres. Pas encore lancée.
+

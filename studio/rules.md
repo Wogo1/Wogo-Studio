@@ -137,7 +137,7 @@ Une fois par surface. Une surface sans titre display (une surface ouverte qui co
 
 Palette (révisée 2026-11-30) : sol blanc neige légèrement froid (`oklch(0.958 0.006 240)`, ex-beige `#d9d7d1`), encre, bleu, jaune. **Le violet est retiré** : la vibration bleu/violet ne fait plus partie du système.
 
-Bleu et jaune n'existent qu'en fond plein. Jamais en pastille, jamais en accent de texte, jamais en bordure.
+Bleu et jaune n'existent qu'en fond plein. Jamais en pastille, jamais en accent de texte, jamais en bordure. **Une exception, une fois par page** (2026-12-11, v0.18, planche `button-board.html`, « B partout et C une fois par page ») : le bouton de l'action principale (`.slide--key`) prend l'autre couleur du système, bleu sur le sol et sur le jaune, jaune sur le bleu. Comme les autres ruptures, il n'en existe qu'un par page.
 Au plus deux valeurs par fond : un fond, une encre.
 Aucun glyphe n'a de couleur propre, Rig compris (tranché le 2026-11-30).
 
@@ -190,6 +190,7 @@ Détails de l'objet (planche `widget-board.html`) :
 - **Trois groupes, deux écarts** (2026-12-06, « les alignements sont un peu hasardeux… bizarre sur le widget bleu »). Une tuile se lit en deux groupes : l'en-tête (l'étiquette) et le corps (chiffre, légende, liste, puis l'action). **2 lignes entre l'en-tête et le corps**, au moins, même quand la tuile est courte et que le vide du haut disparaît ; **1 ligne dans le corps**. Le bouton reste près de la légende qu'il prolonge (révisé le 2026-12-06 : « c'était mieux avant avec le bloc plus proche du bouton »). Le retrait (1,5 ligne) borde le tout. Rythme d'une tuile courte : 1,5 · 2 · 1 · 1 · 1,5. Exception : dans le lecteur, centré, la piste et son bouton gardent 2 lignes. Une légende qui passe à la ligne s'équilibre (`text-wrap: balance`), et un tiret reste au bout de la ligne qu'il ferme.
 
 **Le bouton** (2026-12-06, « les éléments s'empilent de trop près, il faut faire respirer tout ça »). Bouton glissant (`.slide`), interrupteur (`.switch`) et sélecteur (`.segments`) sont des objets à part entière, pas du texte : ils ont leurs propres mesures et ne se calent jamais sur la boîte d'une ligne de texte.
+- **Plein** (2026-12-11, v0.18) : la pilule prend la couleur du texte, l'étiquette celle de la surface ; l'astérisque tourne dans un disque de la couleur de la surface, comme une touche. Plus de contour.
 - **Hauteur : 2 lignes** (48px). La pastille (`--knob`) fait 1,5 ligne, posée à ¼ de ligne du contour (`--knob-inset`) ; le rayon est la demi-hauteur, soit 1 ligne.
 - **Dedans** : l'étiquette est à 1 ligne de la pastille et à 1 ligne du bout (la demi-hauteur du bouton : son rayon). Au survol, pastille et étiquette échangent leurs côtés, les mesures restent les mêmes. Dans un sélecteur, chaque segment a 1 ligne de chaque côté de son texte. Dans un interrupteur, 1 ligne entre le rail et son étiquette.
 - **Autour** : l'air se mesure **au contour** du bouton, jamais à son texte. **1 ligne** entre l'encre du texte qui précède et le contour (2 dans le lecteur) ; le retrait de l'objet (1,5 ligne) entre le contour et le bord de la tuile. Le paragraphe qui porte un bouton n'est pas rogné (`text-box`) : sinon sa boîte se réduit à la capitale, le bouton déborde, et il ne reste que 8px.

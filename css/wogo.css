@@ -150,7 +150,7 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
 .slide {
   position: relative; display: inline-flex; align-items: center; block-size: var(--control);
   padding-inline: calc(var(--knob-inset) + var(--knob) + var(--line)) var(--line); border-radius: 999px;
-  outline: 1px solid currentColor; outline-offset: -1px; text-decoration: none; white-space: nowrap;
+  background: currentColor; isolation: isolate; text-decoration: none; white-space: nowrap;
   transition: background-color 0.2s var(--ease-slide), color 0.2s var(--ease-slide), scale 0.12s var(--ease-slide);
 }
 /* 2026-12-06 — « une translation horizontale en ligne droite vers l'arrière du mot » : the asterisk keeps its slow turn
@@ -169,8 +169,18 @@ main + .footer { margin-block-start: calc(-1 * var(--radius)); border-radius: va
   .slide:hover > span:last-child { translate: calc(-1 * (var(--knob-inset) + var(--knob))) 0; }
 }
 .slide:active { scale: 0.97; }
-.slide:active { background: currentColor; }
-.slide:active > * { color: var(--on, var(--ground)); }
+/* v0.18 — the charter V1 (studio/button-board.html, « B partout et C une fois par page »). B: the pill is filled with the
+   text colour, the label takes the surface colour, the asterisk sits in a disc of the surface colour, like a key.
+   C, .slide--key: once per page, the main action takes the other colour of the system (rule VIII): blue on the ground and
+   on yellow, yellow on blue. */
+.slide > span:last-child { color: var(--on, var(--ground)); }
+.slide .knob::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 50%; translate: 0 -50%; inline-size: var(--knob); block-size: var(--knob); border-radius: 50%; background: var(--on, var(--ground)); z-index: -1; }
+:root { --key: var(--blue); --key-ink: var(--ground); }
+.op-blue, .e-blue, .v-blue { --key: var(--yellow); --key-ink: var(--ink); }
+.op-yellow, .e-yellow, .v-yellow, .v-ink, .v-ground { --key: var(--blue); --key-ink: var(--ground); }
+.slide--key { color: var(--key); }
+.slide--key > span:last-child { color: var(--key-ink); }
+.slide--key .knob::before { background: var(--key-ink); }
 p:has(> .slide) { display: flex; text-box: none; }
 .player .track > span { text-box: trim-both cap alphabetic; }
 .player .track > .slide { margin-block-start: calc(var(--pair) - var(--half)); }
