@@ -207,6 +207,7 @@ Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la r�
 - Toujours un défilement simple entre deux passages B : événement → recul → ouverte → défilement → événement → recul → ouverte…
 
 **Le hero** (2026-12-05, d'après `page-rhythm.html`) : la première surface d'une page d'accueil est une surface-événement sur le sol, qui porte les cellules en tête et une intro (énoncé, chapeau) au lieu d'un mot supergraphic. Elle se fixe et recule comme les autres. C'est la seule exception à « une couleur, un mot ».
+**La légende** (2026-12-11, v0.17, planche `studio/hero-text-board.html`, choix A, « garder From somewhere ») : les cellules sont le seul display du hero. L'énoncé passe à la taille du texte, en mono, comme la légende d'une planche (III, l'échelle inversée) : il dit d'où vient la chose. Plus de signe Rig dans l'intro. Le vide à droite fait face au logo (IV).
 
 **Les tuiles vivent seulement sur les surfaces ouvertes.** Jamais sur une surface-événement. La coupe en bas de tuile (un mot dont le jambage est absorbé par le bord de la tuile) reste rare : une fois par page. Géométrie exacte (2026-12-06, « typography ne touche pas vraiment le bottom ») : la ligne de base pose sur le bord, tout le jambage disparaît ; jamais une lettre à moitié rognée qui flotte au-dessus.
 
@@ -221,7 +222,7 @@ Validé le 2026-12-03 (planches `motion-board.html`, `page-board.html`, et la r�
 Le mouvement au survol ne joue qu'avec un vrai pointeur (`hover: hover` et `pointer: fine`). Chaque règle passe `studio/tools/motion-audit.js` (les règles d'Emil Kowalski lues sur la feuille de style vivante) avant d'arriver sur une page.
 
 **La lumière du hero** (dérogation v0.11, 2026-12-06, règle XII ; planche `studio/hero-board-c.html`, comparée à `hero-boards.html` : « la C est incroyable »). Le paramètre changé est le verbe du mouvement, sur une seule surface : le hero de l'accueil. Les faces des lettres restent le vecteur du logo ; seule l'extrusion en trame bouge, comme l'ombre d'une lumière (`js/hero-light.js`, Canvas 2D, GSAP + SplitText depuis jsDelivr, versions figées).
-- Intro : les cellules se déplient, le soleil se lève, les extrusions s'allongent, tournent et se posent à l'angle dessiné ; l'énoncé et le chapeau montent ligne à ligne.
+- Intro : les cellules se déplient, le soleil se lève, les extrusions s'allongent, tournent et se posent à l'angle dessiné ; la légende et le chapeau montent ligne à ligne.
 - Le pointeur est la lumière, **seulement au-dessus du bloc des quatre cellules** (« il faut que le logo se stabilise quand on sort le curseur de l'espace des 4 carreaux »). Hors du bloc, les extrusions reviennent à l'angle dessiné et le SVG reprend la place : au repos, le logo est toujours le logo.
 - Au défilement, le soleil se couche (ombres longues) pendant le recul.
 - Écartés pour cette version : le verre en 3D (« le glass effect sur un logo en flat design altère la qualité de la typo »), la trame en particules, la construction suisse (A) et la résolution en pixels (B).

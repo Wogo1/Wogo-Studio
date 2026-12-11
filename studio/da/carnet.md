@@ -83,3 +83,33 @@ Faire de WOGO un projet du haut du panier, sans savoir encore où ça mène. Un 
 **Avis du DA.** B est le plus singulier : il fait du logo la porte du site. A + D est le plus juste pour la navigation. C est beau mais proche de la « levée » écartée le 2026-12-03. Les intercalaires : oui pour les collections (Lab, Notes plus tard), pas comme surface de toutes les pages.
 
 **Verdict.** A, « marche le mieux », mais sans le sol noir derrière. Fait : derrière la page qui recule, le sol blanc (`::view-transition { background: var(--ground) }`), sur le site et sur la planche.
+
+---
+
+## 2026-12-11 — Le texte du hero
+
+**Question.** « Le hero fait encore un peu slop avec le texte juste à côté du logo animé. » Garder le logo animé, monter la DA du texte de deux ou trois crans.
+
+**Diagnostic.** Le hero est un split hero : visuel à gauche, titre et paragraphe à droite, le gabarit de toutes les landing pages. Deux voix display côte à côte, les cellules et un énoncé sur quatre lignes, presque au même poids. L'énoncé est dans la taille « entre-deux » dont se méfie la règle VI, serré dans 22 colonnes, un mot par ligne.
+
+**Fait.** `studio/hero-text-board.html` : chaque cadre charge le vrai accueil (lumière et intro comprises) et ne réécrit que le texte du hero. Rien ne touche `index.html`.
+- A, la légende : échelle inversée (III), l'énoncé passe en mono à la taille du texte, les cellules sont le seul display.
+- B, la voix : les cellules reculent dans un coin, l'énoncé prend toute la largeur en deux lignes à la taille de la voix (V, la rupture unique).
+- C, la construction : l'énoncé se cale sur les rangées des cellules, « high tech » en haut, « & analog. » posé sur le bas.
+
+**Avis du DA.** B monte le plus de crans : un seul geste, du mono minuscule contre des mots géants. A est la plus radicale et la plus calme. C est juste, mais se lit comme « bien composé » plus que comme une idée.
+
+**Verdict.** « J'hésite. C'est peut-être aussi la baseline qui est trop longue ou pas forcément adéquate. On peut challenger les deux à la fois. »
+
+**Suite.** La planche devient un croisement mise en page × phrase, sur un seul cadre. Les phrases sont celles de l'utilisateur : la baseline, la baseline coupée à « High tech & analog. », trois lignes du manifesto (05, 06, 09), « pas de phrase », et un champ libre. Aucune n'est écrite par un agent : les boucles de texte agentiques ont déjà échoué (« trop écrit », « trop malin »).
+Observation du DA : une phrase courte change tout. « High tech & analog. » en C se lit enfin comme une construction (high tech sur la rangée du haut, analog sur celle du bas) ; en B, elle laisse aux cellules leur taille.
+
+**Verdict.** « J'ai envie de dire la légende, et choisir entre Build anything today ou From somewhere high tech & analog. C'est supposé être la baseline du projet mais je crois qu'elle est perfectible. »
+
+**Avis du DA.** En légende, la phrase se lit, elle ne se voit plus : elle doit dire quelque chose, pas sonner. Une légende dit d'où vient la chose ; « From somewhere high tech & analog. » le fait déjà, c'est une provenance. « Build anything today. » est un impératif : sous le logo, il se lit comme un bouton d'appel, et il est déjà la ligne 06 du manifesto. Si la baseline doit changer, la nouvelle phrase vient de l'utilisateur, brute, pas d'un agent.
+
+**Verdict.** « Garder From somewhere. »
+
+**Fait.** Le hero passe en légende sur le site (`index.html`, `css/wogo.css`), et la règle X dans `rules.md` est amendée. Les cellules sont le seul display ; la baseline et le chapeau sont en mono, à la taille du texte, en bas à droite, face au logo. La lumière et l'intro ligne à ligne ne changent pas. Vérifié à 1440 px et en largeur étroite.
+**Reste ouvert.** La baseline elle-même, « perfectible » selon l'utilisateur : la prochaine viendra de lui.
+

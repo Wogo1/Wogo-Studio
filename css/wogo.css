@@ -64,8 +64,10 @@ header.bar > :nth-child(2) { grid-column: 22 / 60; display: flex; justify-conten
 /* Hero: the cells lead (Le logo). */
 .hero { grid-template-rows: auto 1fr; padding-block: 0 var(--pair); }
 .hero .lead { grid-column: 2 / 34; grid-row: 2; align-self: end; inline-size: min(100%, calc(100svh - 7rlh)); }
-.hero .intro { grid-column: 38 / 60; grid-row: 2; align-self: end; display: grid; gap: var(--line); }
-.hero .statement { margin-inline-start: var(--hang); margin-block-end: var(--line); }
+/* v0.17 — rule III, the inverted scale: the cells are the only display; the baseline is their caption, at text size. */
+.hero .intro { grid-column: 38 / 54; grid-row: 2; align-self: end; display: grid; gap: var(--line); }
+.hero .statement { font-family: var(--font-mono); font-weight: 400; font-size: var(--size-text); line-height: 1rlh; letter-spacing: 0; margin: 0; text-box: none; }
+.hero .lede { max-inline-size: 44ch; }
 .cells { display: grid; grid-template-columns: 1fr 1fr; gap: var(--half); }
 .cells > * { aspect-ratio: 1; border-radius: 12.5%; display: grid; place-items: center; padding: 12.5%; }
 .cells .v-ground { outline: 1px solid var(--ink); outline-offset: -1px; color: var(--ink); }

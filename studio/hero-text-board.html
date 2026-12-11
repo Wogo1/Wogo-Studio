@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — The hero text</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+    /* 2026-12-11 — the DA's board (studio/da/carnet.md). « Le hero fait encore un peu slop » ; puis « c'est peut-être aussi la baseline :
+       on peut challenger les deux à la fois ». A layout crossed with a line. The lines are the user's own (manifesto, baseline),
+       or typed here; none is written by an agent. The frame loads the real home page, light and intro included,
+       and rewrites only the hero's text. Nothing here touches index.html. */
+
+    body { background: var(--ground); color: var(--ink); }
+    .wrap { padding: var(--line) calc(var(--line) * 2) calc(var(--block) * 2); display: grid; gap: var(--line); }
+    .top { display: flex; justify-content: space-between; gap: var(--line); align-items: baseline; }
+    .top a { text-decoration: none; }
+    .lede { max-inline-size: 70ch; }
+    .pick { display: grid; grid-template-columns: 9rem 1fr; gap: var(--half) var(--line); align-items: start; }
+    .opts { display: flex; flex-wrap: wrap; gap: var(--half); }
+    .opts button, .bar-b button { font: inherit; color: inherit; background: none; border: 0; outline: 1px solid currentColor; outline-offset: -1px; border-radius: 999px; padding: 0.35em 1.1em; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .opts button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+    .opts input { font: inherit; color: inherit; background: none; border: 0; outline: 1px solid currentColor; outline-offset: -1px; border-radius: 999px; padding: 0.35em 1.1em; min-inline-size: 24rem; }
+    .bar-b { display: flex; justify-content: space-between; align-items: baseline; gap: var(--line); border-block-start: 1px solid currentColor; padding-block-start: var(--half); }
+    .frame { position: relative; aspect-ratio: 1440 / 900; overflow: clip; border-radius: calc(var(--radius) / 2); outline: 1px solid currentColor; outline-offset: -1px; }
+    .frame iframe { position: absolute; inset: 0 auto auto 0; inline-size: 1440px; block-size: 900px; border: 0; transform-origin: 0 0; scale: var(--s, 0.5); }
+    .note { max-inline-size: 70ch; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top label"><a href="../index.html">WOGO</a><span>Board · 2026-12-11 · the DA</span></header>
+
+  <p class="lede">Cross a layout with a line. The cells stay as they are, light and intro included; only the words change. The lines are yours: the baseline, lines of the manifesto, or one you type (a « / » breaks the line).</p>
+
+  <div class="pick label">
+    <span>Layout</span>
+    <div class="opts" id="layouts">
+      <button type="button" data-k="now">Now, the split</button>
+      <button type="button" data-k="a">A, the caption</button>
+      <button type="button" data-k="b">B, the voice</button>
+      <button type="button" data-k="c">C, built on the cells</button>
+    </div>
+    <span>Line</span>
+    <div class="opts" id="lines">
+      <button type="button" data-k="0">From somewhere high tech &amp; analog.</button>
+      <button type="button" data-k="1">High tech &amp; analog.</button>
+      <button type="button" data-k="2">Build anything today.</button>
+      <button type="button" data-k="3">Curious first, sure of nothing.</button>
+      <button type="button" data-k="4">hello, world.</button>
+      <button type="button" data-k="5">No line</button>
+      <input type="text" id="own" placeholder="Your line…" aria-label="Your line">
+    </div>
+  </div>
+
+  <div class="bar-b label"><span id="what"></span><button type="button" id="replay">Replay</button></div>
+  <div class="frame"><iframe title="The hero" scrolling="no" tabindex="-1"></iframe></div>
+  <p class="note label" id="why"></p>
+
+</div>
+
+<script>
+  const SIGN = '<span class="rp rp--sign">&amp;</span>', DOT = '<span class="rp rp--dot">.</span>', COMMA = '<span class="rp">,</span>';
+  const LEDE = 'WOGO is a creative lab and a personal diary. I work where design, code &amp; story meet, exploring what creativity can be today. One version a week, with my mind and eyes wide open to possible futures.';
+
+  const LINES = [
+    ['From somewhere high tech', '& analog.'],
+    ['High tech', '& analog.'],
+    ['Build anything today.'],
+    ['Curious first,', 'sure of nothing.'],
+    ['hello, world.'],
+    [],
+  ];
+  const SOURCE = ['the baseline since v0.1', 'the baseline, cut to its two worlds', 'manifesto, line 06', 'manifesto, line 05', 'manifesto, line 09: the first thing a program says', 'no baseline: the cells and the lede alone'];
+
+  const LAYOUTS = {
+    now: { name: 'Now, the split', why: 'Visual left, headline and paragraph right: the split hero of every landing page. Two display voices side by side.', css: '' },
+    a: { name: 'A, the caption', why: 'Rule III, the inverted scale: the words at text size, like a plate caption. The cells are the only display; the void faces them.', css: `
+      .hero .intro { grid-column: 38 / 54; gap: var(--line); }
+      .hero .statement { font-family: var(--font-mono); font-weight: 400; font-size: var(--size-text); line-height: 1rlh; letter-spacing: 0; margin: 0; text-box: none; }
+      .hero .lede { max-inline-size: 44ch; }` },
+    b: { name: 'B, the voice', why: 'Rule V, the single rupture: the line takes the full width at the voice size, the lede is tiny mono, nothing in between. A short line leaves the cells their size.', css: `
+      .hero { grid-template-rows: auto 1fr auto; }
+      .hero .lead { grid-column: 2 / var(--lead-end); grid-row: 2; align-self: start; inline-size: auto; margin-block-start: var(--line); }
+      .hero .intro { display: contents; }
+      .hero .lede { grid-column: 42 / 60; grid-row: 2; align-self: start; margin-block-start: var(--line); max-inline-size: 46ch; }
+      .hero .statement { grid-column: 2 / 60; grid-row: 3; font-size: 100px; line-height: 0.92; letter-spacing: -0.01em; text-wrap: nowrap; margin-block: var(--line); }` },
+    c: { name: 'C, built on the cells', why: 'The words take their measures from the mark: the first line hangs from the top of the upper cells, the last sits on the bottom of the lower ones.', css: `
+      .hero .intro { align-self: stretch; display: grid; grid-template: 1fr 1fr / minmax(0, 1fr); gap: var(--half) 0; }
+      .hero .statement { display: contents; }
+      .hero .row { display: block; grid-column: 1; font-family: var(--font-display); font-weight: 800; font-size: var(--size-statement); line-height: calc(var(--cap-statement) + 1rlh); margin-inline-start: var(--hang); text-box: trim-both cap alphabetic; text-wrap: balance; }
+      .hero .r1 { grid-row: 1; align-self: start; }
+      .hero .r2 { grid-row: 2; align-self: end; }
+      .hero .lede { grid-column: 1; grid-row: 2; align-self: start; max-inline-size: 46ch; }` },
+  };
+
+  const rig = s => s.replace(/&/g, SIGN).replace(/,/g, COMMA).replace(/\.$/, DOT);
+  const esc = s => s.replace(/</g, '&lt;');
+
+  function statement(layout, lines) {
+    if (!lines.length) return '';
+    if (layout === 'a') return `<h1 class="statement">${esc(lines.join(' '))}</h1>`;
+    if (layout === 'c') {
+      const r1 = lines.length > 1 ? `<span class="row r1">${rig(esc(lines.slice(0, -1).join(' ')))}</span>` : '';
+      return `<h1 class="statement">${r1}<span class="row r2">${rig(esc(lines.at(-1)))}</span></h1>`;
+    }
+    return `<h1 class="statement">${lines.map(l => rig(esc(l))).join('<br>')}</h1>`;
+  }
+
+  let source, state = { layout: 'b', line: 0, own: '' };
+  const base = new URL('../', location.href).href;
+  const iframe = document.querySelector('iframe');
+
+  function currentLines() {
+    if (state.own.trim()) return state.own.split('/').map(s => s.trim()).filter(Boolean);
+    return LINES[state.line];
+  }
+
+  function build() {
+    const lines = currentLines(), L = LAYOUTS[state.layout];
+    const one = lines.length <= 1;
+    let html = source.replace('<head>', `<head>\n<base href="${base}">`);
+    html = html.replace(/<div class="intro">[\s\S]*?<\/div>/, `<div class="intro">${statement(state.layout, lines)}<p class="lede">${LEDE}</p></div>`);
+    const css = `:root { --lead-end: ${one ? 27 : 21}; } ${L.css}`;
+    return html.replace('</head>', `<style>${css}</style>\n</head>`);
+  }
+
+  function fit() {
+    if (state.layout !== 'b') return;
+    const d = iframe.contentDocument, el = d && d.querySelector('.hero .statement');
+    if (!el) return;
+    d.fonts.ready.then(() => {
+      el.style.fontSize = '100px';
+      const size = Math.min(100 * el.clientWidth / el.scrollWidth * 0.985, 280);
+      el.style.fontSize = size + 'px';
+    });
+  }
+
+  function render() {
+    iframe.srcdoc = build();
+    document.querySelectorAll('#layouts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.layout));
+    document.querySelectorAll('#lines button').forEach(b => b.setAttribute('aria-pressed', !state.own.trim() && +b.dataset.k === state.line));
+    const src = state.own.trim() ? 'your line' : SOURCE[state.line];
+    document.getElementById('what').textContent = `${LAYOUTS[state.layout].name} · ${src}`;
+    document.getElementById('why').textContent = LAYOUTS[state.layout].why;
+  }
+
+  iframe.addEventListener('load', fit);
+  document.getElementById('layouts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.layout = b.dataset.k; render(); } });
+  document.getElementById('lines').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.line = +b.dataset.k; state.own = ''; document.getElementById('own').value = ''; render(); } });
+  let t;
+  document.getElementById('own').addEventListener('input', e => { state.own = e.target.value; clearTimeout(t); t = setTimeout(render, 500); });
+  document.getElementById('replay').addEventListener('click', render);
+  new ResizeObserver(([e]) => e.target.style.setProperty('--s', e.contentRect.width / 1440)).observe(document.querySelector('.frame'));
+
+  fetch('../index.html').then(r => r.text()).then(t => { source = t; render(); });
+</script>
+</body>
+</html>
