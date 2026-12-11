@@ -1,5 +1,5 @@
 """Pages projet du lab, au modèle « Le projet » (rules.md, 2026-12-06).
-Attention (2026-12-11) : le gabarit est en retard sur les pages en ligne (header aux cellules depuis v0.12) ; ne pas régénérer sans l'avoir resynchronisé.
+Resynchronisé le 2026-12-11 : la sortie est identique aux pages en ligne ; les cellules de tête viennent de studio/_parts/home.html.
 Un projet = un dict : titre, couleur (celle de son intercalaire), quatre photos au plus, deux textes de passage.
 python3 studio/tools/build_projects.py → lab/<slug>.html"""
 import re
@@ -98,7 +98,7 @@ def page(pr, nx):
 
   <section class="s g58 ev e-{pr["colour"]}" style="padding-block-start: 0;" data-passage="{pr["slug"]}" aria-labelledby="title">
     <header class="bar label">
-      <a class="name" href="../index.html">WOGO</a>
+      {(PARTS / 'home.html').read_text().strip()}
       <nav aria-label="Main">{nav}</nav>
     </header>
     <h1 class="sg" id="title" style="--foot: {foot_of(re.sub("<[^>]+>", "", pr["title"]))}; --fit: {pr["fit"]}; --fit-sm: {pr["fit_sm"]}">{pr["title"]}</h1>
