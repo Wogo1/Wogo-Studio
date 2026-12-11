@@ -131,3 +131,18 @@ Observation du DA : une phrase courte change tout. « High tech & analog. » en 
 **Fait (v0.18).** `css/wogo.css` : tous les boutons sont pleins (B), l'astérisque tourne dans un disque de la couleur de la surface. `.slide--key` : l'action principale prend l'autre couleur du système, une fois par page (accueil : le premier intercalaire ; Lab : le premier projet ; entrées : le dossier suivant, via `build_projects.py` ; brand book : « The lab »). Règles VIII et IX amendées. Vérifié à 1440 px sur l'accueil et une entrée.
 **Suite.** La simplification de la charte V1 : `rules.md` sans son histoire, le brand book en cinq chapitres. Pas encore lancée.
 
+
+## 2026-12-11 — La charte V1, la règle sans son histoire
+
+**Question.** « Oui, lance » : la simplification de la charte V1.
+
+**Fait.**
+- `studio/rules.md` devient la V1 : seulement ce qui est décidé, sans dates, citations ni essais écartés (303 → 214 lignes). Les calages Rig passent en tableau ; ce qui n'était écrit nulle part est ajouté (le passage d'une page à l'autre, la clé). Les questions ouvertes sont remises à jour.
+- L'ancienne constitution est archivée telle quelle dans `studio/rules-history.md` : on y vient chercher pourquoi.
+- Un agent a relu les deux fichiers sans voir le raisonnement du DA. Il a trouvé deux contradictions (le rayon des cellules, où s'écrit la dérogation) et une quinzaine de mesures perdues (le bouton mesuré au contour, l'interrupteur, pas d'intercalaire dans un projet…). Tout est corrigé (214 → 220 lignes). Il a aussi relevé un écart avec le code : la voix plafonne à 62svh sur le site, 64svh sur les planches.
+
+**Verdict.** « Oui, vas-y » pour le brand book en cinq chapitres.
+
+**Fait.** Le brand book passe en V1 : Grid. (grille + espace) · Type. (tailles + Rig) · Colour. · Objects, (intercalaires, widgets, boutons, le mouvement) · Mark. Les douze règles quittent leur chapitre et suivent la couverture. Les surfaces-événements alternent bleu, jaune, bleu, jaune, bleu ; le pied passe au jaune. Le texte dit désormais le passage entre pages et la clé en couleur. En passant : la couverture avait hérité de la légende mono de la v0.17 avec des signes Rig, interdits dans le mono ; retirés. Le nom de fichier reste `wogo-brandbook-v4.html` pour ne casser aucun lien.
+**Reste ouvert.** Aligner la voix (62svh sur le site, 64svh sur les planches) ; l'interrupteur et le sélecteur restent en contour, à côté des boutons pleins.
+
