@@ -1,4 +1,5 @@
 """Pages projet du lab, au modèle « Le projet » (rules.md, 2026-12-06).
+Attention (2026-12-11) : le gabarit est en retard sur les pages en ligne (header aux cellules depuis v0.12) ; ne pas régénérer sans l'avoir resynchronisé.
 Un projet = un dict : titre, couleur (celle de son intercalaire), quatre photos au plus, deux textes de passage.
 python3 studio/tools/build_projects.py → lab/<slug>.html"""
 import re
@@ -19,6 +20,25 @@ COLOURS = {  # couleur du projet → encre du texte posé dessus ; l'encre n'est
     'yellow': ('var(--yellow)', 'var(--ink)'),
 }
 OTHER = {'blue': 'yellow', 'yellow': 'blue'}  # la fin prend l'autre couleur
+KNOB = '<span class="knob" aria-hidden="true"><span class="sign">*</span></span>'
+
+
+def next_folder(pr, nx):
+    """Le fil (studio/da/carnet.md, 2026-12-11) : l'entrée finit sur le dossier de la suivante, puis le retour au Lab."""
+    return f'''
+  <section class="s g58 op next" aria-labelledby="next">
+    <div class="head label c1-1"><h2 id="next">Next</h2><span>From the lab</span></div>
+    <div class="dividers c1-1">
+      <article class="divider v-{nx["colour"]}" style="--i: {nx["i"]}" data-passage="{nx["slug"]}">
+        <p class="tab label"><span>{nx["tab"]}</span><span>{nx["num"]}</span></p>
+        <p class="meta-row label"><span>Project</span><span>{nx["meta"]}</span></p>
+        <h3 class="voice">{nx["title"]}</h3>
+        <p class="note">{nx["note"]}</p>
+        <p class="go"><a class="slide label" href="{nx["slug"]}.html">{KNOB}<span>Read the project</span></a></p>
+      </article>
+    </div>
+    <p class="back c1-1"><a class="slide label" href="../lab.html#{pr["slug"]}">{KNOB}<span>Back to the lab</span></a></p>
+  </section>'''
 
 
 def defs():
@@ -42,7 +62,7 @@ def photo(p, i, total):
   </figure>'''
 
 
-def page(pr):
+def page(pr, nx):
     colour, ink = COLOURS[pr['colour']]
     photos = pr['photos']
     total = len(photos)
@@ -66,6 +86,8 @@ def page(pr):
   <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
   <link rel="stylesheet" href="../studio/system.css">
   <link rel="stylesheet" href="../css/wogo.css">
+  <link rel="stylesheet" href="../css/passage.css">
+  <script src="../js/passage.js"></script>
   {(PARTS / 'icon.html').read_text().strip()}
 </head>
 <body>
@@ -74,7 +96,7 @@ def page(pr):
 
 <div class="page"><main class="project" style="--project: {colour}; --project-ink: {ink};">
 
-  <section class="s g58 ev e-{pr["colour"]}" style="padding-block-start: 0;" aria-labelledby="title">
+  <section class="s g58 ev e-{pr["colour"]}" style="padding-block-start: 0;" data-passage="{pr["slug"]}" aria-labelledby="title">
     <header class="bar label">
       <a class="name" href="../index.html">WOGO</a>
       <nav aria-label="Main">{nav}</nav>
@@ -82,6 +104,7 @@ def page(pr):
     <h1 class="sg" id="title" style="--foot: {foot_of(re.sub("<[^>]+>", "", pr["title"]))}; --fit: {pr["fit"]}; --fit-sm: {pr["fit_sm"]}">{pr["title"]}</h1>
   </section>
 {body}
+{next_folder(pr, nx)}
 
 </main>
 {(PARTS / 'footer.html').read_text().rstrip().replace('op-ink', 'op-' + OTHER[pr['colour']])}
@@ -92,7 +115,8 @@ def page(pr):
 
 
 IDENTITY = dict(
-    slug='the-identity', colour='blue', title_text='Rules first', title=f'Rules first{C}', fit=19, fit_sm=18,
+    slug='the-identity', colour='blue', i=0, tab='Interface', num='01', meta='2026-11-06 → 2026-12-06',
+    note='Three weeks writing a constitution before drawing a page: twelve rules, a grid of 58 units, a mark in four cells, a typeface for every special character.', title_text='Rules first', title=f'Rules first{C}', fit=19, fit_sm=18,
     description="WOGO's identity, v0.8: a constitution of rules written before any page, then boards to test them, then pages that obey.",
     photos=[
         dict(src='../Assets/lab/identity/01-cover.webp', screen=True, what='Cover', line='the cells lead: one letter per cell, one value each.',
@@ -132,7 +156,8 @@ IDENTITY = dict(
 )
 
 BENCH = dict(
-    slug='the-bench', colour='yellow', title_text='The bench', title=f'The bench{C}', fit=19, fit_sm=18,
+    slug='the-bench', colour='yellow', i=2, tab='Matter', num='03', meta='Workshop',
+    note='A mobile workbench, drawn in 3D before it was built: a perforated top, shelves sized for the tool cases, castors. The build photos are next.', title_text='The bench', title=f'The bench{C}', fit=19, fit_sm=18,
     description='A mobile workbench for the WOGO workshop, drawn in 3D before it was built.',
     photos=[
         dict(src='../Assets/lab/bench/workbench-model.webp', what='Model', line='drawn in 3D before the first cut.', w=1600, h=1064,
@@ -160,7 +185,8 @@ BENCH = dict(
 )
 
 if __name__ == '__main__':
-    for pr in (IDENTITY, BENCH):
+    projects = (IDENTITY, BENCH)
+    for k, pr in enumerate(projects):
         out = ROOT / 'lab' / f'{pr["slug"]}.html'
-        out.write_text(page(pr))
+        out.write_text(page(pr, projects[(k + 1) % len(projects)]))
         print('ok', out.relative_to(ROOT))

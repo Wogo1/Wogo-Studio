@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOGO — Passages between pages</title>
+  <link rel="preload" href="../Assets/fonts/rethink-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uga7qor.css">
+  <link rel="stylesheet" href="system.css">
+  <link rel="stylesheet" href="../css/wogo.css">
+  <style>
+    /* 2026-12-11 — the DA's board (studio/da/carnet.md). « On a d'autres options ? »
+       Four ways for one page to hand over to the next, all CSS-native in the real site (cross-document View Transitions).
+       Here each is mimicked with plain keyframes inside a frame, so they can be replayed side by side. */
+
+    :root { --d: 1s; --e: cubic-bezier(0.76, 0, 0.24, 1); }
+    body { background: var(--ground); color: var(--ink); }
+    .wrap { padding: var(--line) calc(var(--line) * 2) calc(var(--block) * 2); display: grid; gap: var(--block); }
+    .top { display: flex; justify-content: space-between; gap: var(--line); align-items: baseline; }
+    .top a { text-decoration: none; }
+    .intro { display: grid; gap: var(--line); max-inline-size: 60rem; }
+    .intro .statement { --size-statement: clamp(2.4rem, 6vw, 5.5rem); }
+    .lede { max-inline-size: 62ch; }
+    .controls { display: flex; gap: var(--line); align-items: center; flex-wrap: wrap; }
+    .controls button, .card button { font: inherit; color: inherit; background: none; border: 0; outline: 1px solid currentColor; outline-offset: -1px; border-radius: 999px; padding: 0.35em 1.1em; cursor: pointer; }
+    .controls label { display: inline-flex; gap: 0.5em; align-items: center; cursor: pointer; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr)); gap: var(--line); }
+    .card { display: grid; gap: var(--line); align-content: start; padding: var(--line); border-radius: var(--radius); outline: 1px solid currentColor; outline-offset: -1px; }
+    .card header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--line); }
+    .card h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 0; }
+    .card p { margin: 0; max-inline-size: 56ch; }
+    .card .for, .card .against { display: grid; grid-template-columns: 9ch 1fr; gap: var(--half); }
+
+    .stage { position: relative; aspect-ratio: 16 / 10; overflow: clip; border-radius: calc(var(--radius) / 2); background: var(--ground); outline: 1px solid currentColor; outline-offset: -1px; container-type: inline-size; cursor: pointer; }
+    .pg { position: absolute; inset: 0; overflow: clip; display: grid; align-content: end; padding: 0 4cqi 5cqi; }
+    .pg.a { background: var(--yellow); color: var(--ink); z-index: 1; }
+    .pg.b { background: var(--blue); color: var(--ground); z-index: 2; }
+    .pg .w { font-family: var(--font-display); font-weight: 800; font-size: 13cqi; line-height: 0.8; letter-spacing: -0.02em; }
+    .pg .w span { font-family: var(--font-rig); font-weight: 400; }
+    .bar { position: absolute; inset: 4cqi 4cqi auto; display: flex; justify-content: space-between; align-items: start; font-family: var(--font-mono); font-size: 1.6cqi; text-transform: uppercase; letter-spacing: 0.06em; }
+    .cells { display: grid; grid-template-columns: repeat(2, 3cqi); gap: 0.3cqi; }
+    .cells i { aspect-ratio: 1; border-radius: 0.5cqi; }
+    .cells i:nth-child(1) { background: var(--blue); } .cells i:nth-child(2) { background: var(--ink); }
+    .cells i:nth-child(3) { background: var(--yellow); outline: 1px solid currentColor; outline-offset: -1px; } .cells i:nth-child(4) { background: var(--ground); }
+    .nav { display: flex; gap: 2.4cqi; }
+
+    /* Rest state: page B waits off stage, so every frame starts on page A. */
+    .stage:not(.go) .b { visibility: hidden; }
+
+    /* A — la montée (now on the site): the next page rises over the one that steps back. */
+    .A.go .a { animation: recede var(--d) var(--e) both; }
+    .A.go .b { animation: rise var(--d) var(--e) both; }
+    @keyframes recede { to { scale: 0.9; filter: brightness(0.5); border-radius: 3cqi; } }
+    @keyframes rise { from { translate: 0 100%; border-radius: 3cqi 3cqi 0 0; } to { translate: 0 0; border-radius: 0; } }
+
+    /* B — la cellule: the cell of the page's colour, in the header mark, opens into the page. */
+    .B.go .a { animation: recede var(--d) var(--e) both; }
+    .B.go .b { animation: cell var(--d) var(--e) both; }
+    .B.go .b .w { animation: word-in calc(var(--d) * 0.45) var(--e) calc(var(--d) * 0.55) both; }
+    @keyframes cell { from { clip-path: inset(6.4% 93% 88.8% 4% round 0.5cqi); } to { clip-path: inset(0 round 0); } }
+    @keyframes word-in { from { translate: 0 110%; } }
+
+    /* C — la coupe: the word leaves through the bottom edge, the frame cuts it; the next word rises through it. */
+    .C .b { z-index: 0; }
+    .C.go .a { animation: lift calc(var(--d) * 0.5) var(--e) calc(var(--d) * 0.3) both; }
+    .C.go .a .w { animation: word-out calc(var(--d) * 0.4) var(--e) both; }
+    .C.go .b .w { animation: word-in calc(var(--d) * 0.45) var(--e) calc(var(--d) * 0.55) both; }
+    @keyframes lift { to { clip-path: inset(0 0 100% 0); } }
+    @keyframes word-out { to { translate: 0 110%; } }
+
+    /* D — le feuillet: the page you read leaves upwards, the next one steps forward from below it. Reads as « back ». */
+    .D .b { z-index: 0; }
+    .D.go .a { animation: leave var(--d) var(--e) both; }
+    .D.go .b { animation: forward var(--d) var(--e) both; }
+    @keyframes leave { to { translate: 0 -100%; border-radius: 0 0 3cqi 3cqi; } }
+    @keyframes forward { from { scale: 0.9; filter: brightness(0.5); border-radius: 3cqi; } }
+
+    @media (prefers-reduced-motion: reduce) { .stage.go .a { visibility: hidden; } .stage * { animation: none !important; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top label"><a href="../index.html">WOGO</a><span>Board · 2026-12-11 · the DA</span></header>
+
+  <section class="intro">
+    <h1 class="statement">Passages between pages<span class="rp rp--dot">.</span></h1>
+    <p class="lede">Four ways for one page to hand over to the next. A runs on the site today. Click a frame, or play them all. The real ones are CSS View Transitions between documents; these are keyframes, to compare.</p>
+    <div class="controls label">
+      <button type="button" id="all">Play all</button>
+      <label><input type="checkbox" id="slow"> Slow, ×3</label>
+    </div>
+  </section>
+
+  <div class="cards">
+
+    <article class="card">
+      <header class="label"><span>A · on the site</span><span>Rule X, passage B</span></header>
+      <h2>La montée</h2>
+      <div class="stage A" role="button" tabindex="0" aria-label="Play A">
+        <div class="pg a"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Lab<span>,</span></p></div>
+        <div class="pg b"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Manifesto<span>.</span></p></div>
+      </div>
+      <p>The page you leave steps back, the next one rises over it with its rounded top. The scroll passage, carried across pages.</p>
+      <p class="for label"><span>For</span><span>One verb for scroll and navigation. Already the site's grammar.</span></p>
+      <p class="against label"><span>Against</span><span>The back button replays a rise; it should go down.</span></p>
+    </article>
+
+    <article class="card">
+      <header class="label"><span>B · new</span><span>The cells lead</span></header>
+      <h2>La cellule</h2>
+      <div class="stage B" role="button" tabindex="0" aria-label="Play B">
+        <div class="pg a"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Lab<span>,</span></p></div>
+        <div class="pg b"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Manifesto<span>.</span></p></div>
+      </div>
+      <p>Each page has a colour; the cell of that colour, in the mark in the header, opens into the page. The logo becomes the door.</p>
+      <p class="for label"><span>For</span><span>Ties the mark to the navigation. Nobody else has these cells.</span></p>
+      <p class="against label"><span>Against</span><span>Four cells, four colours: pages on the ground have no cell of their own.</span></p>
+    </article>
+
+    <article class="card">
+      <header class="label"><span>C · new</span><span>Rule I, the format cuts</span></header>
+      <h2>La coupe</h2>
+      <div class="stage C" role="button" tabindex="0" aria-label="Play C">
+        <div class="pg a"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Lab<span>,</span></p></div>
+        <div class="pg b"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Manifesto<span>.</span></p></div>
+      </div>
+      <p>The word leaves through the bottom edge, cut by the frame; the surface lifts; the next word comes up through the same edge.</p>
+      <p class="for label"><span>For</span><span>Pure typography. The edge that eats the letter, as a verb.</span></p>
+      <p class="against label"><span>Against</span><span>Close to the « levée » set aside on 2026-12-03 (elements popping in).</span></p>
+    </article>
+
+    <article class="card">
+      <header class="label"><span>D · new</span><span>A's reverse</span></header>
+      <h2>Le feuillet</h2>
+      <div class="stage D" role="button" tabindex="0" aria-label="Play D">
+        <div class="pg a"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Lab<span>,</span></p></div>
+        <div class="pg b"><div class="bar"><span class="cells"><i></i><i></i><i></i><i></i></span><span class="nav"><span>Lab</span><span>Manifesto</span></span></div><p class="w">Manifesto<span>.</span></p></div>
+      </div>
+      <p>The page you read lifts away upwards, like a sheet; the one beneath steps forward. On its own it is calm; paired with A, it gives the back button its own direction.</p>
+      <p class="for label"><span>For</span><span>A then D: forward rises, back lifts. Navigation gets a direction.</span></p>
+      <p class="against label"><span>Against</span><span>Needs a few lines of script to know the direction.</span></p>
+    </article>
+
+  </div>
+</div>
+<script>
+  const stages = document.querySelectorAll('.stage');
+  const play = s => { s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); };
+  stages.forEach(s => {
+    s.addEventListener('click', () => play(s));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(s); } });
+  });
+  document.getElementById('all').addEventListener('click', () => stages.forEach(play));
+  document.getElementById('slow').addEventListener('change', e => document.documentElement.style.setProperty('--d', e.target.checked ? '3s' : '1s'));
+</script>
+</body>
+</html>

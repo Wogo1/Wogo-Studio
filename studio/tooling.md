@@ -37,8 +37,10 @@
 | Candidat | Source | Pourquoi | Condition |
 |---|---|---|---|
 | HyperFrames | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Chaque expérience du lab sort aussi en clip vidéo | Dans un dossier `_video/` dédié, version figée (`hyperframes@0.8.81` comme Natura Mater) |
-| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Second directeur artistique (dials variance / motion / densité) | Test A/B isolé contre impeccable, même brief — publié dans `lab` |
-| Motion audit | `lottiefiles/motion-design-skill` ou `kylezantos/design-motion-principles` | Mode audit des clichés de motion IA | Après 2 semaines avec emilkowal-animations |
+| ~~`taste-skill`~~ | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Écarté au radar 01 (2026-12-11) : tire au sort palette, typo et layout, pensé pour le SaaS. Seul son vérificateur PASS/WARN/FAIL intéresse | — |
+| `motion-design-skill` | [lottiefiles/motion-design-skill](https://github.com/lottiefiles/motion-design-skill) | Direction du motion : personnalité, émotion → geste, chorégraphie (au-delà de Kowalski) | Radar 01 · pour écrire la personnalité motion de WOGO, CSS natif seulement |
+| Motion audit | [kylezantos/design-motion-principles](https://github.com/kylezantos/design-motion-principles) | Audit des clichés de motion (Kowalski + Krehel + Tompkins) | Après 2 semaines avec emilkowal-animations |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Porte « plan relu avant le code », liste d'interdits anti-slop | Radar 01 · on lit, on garde la méthode ; sa sœur `web-artifacts-builder` (React) est exclue |
 | Arcade | ? | Montage vidéo (à identifier) | Basse priorité |
 
 ---
@@ -47,6 +49,7 @@
 
 Décision : les agents vivent **dans le repo** (`.claude/agents/`, `.claude/skills/`), versionnés et publics. Remplace `strategy.md` §6 (« les agents vivent dans Claude Desktop »).
 
+- [x] `da` — directeur artistique de l'exploration (`.claude/skills/da/`, 2026-12-11). Carnet et radars dans `studio/da/`.
 - [ ] `front-end-dev` — depuis `studio/agent-front-end-dev.md`
 - [ ] `copywriter` — depuis `studio/agent-copywriter.md`
 - [ ] `digital-thinker` — depuis `studio/agent-digital-thinker.md`

@@ -1,0 +1,36 @@
+/* Le passage, d'une page à l'autre (studio/da/carnet.md, 2026-12-11).
+   Rule X carried across documents, on every page: the page you leave steps back, the next one rises over it.
+   A folder opens into its entry: the folder grows into the entry's surface, its title into the supergraphic word.
+   Cross-document View Transitions; where unsupported, the page simply changes. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+:root { --passage: 1s; --passage-ease: cubic-bezier(0.76, 0, 0.24, 1); }
+
+::view-transition { background: var(--ground); }
+::view-transition-old(root) { animation: passage-recede var(--passage) var(--passage-ease) both; }
+::view-transition-new(root) { animation: passage-rise var(--passage) var(--passage-ease) both; }
+
+@keyframes passage-recede { to { scale: 0.9; filter: brightness(0.5); } }
+@keyframes passage-rise { from { translate: 0 100%; border-radius: var(--radius) var(--radius) 0 0; } to { translate: 0 0; border-radius: 0; } }
+
+[data-passage="the-identity"] { view-transition-name: the-identity; }
+[data-passage="the-identity"] :is(.voice, .sg) { view-transition-name: the-identity-title; }
+[data-passage="the-bench"] { view-transition-name: the-bench; }
+[data-passage="the-bench"] :is(.voice, .sg) { view-transition-name: the-bench-title; }
+
+[data-passage] { view-transition-class: passage; }
+[data-passage] :is(.voice, .sg) { view-transition-class: passage-title; }
+
+::view-transition-group(*.passage),
+::view-transition-group(*.passage-title) { animation-duration: var(--passage); animation-timing-function: var(--passage-ease); }
+::view-transition-group(the-identity) { background: var(--blue); }
+::view-transition-group(the-bench) { background: var(--yellow); }
+::view-transition-old(*.passage) { animation-duration: calc(var(--passage) * 0.3); }
+::view-transition-new(*.passage) { animation-duration: calc(var(--passage) * 0.3); animation-delay: calc(var(--passage) * 0.7); animation-fill-mode: both; }
+::view-transition-old(*.passage-title),
+::view-transition-new(*.passage-title) { block-size: 100%; inline-size: auto; object-fit: contain; object-position: left bottom; }
+
+[data-passage-off], [data-passage-off] :is(.voice, .sg) { view-transition-name: none; }

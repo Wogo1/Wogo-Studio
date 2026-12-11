@@ -1,0 +1,85 @@
+# Carnet du DA
+
+> Le carnet de bord de la partie exploratoire du lab, tenu par la skill `/da` (`.claude/skills/da/`). Public, comme les planches.
+
+## Cap
+
+Faire de WOGO un projet du haut du panier, sans savoir encore où ça mène. Un pas à la fois, chacun réversible.
+
+---
+
+## 2026-12-11 — Radar 01
+
+**Question.** Qu'est-ce qui se fait de mieux aujourd'hui en design agentique, en motion et chez les studios qui montrent leur process, et qu'est-ce que WOGO peut en prendre ?
+
+**Fait.** Trois éclaireurs en parallèle. Vingt-quatre trouvailles, neuf gardées dans `radar-01.md`. Short-list de `tooling.md` mise à jour (taste-skill écarté, motion-design-skill et frontend-design ajoutés).
+
+**Ce que j'en retiens.** Le passage entre surfaces peut être 100 % CSS dans les trois moteurs. Nos béquilles (légende mono, filets, encre, numérotation) sont sur la liste anti-slop d'Anthropic : chacune doit devenir un choix écrit. Et personne ne réunit colophon, statut visible, process brut et agent crédité sans fanfare : c'est la place à prendre.
+
+**Proposé.** A — le passage, d'une page à l'autre (motion). B — nos béquilles au tribunal, et un `DESIGN.md` (charte). C — le colophon « who did what » (notes).
+
+**Verdict.** A choisie.
+
+---
+
+## 2026-12-11 — Exploration A : le passage, d'une page à l'autre
+
+**Question.** La règle X (un seul mouvement, le passage entre surfaces) peut-elle franchir la frontière entre deux pages ?
+
+**Fait.** `css/passage.css`, une feuille à part, liée depuis l'accueil, `lab.html` et les deux entrées. Des View Transitions entre documents, sans JS : le dossier bleu ou jaune grandit jusqu'à devenir la surface du header de l'entrée, et son titre jusqu'au mot supergraphic. La page quittée recule comme dans le passage B (0,9, plus sombre). Au retour, la page se replie dans son dossier. Pendant le geste, la surface est une couleur pleine qui ne porte que le titre ; les textes s'effacent au début et reviennent à la fin. Désactivé quand le mouvement est réduit. Pour annuler : supprimer la feuille et les attributs `data-passage`.
+
+**Vérifié.** Chrome 156, à 1280 px : la transition démarre, s'affiche et se termine, à l'aller comme au retour (sonde temporaire, retirée). Pas vu : Safari, Firefox (la page change sans transition), mobile.
+
+**Où ça casse encore.**
+- Le titre grandit comme une image mise à l'échelle : la lettre peut paraître floue pendant le geste.
+- Premier réglage (0,6 s, ease-out marqué) : invisible pour l'utilisateur, le geste finissait en 100 ms. Repassé à 1,2 s en ease-in-out. Les textes des deux pages se superposaient au milieu : réglé par la surface pleine.
+- L'onglet du dossier (« Interface 01 ») et la légende mono disparaissent en fondu au lieu de trouver une place.
+- C'est une dérogation (XII), à écrire dans `rules.md` si on la garde.
+
+**Verdict.** « Vraiment intéressant », mais la navigation du site semble encore hasardeuse : à affiner.
+
+---
+
+## 2026-12-11 — Diagnostic : pourquoi la navigation semble hasardeuse
+
+**Constat.**
+- Une entrée est un cul-de-sac : on y arrive de trois endroits (lecteur « Now », dossiers de l'accueil, Lab), on n'en repart que par le menu. Pas de suivant, pas de retour au dossier.
+- Le mouvement est incohérent : accueil, Lab et entrées ont le passage ; Notes, Manifesto et le brand book coupent sec.
+- Beaucoup de portes fermées : Many hands « Soon », la page Notes n'a encore aucune note, le Lab de l'accueil recopie `lab.html`.
+- Le brand book est au même rang que Lab dans le menu, et l'entrée *Rules first* renvoie vers `rules.md` brut, en français.
+
+**Proposé.** Le fil (chaque entrée mène à la suivante et se replie dans le Lab), un seul mouvement pour toutes les pages, moins de portes fermées.
+
+**Verdict.** Le fil et le mouvement unique, oui. Les portes fermées attendent.
+
+---
+
+## 2026-12-11 — Le fil, et un seul mouvement
+
+**Fait.**
+- **Un seul mouvement** : toutes les pages chargent `css/passage.css`. À chaque navigation, la page quittée recule (0,9, plus sombre) et la suivante monte par-dessus, coins arrondis en tête : le passage B de la règle X, entre deux documents. 1 s.
+- **Le fil** : chaque entrée finit par le dossier de l'entrée suivante (Rules first → The bench → Rules first), dans sa couleur, et par « Back to the lab ». Le dossier s'ouvre en page ; le retour replie la page dans son dossier, et le Lab s'ouvre sur lui (`lab.html#the-bench`).
+- **Un script** : `js/passage.js`, une vingtaine de lignes. Le CSS ne sait pas quel dossier on a cliqué ; sans lui, le header de la page quittée traversait l'écran vers le dossier « suivant » de la page d'arrivée. Le script ne garde que la paire utile (`pageswap`, `pagereveal`). Écart assumé avec « JS seulement si nécessaire » : c'est le motif standard de ces transitions.
+- Les clés `data-passage` sont les noms de fichiers (`the-identity`, `the-bench`).
+
+**Vérifié.** Chrome 156, à 1280 px : entrée → entrée suivante, entrée → Lab, Lab → Manifesto par le menu.
+
+**Où ça casse encore.**
+- Le retour arrière du navigateur rejoue la montée au lieu de la descente (le sens n'est pas lu).
+- Safari et Firefox : pas vus. Mobile : vu seulement pour l'ouverture d'un dossier.
+- Deux surfaces jaunes se suivent en bas de *Rules first* (le dossier suivant puis le pied de page), séparées seulement par le sol : à regarder avec VIII.
+- Chaque nouvelle entrée demande deux lignes dans `passage.css` (son nom, sa couleur).
+
+**Verdict.** À venir.
+
+---
+
+## 2026-12-11 — Planche : d'autres passages
+
+**Question.** « C'est pas mal. On a d'autres options ? Les intercalaires restent une bonne idée de surfaces pour le site ? »
+
+**Fait.** `studio/passage-board.html`, quatre passages rejouables côte à côte (ralenti ×3 possible) : A la montée (en ligne), B la cellule (la cellule du logo de la couleur de la page s'ouvre en page), C la coupe (le mot sort par le bord bas, le suivant remonte par le même bord), D le feuillet (la page lue part vers le haut ; avec A, le retour a son propre sens).
+
+**Avis du DA.** B est le plus singulier : il fait du logo la porte du site. A + D est le plus juste pour la navigation. C est beau mais proche de la « levée » écartée le 2026-12-03. Les intercalaires : oui pour les collections (Lab, Notes plus tard), pas comme surface de toutes les pages.
+
+**Verdict.** A, « marche le mieux », mais sans le sol noir derrière. Fait : derrière la page qui recule, le sol blanc (`::view-transition { background: var(--ground) }`), sur le site et sur la planche.
